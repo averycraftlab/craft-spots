@@ -1,0 +1,44 @@
+{
+  "name": "craft-spots",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "An agent skill that draws animated UI spot illustrations in one consistent style — plus 102 open-source empty states & feature spots for React, Vue, Svelte, Web Components & SVG.",
+  "license": "MIT",
+  "author": "Avery Craft Lab",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/averycraftlab/craft-spots.git"
+  },
+  "homepage": "https://averycraftlab.github.io/craft-spots/",
+  "keywords": [
+    "agent-skills",
+    "illustrations",
+    "empty-state",
+    "animated-svg",
+    "svg-illustrations",
+    "design-system",
+    "micro-interactions",
+    "react",
+    "vue",
+    "svelte",
+    "web-components",
+    "dark-mode"
+  ],
+  "exports": {
+    ".": "./src/index.js",
+    "./engine": "./src/engine.js",
+    "./primitives": "./src/primitives.js"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "build": "node scripts/build-packages.mjs",
+    "export": "node scripts/export.mjs",
+    "check": "node scripts/check.mjs",
+    "assets": "node scripts/build-assets.mjs",
+    "verify:all": "npm run build && npm run export && npm test && npm run check"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.52.0",
+    "pngjs": "^7.0.0"
+  }
+}

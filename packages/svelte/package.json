@@ -1,0 +1,11 @@
+{
+  "name": "@craft-spots/svelte",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./index.js",
+  "svelte": "./index.js",
+  "peerDependencies": {
+    "svelte": ">=5.0.0"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,35 @@
+export type SpotId = "empty-inbox" | "no-messages" | "empty-folder" | "no-projects" | "empty-cart" | "no-notifications" | "empty-calendar" | "no-bookmarks" | "empty-activity" | "no-comments" | "empty-table" | "no-uploads" | "empty-workspace" | "no-tags" | "no-results" | "empty-filter" | "lost-compass" | "global-search" | "command-palette" | "explore-map" | "broken-filter" | "saved-searches" | "radar-scan" | "trending-empty" | "ai-thinking" | "prompt-composer" | "agent-workflow" | "context-window" | "knowledge-base" | "code-generation" | "voice-assistant" | "vision-scan" | "model-training" | "memory-graph" | "tool-calling" | "safety-guard" | "error-404" | "error-500" | "offline-network" | "maintenance-mode" | "request-timeout" | "access-denied" | "rate-limited" | "broken-link" | "sync-conflict" | "deprecated-notice" | "task-complete" | "rocket-launch" | "milestone-trophy" | "payment-success" | "account-verified" | "deploy-live" | "inbox-zero" | "streak-flame" | "celebration-burst" | "export-ready" | "login-key" | "two-factor-shield" | "passkey-bio" | "locked-vault" | "api-token" | "encrypted-cloud" | "audit-log" | "privacy-mask" | "session-expired" | "sso-handshake" | "drag-drop-upload" | "cloud-sync" | "document-draft" | "pdf-export" | "image-gallery" | "video-render" | "archive-zip" | "version-diff" | "markdown-notes" | "audio-waveform" | "invite-team" | "shared-workspace" | "live-comments" | "code-review" | "handoff-relay" | "video-meeting" | "role-permissions" | "org-chart" | "mention-bell" | "feedback-board" | "revenue-chart" | "usage-meter" | "upgrade-crown" | "invoice-receipt" | "plan-compare" | "funnel-drop" | "live-metrics" | "quota-warning" | "webhook-plug" | "terminal-cli" | "git-branch" | "api-endpoints" | "database-cluster" | "ci-pipeline" | "plugin-store" | "sdk-package";
+export type SpotTheme = "light" | "dark" | "auto";
+export type SpotTrigger = "hover" | "always" | "auto" | "none";
+
+export interface SpotDescriptor {
+  id: SpotId;
+  name: string;
+  nameZh: string;
+  category: string;
+  keywords: string[];
+  description: string;
+  motionSummary: string;
+  svg: string;
+}
+
+export interface RenderSpotOptions {
+  accent?: string;
+  theme?: SpotTheme;
+  trigger?: SpotTrigger;
+  width?: number | string;
+  height?: number | string;
+  className?: string;
+  scopeId?: string;
+  active?: boolean;
+}
+
+export const PALETTES: Record<string, { name: string; hex: string }>;
+export const CATEGORIES: { id: string; name: string; nameZh: string }[];
+export const spots: SpotDescriptor[];
+export const spotMap: Map<string, SpotDescriptor>;
+export function getSpot(id: string): SpotDescriptor | null;
+export function renderSpot(spot: SpotDescriptor, options?: RenderSpotOptions): string;
+export function renderSpotById(id: SpotId, options?: RenderSpotOptions): string;
+export function searchSpots(query?: string, category?: string): SpotDescriptor[];
+export function deriveTokens(accentHex?: string): { light: Record<string, string>; dark: Record<string, string> };

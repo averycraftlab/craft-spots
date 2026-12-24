@@ -1,0 +1,4 @@
+node_modules/
+check-out/
+.DS_Store
+*.log

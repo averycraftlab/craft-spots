@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build multi-framework packages & static SVGs
+        run: npm run build && npm run export
+      - name: Run unit tests
+        run: npm test
+      - name: Run headless-Chrome quantitative visual QA (102 spots)
+        run: npm run check

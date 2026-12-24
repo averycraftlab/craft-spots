@@ -1,0 +1,11 @@
+{
+  "name": "@craft-spots/vue",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "peerDependencies": {
+    "vue": ">=3.0.0"
+  },
+  "license": "MIT"
+}

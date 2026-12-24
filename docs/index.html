@@ -1,0 +1,857 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>craft-spots — 102 Animated UI Spot Illustrations &amp; Agent Skill</title>
+  <meta name="description" content="An agent skill that draws animated UI spot illustrations in one consistent style — plus 102 open-source empty states & feature spots for React, Vue, Svelte, Web Components & SVG." />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #fafafa;
+      --surface: #ffffff;
+      --surface-hover: #f4f4f5;
+      --border: #e4e4e7;
+      --text: #18181b;
+      --text-muted: #71717a;
+      --accent: #6366f1;
+      --accent-soft: rgba(99, 102, 241, 0.12);
+      --glass: rgba(255, 255, 255, 0.84);
+      --shadow: 0 1px 2px rgba(9, 9, 11, 0.04), 0 8px 24px rgba(9, 9, 11, 0.06);
+      --radius: 14px;
+    }
+    html[data-theme="dark"] {
+      --bg: #09090b;
+      --bg-subtle: #111114;
+      --surface: #141417;
+      --surface-hover: #1d1d22;
+      --border: #27272a;
+      --text: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --glass: rgba(9, 9, 11, 0.84);
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font-family: inherit; }
+
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+
+    /* Top Nav */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+    .brand-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { background: var(--surface-hover); border-color: var(--text-muted); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); border-color: var(--accent); }
+
+    /* Hero */
+    .hero {
+      padding: 46px 0 32px;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      margin: 0 auto 12px;
+      max-width: 780px;
+      font-size: clamp(28px, 4.2vw, 46px);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+    .hero p {
+      margin: 0 auto 24px;
+      max-width: 640px;
+      color: var(--text-muted);
+      font-size: 16px;
+      line-height: 1.55;
+    }
+    .hero-cta { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+    /* Sticky Controls */
+    .controls-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+    .controls-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+    .search-box {
+      position: relative;
+      flex: 1 1 260px;
+      max-width: 380px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 9px 14px 9px 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+    .search-box input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+    .control-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .swatches { display: flex; align-items: center; gap: 6px; padding: 4px 8px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+    .swatch {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .swatch:hover { transform: scale(1.14); }
+    .swatch.active { border-color: var(--text); transform: scale(1.12); }
+    .color-picker {
+      width: 22px;
+      height: 22px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    .segmented {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .segmented button {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .segmented button.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* Category Pills */
+    .categories {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 16px 0 8px;
+      scrollbar-width: none;
+    }
+    .categories::-webkit-scrollbar { display: none; }
+    .cat-pill {
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .cat-pill:hover { color: var(--text); border-color: var(--text-muted); }
+    .cat-pill.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .results-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      padding-bottom: 64px;
+    }
+    @media (max-width: 1024px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 720px)  { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 460px)  { .grid { grid-template-columns: 1fr; } }
+
+    .spot-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .spot-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+    .spot-stage {
+      aspect-ratio: 4 / 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      background: var(--bg-subtle);
+    }
+    .spot-stage svg { width: 100%; height: 100%; max-width: 240px; max-height: 180px; }
+    .spot-meta {
+      padding: 11px 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .spot-title { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .spot-id { font-size: 11px; color: var(--text-muted); font-family: ui-monospace, SFMono-Regular, monospace; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 9, 11, 0.58);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 780px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .modal-head h2 { margin: 0 0 4px; font-size: 20px; letter-spacing: -0.02em; }
+    .modal-head p { margin: 0; font-size: 13px; color: var(--text-muted); }
+    .modal-preview {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      position: relative;
+    }
+    .modal-preview.preview-light { background: #ffffff; color: #18181b; }
+    .modal-preview.preview-dark { background: #09090b; color: #f4f4f5; }
+    .modal-preview-tools {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: flex;
+      gap: 6px;
+    }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .tab-btn {
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    pre.code-box {
+      margin: 0 0 14px;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      line-height: 1.5;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 200px;
+    }
+    .modal-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: space-between; align-items: center; }
+
+    /* Skill Section */
+    .skill-banner {
+      margin: 12px 0 56px;
+      padding: 28px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+    }
+    .skill-banner h3 { margin: 0 0 8px; font-size: 20px; letter-spacing: -0.02em; }
+    .skill-banner p { margin: 0 0 14px; color: var(--text-muted); font-size: 14px; line-height: 1.6; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 40px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot">✦</span>
+        <span>craft-spots</span>
+      </div>
+      <div class="nav-actions">
+        <button class="btn" id="langBtn" type="button">中文</button>
+        <button class="btn" id="themeBtn" type="button">Dark</button>
+        <a class="btn" href="#install-skill" id="skillNavBtn">Install Agent Skill</a>
+        <a class="btn btn-primary" href="https://github.com/averycraftlab/craft-spots" target="_blank" rel="noopener">GitHub ★</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-badge" id="heroBadge">✦ 102 Animated UI Spot Illustrations · MIT Open Source</div>
+      <h1 id="heroTitle">Consistent animated UI spot illustrations — plus the Agent Skill that draws more.</h1>
+      <p id="heroSub">Empty states, AI agents, errors, onboarding &amp; feature spots with single-accent light/dark adaptation, semantic micro-motion, and headless-Chrome quantitative visual QA.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#gallery" id="ctaBrowse">Browse 102 Spots</a>
+        <a class="btn" href="#install-skill" id="ctaSkill">Add to Claude Code / Codex / Cursor</a>
+      </div>
+    </section>
+  </div>
+
+  <div class="controls-wrap" id="gallery">
+    <div class="container">
+      <div class="controls-row">
+        <div class="search-box">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="searchInput" type="search" placeholder="Search 102 spots (e.g. empty, AI, 404, 收件箱)..." />
+        </div>
+        <div class="control-group">
+          <div class="swatches" id="swatchBar" title="Brand Accent Color"></div>
+          <div class="segmented" id="motionBar">
+            <button type="button" data-motion="hover" class="active">Hover</button>
+            <button type="button" data-motion="always">Always On</button>
+            <button type="button" data-motion="none">Static</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <div class="categories" id="categoryBar"></div>
+    <div class="results-meta">
+      <span id="countLabel">Showing 102 illustrations</span>
+      <span id="hintLabel">Click any card to copy React / Vue / Svelte / SVG / Agent Prompt</span>
+    </div>
+    <div class="grid" id="spotGrid"></div>
+
+    <section class="skill-banner" id="install-skill">
+      <h3 id="skillTitle">Teach your AI agent to draw matching illustrations</h3>
+      <p id="skillDesc">Paste this prompt into Claude Code, Codex, or Cursor to install the craft-spots skill — complete with our deterministic engine, strict design grammar, and headless-Chrome quantitative visual self-check.</p>
+      <pre class="code-box" id="skillPromptBox">Install the craft-spots agent skill from https://github.com/averycraftlab/craft-spots (SKILL.md + PROMPT.md + scripts/check.mjs). Whenever I ask for an empty state, onboarding, or feature spot illustration, follow PROMPT.md, compose it with src/primitives.js, and verify it with node scripts/check.mjs until 100% pass.</pre>
+      <button class="btn btn-primary" id="copySkillBtn" type="button">Copy Install Prompt</button>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Built with craft by <a href="https://github.com/averycraftlab" target="_blank" rel="noopener"><strong>Avery Craft Lab</strong></a> · MIT License · <a href="https://github.com/averycraftlab/craft-spots" target="_blank" rel="noopener">averycraftlab/craft-spots</a>
+    </div>
+  </footer>
+
+  <!-- Inspector Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h2 id="modalTitle">Spot Name</h2>
+          <p id="modalDesc">Description</p>
+        </div>
+        <button class="btn" id="closeModalBtn" type="button">✕</button>
+      </div>
+      <div class="modal-preview preview-light" id="modalPreview">
+        <div class="modal-preview-tools">
+          <button class="btn" id="modalThemeToggle" type="button">Switch Dark</button>
+        </div>
+        <div id="modalSvgHost"></div>
+        <div style="font-size:12px;opacity:.75" id="modalMotionText"></div>
+      </div>
+      <div class="tabs" id="codeTabs">
+        <button class="tab-btn active" data-tab="react" type="button">React</button>
+        <button class="tab-btn" data-tab="vue" type="button">Vue</button>
+        <button class="tab-btn" data-tab="svelte" type="button">Svelte</button>
+        <button class="tab-btn" data-tab="wc" type="button">Web Component</button>
+        <button class="tab-btn" data-tab="svg" type="button">Raw SVG</button>
+        <button class="tab-btn" data-tab="prompt" type="button">Agent Prompt</button>
+      </div>
+      <pre class="code-box" id="modalCode"></pre>
+      <div class="modal-actions">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-primary" id="copyCodeBtn" type="button">Copy Snippet</button>
+          <button class="btn" id="downloadSvgBtn" type="button">Download SVG</button>
+          <button class="btn" id="downloadPngBtn" type="button">Download 2× PNG</button>
+        </div>
+        <span class="spot-id" id="modalIdBadge"></span>
+      </div>
+    </div>
+  </div>
+
+  <script src="./spots-bundle.js"></script>
+  <script>
+    (function () {
+      const CS = window.CraftSpots;
+      const state = {
+        query: "",
+        category: "all",
+        accent: "#6366F1",
+        theme: "light",
+        motion: "hover",
+        lang: "en",
+        activeSpot: null,
+        modalTheme: "light",
+        codeTab: "react",
+      };
+
+      const i18n = {
+        en: {
+          badge: "✦ 102 Animated UI Spot Illustrations · MIT Open Source",
+          title: "Consistent animated UI spot illustrations — plus the Agent Skill that draws more.",
+          sub: "Empty states, AI agents, errors, onboarding & feature spots with single-accent light/dark adaptation, semantic micro-motion, and headless-Chrome quantitative visual QA.",
+          browse: "Browse 102 Spots",
+          skillCta: "Add to Claude Code / Codex / Cursor",
+          searchPh: "Search 102 spots (e.g. empty, AI, 404, 收件箱)...",
+          allCat: "All",
+          hint: "Click any card to copy React / Vue / Svelte / SVG / Agent Prompt",
+          skillTitle: "Teach your AI agent to draw matching illustrations",
+          skillDesc: "Paste this prompt into Claude Code, Codex, or Cursor to install the craft-spots skill — complete with our deterministic engine, strict design grammar, and headless-Chrome quantitative visual self-check.",
+          copySkill: "Copy Install Prompt",
+          showing: (n) => "Showing " + n + " illustrations",
+        },
+        zh: {
+          badge: "✦ 102 张开源动态 UI 场景插画 · MIT 协议",
+          title: "风格严丝合缝的动态 UI 场景插画库 — 附带视觉自检 Agent Skill",
+          sub: "覆盖空状态、AI 智能体、搜索、报错、团队协作与开发者工具；单品牌主色自动推导浅深双主题，支持语义微动效与无头 Chrome 量化自检。",
+          browse: "浏览全部 102 张插画",
+          skillCta: "接入 Claude Code / Codex / Cursor",
+          searchPh: "搜索 102 张插画（如 空状态、AI、404、webhook）...",
+          allCat: "全部",
+          hint: "点击任意卡片，一键复制 React / Vue / Svelte / SVG 代码或 Agent 提示词",
+          skillTitle: "让你的 AI 编程助手照着同一画风继续画",
+          skillDesc: "把下面这段话直接发给 Claude Code、Codex 或 Cursor，即可自动加载 craft-spots Skill：固定渲染引擎 + 硬规则画风 + 无头 Chrome 量化自检。",
+          copySkill: "复制安装提示词",
+          showing: (n) => "共显示 " + n + " 张插画",
+        },
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      function toPascal(id) {
+        return id.split("-").map((p) => p[0].toUpperCase() + p.slice(1)).join("");
+      }
+
+      function applyRootAccent() {
+        document.documentElement.style.setProperty("--accent", state.accent);
+      }
+
+      function renderSwatches() {
+        const bar = $("swatchBar");
+        bar.innerHTML = "";
+        Object.values(CS.PALETTES).forEach((p) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "swatch" + (state.accent.toLowerCase() === p.hex.toLowerCase() ? " active" : "");
+          btn.style.background = p.hex;
+          btn.title = p.name + " " + p.hex;
+          btn.onclick = () => {
+            state.accent = p.hex;
+            applyRootAccent();
+            renderSwatches();
+            renderGrid();
+            if (state.activeSpot) renderModal();
+          };
+          bar.appendChild(btn);
+        });
+        const picker = document.createElement("input");
+        picker.type = "color";
+        picker.className = "color-picker";
+        picker.value = state.accent;
+        picker.title = "Custom Accent Hex";
+        picker.oninput = (e) => {
+          state.accent = e.target.value;
+          applyRootAccent();
+          renderGrid();
+          if (state.activeSpot) renderModal();
+        };
+        bar.appendChild(picker);
+      }
+
+      function renderCategories() {
+        const bar = $("categoryBar");
+        const t = i18n[state.lang];
+        const items = [{ id: "all", name: t.allCat, nameZh: t.allCat, count: CS.spots.length }].concat(
+          CS.CATEGORIES.map((c) => ({
+            ...c,
+            count: CS.spots.filter((s) => s.category === c.id).length,
+          }))
+        );
+        bar.innerHTML = items
+          .map(
+            (c) =>
+              '<button type="button" class="cat-pill' +
+              (state.category === c.id ? " active" : "") +
+              '" data-cat="' +
+              c.id +
+              '">' +
+              (state.lang === "zh" ? c.nameZh : c.name) +
+              " (" +
+              c.count +
+              ")</button>"
+          )
+          .join("");
+        bar.querySelectorAll(".cat-pill").forEach((b) => {
+          b.onclick = () => {
+            state.category = b.dataset.cat;
+            renderCategories();
+            renderGrid();
+          };
+        });
+      }
+
+      function renderGrid() {
+        const list = CS.searchSpots(state.query, state.category);
+        $("countLabel").textContent = i18n[state.lang].showing(list.length);
+        const grid = $("spotGrid");
+        grid.innerHTML = list
+          .map((s) => {
+            const svg = CS.renderSpot(s, {
+              accent: state.accent,
+              theme: state.theme,
+              trigger: state.motion,
+              width: 240,
+              height: 180,
+            });
+            const label = state.lang === "zh" ? s.nameZh : s.name;
+            return (
+              '<article class="spot-card" data-id="' +
+              s.id +
+              '">' +
+              '<div class="spot-stage">' +
+              svg +
+              "</div>" +
+              '<div class="spot-meta"><span class="spot-title">' +
+              label +
+              '</span><span class="spot-id">' +
+              s.id +
+              "</span></div>" +
+              "</article>"
+            );
+          })
+          .join("");
+
+        grid.querySelectorAll(".spot-card").forEach((el) => {
+          el.onclick = () => {
+            state.activeSpot = CS.getSpot(el.dataset.id);
+            state.modalTheme = state.theme;
+            renderModal();
+            $("modalBackdrop").classList.add("open");
+          };
+        });
+      }
+
+      function getSnippet(spot, tab) {
+        const comp = toPascal(spot.id);
+        const accent = state.accent;
+        const theme = state.modalTheme;
+        const trigger = state.motion;
+        switch (tab) {
+          case "react":
+            return 'import { ' + comp + ' } from "@craft-spots/react";
+
+export function EmptyState() {
+  return <' + comp + ' accent="' + accent + '" theme="' + theme + '" trigger="' + trigger + '" />;
+}';
+          case "vue":
+            return '<script setup>
+import { CraftSpot } from "@craft-spots/vue";
+</script>
+
+<template>
+  <CraftSpot name="' + spot.id + '" accent="' + accent + '" theme="' + theme + '" trigger="' + trigger + '" />
+</template>';
+          case "svelte":
+            return '<script>
+  import { CraftSpot } from "@craft-spots/svelte";
+</script>
+
+<CraftSpot name="' + spot.id + '" accent="' + accent + '" theme="' + theme + '" trigger="' + trigger + '" />';
+          case "wc":
+            return '<script type="module" src="https://cdn.jsdelivr.net/gh/averycraftlab/craft-spots@main/packages/core/web-component.js"></script>
+
+<craft-spot name="' + spot.id + '" accent="' + accent + '" theme="' + theme + '" trigger="' + trigger + '"></craft-spot>';
+          case "svg":
+            return CS.renderSpot(spot, { accent, theme, trigger, width: 240, height: 180 });
+          case "prompt":
+            return 'Using the craft-spots skill (PROMPT.md + src/primitives.js), draw a new animated spot illustration matching the style of "' + spot.id + '" (' + spot.name + ') with brand accent ' + accent + ', then verify it via: node scripts/check.mjs --only <new-id> --with ' + spot.id;
+          default:
+            return "";
+        }
+      }
+
+      function renderModal() {
+        const spot = state.activeSpot;
+        if (!spot) return;
+        $("modalTitle").textContent = (state.lang === "zh" ? spot.nameZh + " · " + spot.name : spot.name);
+        $("modalDesc").textContent = spot.description;
+        $("modalIdBadge").textContent = spot.id;
+        $("modalMotionText").textContent = "Motion: " + spot.motionSummary;
+
+        const preview = $("modalPreview");
+        preview.className = "modal-preview " + (state.modalTheme === "dark" ? "preview-dark" : "preview-light");
+        $("modalThemeToggle").textContent = state.modalTheme === "dark" ? "Switch Light" : "Switch Dark";
+
+        $("modalSvgHost").innerHTML = CS.renderSpot(spot, {
+          accent: state.accent,
+          theme: state.modalTheme,
+          trigger: "always",
+          width: 300,
+          height: 225,
+          scopeId: "cs-modal-" + spot.id,
+        });
+
+        $("modalCode").textContent = getSnippet(spot, state.codeTab);
+      }
+
+      function applyLanguage() {
+        const t = i18n[state.lang];
+        $("heroBadge").textContent = t.badge;
+        $("heroTitle").textContent = t.title;
+        $("heroSub").textContent = t.sub;
+        $("ctaBrowse").textContent = t.browse;
+        $("ctaSkill").textContent = t.skillCta;
+        $("searchInput").placeholder = t.searchPh;
+        $("hintLabel").textContent = t.hint;
+        $("skillTitle").textContent = t.skillTitle;
+        $("skillDesc").textContent = t.skillDesc;
+        $("copySkillBtn").textContent = t.copySkill;
+        $("langBtn").textContent = state.lang === "en" ? "中文" : "EN";
+        renderCategories();
+        renderGrid();
+      }
+
+      // Wire events
+      $("searchInput").oninput = (e) => {
+        state.query = e.target.value;
+        renderGrid();
+      };
+
+      $("motionBar").querySelectorAll("button").forEach((btn) => {
+        btn.onclick = () => {
+          state.motion = btn.dataset.motion;
+          $("motionBar").querySelectorAll("button").forEach((b) => b.classList.toggle("active", b === btn));
+          renderGrid();
+        };
+      });
+
+      $("themeBtn").onclick = () => {
+        state.theme = state.theme === "light" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", state.theme);
+        $("themeBtn").textContent = state.theme === "light" ? "Dark" : "Light";
+        renderGrid();
+      };
+
+      $("langBtn").onclick = () => {
+        state.lang = state.lang === "en" ? "zh" : "en";
+        applyLanguage();
+      };
+
+      $("closeModalBtn").onclick = () => $("modalBackdrop").classList.remove("open");
+      $("modalBackdrop").onclick = (e) => {
+        if (e.target === $("modalBackdrop")) $("modalBackdrop").classList.remove("open");
+      };
+
+      $("modalThemeToggle").onclick = () => {
+        state.modalTheme = state.modalTheme === "light" ? "dark" : "light";
+        renderModal();
+      };
+
+      $("codeTabs").querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.onclick = () => {
+          state.codeTab = btn.dataset.tab;
+          $("codeTabs").querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          renderModal();
+        };
+      });
+
+      $("copyCodeBtn").onclick = async () => {
+        await navigator.clipboard.writeText($("modalCode").textContent);
+        const orig = $("copyCodeBtn").textContent;
+        $("copyCodeBtn").textContent = "Copied ✓";
+        setTimeout(() => ($("copyCodeBtn").textContent = orig), 1400);
+      };
+
+      $("copySkillBtn").onclick = async () => {
+        await navigator.clipboard.writeText($("skillPromptBox").textContent);
+        const orig = $("copySkillBtn").textContent;
+        $("copySkillBtn").textContent = "Copied ✓";
+        setTimeout(() => ($("copySkillBtn").textContent = orig), 1400);
+      };
+
+      $("downloadSvgBtn").onclick = () => {
+        if (!state.activeSpot) return;
+        const svg = CS.renderSpot(state.activeSpot, {
+          accent: state.accent,
+          theme: state.modalTheme,
+          trigger: state.motion,
+          width: 240,
+          height: 180,
+        });
+        const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = state.activeSpot.id + "-" + state.modalTheme + ".svg";
+        a.click();
+      };
+
+      $("downloadPngBtn").onclick = () => {
+        if (!state.activeSpot) return;
+        const svg = CS.renderSpot(state.activeSpot, {
+          accent: state.accent,
+          theme: state.modalTheme,
+          trigger: "none",
+          width: 480,
+          height: 360,
+        });
+        const img = new Image();
+        const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml;charset=utf-8" }));
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          canvas.width = 480;
+          canvas.height = 360;
+          const ctx = canvas.getContext("2d");
+          ctx.fillStyle = state.modalTheme === "dark" ? "#09090B" : "#FFFFFF";
+          ctx.fillRect(0, 0, 480, 360);
+          ctx.drawImage(img, 0, 0, 480, 360);
+          URL.revokeObjectURL(url);
+          const a = document.createElement("a");
+          a.href = canvas.toDataURL("image/png");
+          a.download = state.activeSpot.id + "-" + state.modalTheme + "@2x.png";
+          a.click();
+        };
+        img.src = url;
+      };
+
+      applyRootAccent();
+      renderSwatches();
+      renderCategories();
+      renderGrid();
+    })();
+  </script>
+</body>
+</html>

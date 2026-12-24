@@ -670,31 +670,40 @@
         const accent = state.accent;
         const theme = state.modalTheme;
         const trigger = state.motion;
+        const endScript = "</" + "script>";
         switch (tab) {
           case "react":
-            return 'import { ' + comp + ' } from "@craft-spots/react";
-
-export function EmptyState() {
-  return <' + comp + ' accent="' + accent + '" theme="' + theme + '" trigger="' + trigger + '" />;
-}';
+            return [
+              'import { ' + comp + ' } from "@craft-spots/react";',
+              '',
+              'export function EmptyState() {',
+              '  return <' + comp + ' accent="' + accent + '" theme="' + theme + '" trigger="' + trigger + '" />;',
+              '}',
+            ].join("\n");
           case "vue":
-            return '<script setup>
-import { CraftSpot } from "@craft-spots/vue";
-</script>
-
-<template>
-  <CraftSpot name="' + spot.id + '" accent="' + accent + '" theme="' + theme + '" trigger="' + trigger + '" />
-</template>';
+            return [
+              '<script setup>',
+              'import { CraftSpot } from "@craft-spots/vue";',
+              endScript,
+              '',
+              '<template>',
+              '  <CraftSpot name="' + spot.id + '" accent="' + accent + '" theme="' + theme + '" trigger="' + trigger + '" />',
+              '</template>',
+            ].join("\n");
           case "svelte":
-            return '<script>
-  import { CraftSpot } from "@craft-spots/svelte";
-</script>
-
-<CraftSpot name="' + spot.id + '" accent="' + accent + '" theme="' + theme + '" trigger="' + trigger + '" />';
+            return [
+              '<script>',
+              '  import { CraftSpot } from "@craft-spots/svelte";',
+              endScript,
+              '',
+              '<CraftSpot name="' + spot.id + '" accent="' + accent + '" theme="' + theme + '" trigger="' + trigger + '" />',
+            ].join("\n");
           case "wc":
-            return '<script type="module" src="https://cdn.jsdelivr.net/gh/averycraftlab/craft-spots@main/packages/core/web-component.js"></script>
-
-<craft-spot name="' + spot.id + '" accent="' + accent + '" theme="' + theme + '" trigger="' + trigger + '"></craft-spot>';
+            return [
+              '<script type="module" src="https://cdn.jsdelivr.net/gh/averycraftlab/craft-spots@main/packages/core/web-component.js">' + endScript,
+              '',
+              '<craft-spot name="' + spot.id + '" accent="' + accent + '" theme="' + theme + '" trigger="' + trigger + '"></craft-spot>',
+            ].join("\n");
           case "svg":
             return CS.renderSpot(spot, { accent, theme, trigger, width: 240, height: 180 });
           case "prompt":

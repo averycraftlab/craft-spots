@@ -1,6 +1,6 @@
 {
   "accent": "#6366F1",
-  "count": 102,
+  "count": 108,
   "spots": [
     {
       "id": "empty-inbox",
@@ -113,6 +113,14 @@
       "category": "empty",
       "light": "light/no-tags.svg",
       "dark": "dark/no-tags.svg"
+    },
+    {
+      "id": "empty-trash",
+      "name": "Trash Empty",
+      "nameZh": "回收站已清空",
+      "category": "empty",
+      "light": "light/empty-trash.svg",
+      "dark": "dark/empty-trash.svg"
     },
     {
       "id": "no-results",
@@ -291,6 +299,14 @@
       "dark": "dark/safety-guard.svg"
     },
     {
+      "id": "ai-translation",
+      "name": "AI Translation",
+      "nameZh": "AI 多语言翻译",
+      "category": "ai",
+      "light": "light/ai-translation.svg",
+      "dark": "dark/ai-translation.svg"
+    },
+    {
       "id": "error-404",
       "name": "Page Not Found (404)",
       "nameZh": "页面未找到 404",
@@ -451,6 +467,14 @@
       "dark": "dark/export-ready.svg"
     },
     {
+      "id": "onboarding-welcome",
+      "name": "Onboarding Welcome",
+      "nameZh": "新手引导欢迎",
+      "category": "success",
+      "light": "light/onboarding-welcome.svg",
+      "dark": "dark/onboarding-welcome.svg"
+    },
+    {
       "id": "login-key",
       "name": "Sign In Key",
       "nameZh": "密钥登录",
@@ -529,6 +553,14 @@
       "category": "security",
       "light": "light/sso-handshake.svg",
       "dark": "dark/sso-handshake.svg"
+    },
+    {
+      "id": "cookie-preferences",
+      "name": "Cookie Preferences",
+      "nameZh": "Cookie 偏好设置",
+      "category": "security",
+      "light": "light/cookie-preferences.svg",
+      "dark": "dark/cookie-preferences.svg"
     },
     {
       "id": "drag-drop-upload",
@@ -691,6 +723,14 @@
       "dark": "dark/feedback-board.svg"
     },
     {
+      "id": "referral-gift",
+      "name": "Referral Gift",
+      "nameZh": "邀请有礼",
+      "category": "team",
+      "light": "light/referral-gift.svg",
+      "dark": "dark/referral-gift.svg"
+    },
+    {
       "id": "revenue-chart",
       "name": "Revenue Growth",
       "nameZh": "营收增长图表",
@@ -817,6 +857,14 @@
       "category": "developer",
       "light": "light/sdk-package.svg",
       "dark": "dark/sdk-package.svg"
+    },
+    {
+      "id": "theme-switcher",
+      "name": "Theme Switcher",
+      "nameZh": "深浅主题切换",
+      "category": "developer",
+      "light": "light/theme-switcher.svg",
+      "dark": "dark/theme-switcher.svg"
     }
   ]
 }

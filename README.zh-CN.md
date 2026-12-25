@@ -2,11 +2,11 @@
 
 # craft-spots
 
-**风格严丝合缝的开源动态 UI 场景插画库 — 附带 102 张即拿即用的高频插画与无头 Chrome 量化自检 Agent Skill。**
+**风格严丝合缝的开源动态 UI 场景插画库 — 附带 108 张即拿即用的高频插画与无头 Chrome 量化自检 Agent Skill。**
 
 [![CI](https://github.com/averycraftlab/craft-spots/actions/workflows/ci.yml/badge.svg)](https://github.com/averycraftlab/craft-spots/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![插画数量](https://img.shields.io/badge/spots-102%20张动态插画-6366F1.svg)](https://averycraftlab.github.io/craft-spots/)
+[![插画数量](https://img.shields.io/badge/spots-108%20张动态插画-6366F1.svg)](https://averycraftlab.github.io/craft-spots/)
 [![在线选图官网](https://img.shields.io/badge/官网-在线实时改色选图-10B981.svg)](https://averycraftlab.github.io/craft-spots/)
 
 [在线交互式选图官网](https://averycraftlab.github.io/craft-spots/) · [English](README.md) · [Agent Skill (`SKILL.md`)](SKILL.md) · [视觉硬规则 (`PROMPT.md`)](PROMPT.md)
@@ -29,7 +29,15 @@
 | --- | --- |
 | **1. 固定渲染与动效引擎（`src/engine.js`）** | 只需传入 **1 个品牌主色 Hex**（如 `#6366F1`），自动推导浅色/深色双主题 Token、独立作用域微动效 Keyframes，并自动尊重 `prefers-reduced-motion`。 |
 | **2. 无头 Chrome 量化自检 Agent Skill** | `SKILL.md` + `PROMPT.md` + `scripts/check.mjs` 在真实无头 Chrome 中渲染浅色、深色、120×90 小图和动效帧，自动检测越界裁切、构图重心、深浅对比度与重复哈希，直到 **100% 通过**。 |
-| **3. 102 张开源成品库 + 在线选图官网** | 覆盖空状态、搜索、AI 智能体、报错、成功反馈、安全认证、文件媒体、团队协作、数据计费、开发者工具 10 大类，原生支持 **React / Vue / Svelte / Web Component / 静态 SVG**。 |
+| **3. 108 张开源成品库 + 在线选图官网** | 覆盖空状态、搜索、AI 智能体、报错、成功反馈、安全认证、文件媒体、团队协作、数据计费、开发者工具 10 大类，原生支持 **React / Vue / Svelte / Web Component / 静态 SVG**。 |
+
+<br />
+
+## 盲测证明：仅凭 `SKILL.md` + `PROMPT.md` 续画 6 张全新插画
+
+下面右侧 6 张全新场景（新手引导 `onboarding-welcome`、Cookie 偏好 `cookie-preferences`、AI 翻译 `ai-translation`、清空回收站 `empty-trash`、邀请有礼 `referral-gift`、深浅主题切换 `theme-switcher`）完全遵循 `SKILL.md` 与 `PROMPT.md` 绘制，并与左侧 3 张既有基准插画一起通过 `node scripts/check.mjs` 无头 Chrome 量化自检（**9/9 通过**，全库 **108/108 零重复**）：
+
+![Agent Skill 盲测风格一致性对比](assets/skill-blind.png)
 
 <br />
 
@@ -63,7 +71,7 @@ npx skills add averycraftlab/craft-spots
   ```bash
   node scripts/export.mjs --accent "#10B981"
   ```
-- **运行全量无头 Chrome 量化视觉自检（102/102）**：
+- **运行全量无头 Chrome 量化视觉自检（108/108）**：
   ```bash
   npm run verify:all
   ```

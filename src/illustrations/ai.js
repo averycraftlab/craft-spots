@@ -325,4 +325,32 @@ export const aiSpots = [
       plus(68, 58, 3.5),
     ].join(""),
   },
+  {
+    id: "ai-translation",
+    name: "AI Translation",
+    nameZh: "AI 多语言翻译",
+    category: "ai",
+    keywords: ["translate", "i18n", "localization", "language", "multilingual", "翻译", "多语言", "国际化"],
+    description: "Paired language cards bridged by animated bidirectional translation arcs.",
+    motionSummary: "Bidirectional dashed swap arrows flow smoothly between the A and 文 cards.",
+    render: () => [
+      backdrop("pill"),
+      shadow(120, 152, 60, 7),
+      // Back left language card ("A")
+      card(50, 44, 72, 72, { rx: 12, fill: "var(--cs-surface-2)" }),
+      `<text x="86" y="92" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="32" font-weight="800" fill="var(--cs-ink)">A</text>`,
+      // Front right language card ("文") with opaque surface
+      `<g class="cs-anim cs-float">`,
+      card(118, 64, 72, 72, { rx: 12, fill: "var(--cs-surface)" }),
+      card(126, 72, 56, 56, { rx: 8, fill: "var(--cs-accent-soft)", stroke: "none", sw: 0 }),
+      `<text x="154" y="110" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="28" font-weight="800" fill="var(--cs-accent)">文</text>`,
+      `</g>`,
+      // Curved swap arcs
+      `<path class="cs-anim cs-dash" d="M130 50c14-4 28 2 34 12" stroke="var(--cs-accent)" stroke-width="2.2" stroke-dasharray="5 3" stroke-linecap="round"/>`,
+      `<path d="M159 58l6 5 2-7" stroke="var(--cs-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`,
+      `<path class="cs-anim cs-dash" d="M108 130c-14 4-28-2-34-12" stroke="var(--cs-ink)" stroke-width="2" stroke-dasharray="5 3" stroke-linecap="round"/>`,
+      `<path d="M79 122l-6-5-2 7" stroke="var(--cs-ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`,
+      sparkle(184, 44, 5.5),
+    ].join(""),
+  },
 ];

@@ -231,4 +231,34 @@ export const successSpots = [
       sparkle(60, 52, 5),
     ].join(""),
   },
+  {
+    id: "onboarding-welcome",
+    name: "Onboarding Welcome",
+    nameZh: "新手引导欢迎",
+    category: "success",
+    keywords: ["onboarding", "welcome", "portal", "start", "tour", "新手引导", "欢迎页"],
+    description: "An open architectural welcome portal revealing a rising accent sun and clear path forward.",
+    motionSummary: "Rising sun and welcome sparkle gently lift inside the open portal arch.",
+    render: () => [
+      backdrop("arch"),
+      shadow(120, 152, 54, 7),
+      // Outer portal arch frame
+      `<path d="M78 140V82a42 42 0 0 1 84 0v58H78Z" fill="var(--cs-surface)" stroke="var(--cs-ink)" stroke-width="2" stroke-linejoin="round"/>`,
+      // Inner tinted arch sky
+      `<path d="M88 138V84a32 32 0 0 1 64 0v54H88Z" fill="var(--cs-accent-soft)" stroke="var(--cs-ink)" stroke-width="1.6"/>`,
+      // Rising sun inside arch
+      `<g class="cs-anim cs-rise">`,
+      `<path d="M102 108a18 18 0 0 1 36 0H102Z" fill="var(--cs-accent)" stroke="var(--cs-ink)" stroke-width="1.8" stroke-linejoin="round"/>`,
+      `<path d="M120 78v6M100 88l4 4M140 88l-4 4" stroke="var(--cs-accent)" stroke-width="2" stroke-linecap="round"/>`,
+      `</g>`,
+      // Stepping path floor
+      `<path d="M88 108h64v30H88v-30Z" fill="var(--cs-surface-2)" stroke="var(--cs-ink)" stroke-width="1.6"/>`,
+      `<path d="M112 108l-10 30M128 108l10 30" stroke="var(--cs-ink-muted)" stroke-width="1.5" stroke-linecap="round"/>`,
+      // Open swung door leaf on left
+      `<path d="M78 78L60 66v68l18 6V78Z" fill="var(--cs-surface)" stroke="var(--cs-ink)" stroke-width="2" stroke-linejoin="round"/>`,
+      `<circle cx="71" cy="106" r="2.5" fill="var(--cs-accent)"/>`,
+      sparkle(168, 48, 6.5),
+      plus(62, 48, 3.5),
+    ].join(""),
+  },
 ];

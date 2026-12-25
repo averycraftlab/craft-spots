@@ -57,3 +57,18 @@ Required passing thresholds:
 - Bounding box strictly inside `0..240 × 0..180` (±4px tolerance)
 - Light mode, Dark mode, and `120×90` small-size visible pixel ratio >= 6%
 - >= 1 active CSS animation verified in headless Chromium
+
+## 7. Primitive Reference (`src/primitives.js`)
+- `backdrop(variant, { cx?, cy?, dots? })` — variants: `"blob" | "pill" | "arch" | "halo" | "diamond" | "cloud-bg"`
+- `shadow(cx = 120, cy = 152, rx = 56, ry = 7)` — keep primary subject above `y = 142` for crisp 10px ground separation
+- `card(x, y, w, h, { rx?, fill?, stroke?, sw?, dash? })` — rounded container card
+- `appWindow(x, y, w, h, { rx?, headerH?, fill? })` — browser/app frame with 3 dots
+- `textLine(x, y, w, h = 5, fill)` — pill-capped skeleton text bar
+- `badge(cx, cy, r = 14, inner, { fill?, stroke?, cls? })` — circular accent badge
+- `sparkle(x, y, r = 7, cls)` / `plus(x, y, r = 4, cls)` — editorial accents (keep 1–2 per spot)
+- `avatar(cx, cy, r, accentFill)`, `cloud(cx, cy, s, fill)`, `shield(cx, cy, w, h, fill)`, `bubble(x, y, w, h, tail, fill)`, `gear(cx, cy, rOuter, rInner, teeth, fill)`, `magnifier(cx, cy, r, cls, inner)`, `docSheet(x, y, w, h, fold, fill)`
+
+## 8. Silhouette & Small-Size Clarity (`120×90`)
+- Every illustration must be recognizable in under 1 second at half size (`120×90`).
+- Avoid micro-details smaller than `3px` or tiny body text; if using a glyph (`404`, `A`, `文`, `?`, `@`), keep `font-size >= 14` and bold weight.
+- Never let a floating lid, badge, or sparkle touch `y < 24` or `x < 24 / x > 216`.

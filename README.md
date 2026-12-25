@@ -2,11 +2,11 @@
 
 # craft-spots
 
-**An agent skill that draws animated UI spot illustrations in one consistent style — plus 102 open-source empty states &amp; feature spots.**
+**An agent skill that draws animated UI spot illustrations in one consistent style — plus 108 open-source empty states &amp; feature spots.**
 
 [![CI](https://github.com/averycraftlab/craft-spots/actions/workflows/ci.yml/badge.svg)](https://github.com/averycraftlab/craft-spots/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Illustrations](https://img.shields.io/badge/spots-102%20animated-6366F1.svg)](https://averycraftlab.github.io/craft-spots/)
+[![Illustrations](https://img.shields.io/badge/spots-108%20animated-6366F1.svg)](https://averycraftlab.github.io/craft-spots/)
 [![Live Gallery](https://img.shields.io/badge/gallery-live%20demo-10B981.svg)](https://averycraftlab.github.io/craft-spots/)
 
 [Live Interactive Gallery](https://averycraftlab.github.io/craft-spots/) · [简体中文](README.zh-CN.md) · [Agent Skill (`SKILL.md`)](SKILL.md) · [Design Grammar (`PROMPT.md`)](PROMPT.md)
@@ -29,7 +29,15 @@ Most SaaS &amp; AI apps need crisp empty states, onboarding spots, and error ill
 | --- | --- |
 | **1. Deterministic Engine (`src/engine.js`)** | Pass **one brand accent hex** (e.g. `#6366F1`). The engine derives balanced Light &amp; Dark CSS tokens, scoped micro-motion keyframes, and `prefers-reduced-motion` fallbacks automatically. |
 | **2. Visual Self-Check Agent Skill** | `SKILL.md` + `PROMPT.md` + `scripts/check.mjs` renders new AI-drawn spots in **headless Chrome**, measures bounding-box safe zones, balance, light/dark pixel contrast, 120×90 legibility, and duplicate hashes until **100% pass**. |
-| **3. 102 Open-Source Spots + Interactive Gallery** | 10 categories (Empty States, Search, AI &amp; Agents, Errors, Success, Security, Files, Team, Analytics, Developer) ready for **React, Vue, Svelte, Web Components &amp; static SVG**. |
+| **3. 108 Open-Source Spots + Interactive Gallery** | 10 categories (Empty States, Search, AI &amp; Agents, Errors, Success, Security, Files, Team, Analytics, Developer) ready for **React, Vue, Svelte, Web Components &amp; static SVG**. |
+
+<br />
+
+## Proof: Drawn Blind From `SKILL.md` + `PROMPT.md`
+
+These 6 new UI scenarios (`onboarding-welcome`, `cookie-preferences`, `ai-translation`, `empty-trash`, `referral-gift`, `theme-switcher`) were drawn in a fresh pass following only `SKILL.md` and `PROMPT.md`, then verified side-by-side against existing reference spots with `node scripts/check.mjs` (**9/9 pass**, **108/108 unique**):
+
+![Agent Skill blind-test comparison](assets/skill-blind.png)
 
 <br />
 
@@ -101,7 +109,7 @@ import { CraftSpot } from "craft-spots/packages/vue";
 
 ### Static SVGs
 
-All 102 illustrations are pre-exported in both themes under `packages/static/light/` and `packages/static/dark/`, or re-exported with your brand color in one command:
+All 108 illustrations are pre-exported in both themes under `packages/static/light/` and `packages/static/dark/`, or re-exported with your brand color in one command:
 
 ```bash
 node scripts/export.mjs --accent "#10B981"
@@ -109,20 +117,20 @@ node scripts/export.mjs --accent "#10B981"
 
 ---
 
-## 102 Illustrations Across 10 Categories
+## 108 Illustrations Across 10 Categories
 
 Browse, search, recolor, toggle Light/Dark, and export SVG or 2× PNG at **[averycraftlab.github.io/craft-spots](https://averycraftlab.github.io/craft-spots/)**:
 
-- **Empty States (14)**: `empty-inbox`, `no-messages`, `empty-folder`, `no-projects`, `empty-cart`, `no-notifications`, `empty-calendar`, `no-bookmarks`, `empty-activity`, `no-comments`, `empty-table`, `no-uploads`, `empty-workspace`, `no-tags`
+- **Empty States (15)**: `empty-inbox`, `no-messages`, `empty-folder`, `no-projects`, `empty-cart`, `no-notifications`, `empty-calendar`, `no-bookmarks`, `empty-activity`, `no-comments`, `empty-table`, `no-uploads`, `empty-workspace`, `no-tags`, `empty-trash`
 - **Search &amp; Discovery (10)**: `no-results`, `empty-filter`, `lost-compass`, `global-search`, `command-palette`, `explore-map`, `broken-filter`, `saved-searches`, `radar-scan`, `trending-empty`
-- **AI &amp; Agents (12)**: `ai-thinking`, `prompt-composer`, `agent-workflow`, `context-window`, `knowledge-base`, `code-generation`, `voice-assistant`, `vision-scan`, `model-training`, `memory-graph`, `tool-calling`, `safety-guard`
+- **AI &amp; Agents (13)**: `ai-thinking`, `prompt-composer`, `agent-workflow`, `context-window`, `knowledge-base`, `code-generation`, `voice-assistant`, `vision-scan`, `model-training`, `memory-graph`, `tool-calling`, `safety-guard`, `ai-translation`
 - **Errors &amp; Status (10)**: `error-404`, `error-500`, `offline-network`, `maintenance-mode`, `request-timeout`, `access-denied`, `rate-limited`, `broken-link`, `sync-conflict`, `deprecated-notice`
-- **Success &amp; Milestones (10)**: `task-complete`, `rocket-launch`, `milestone-trophy`, `payment-success`, `account-verified`, `deploy-live`, `inbox-zero`, `streak-flame`, `celebration-burst`, `export-ready`
-- **Auth &amp; Security (10)**: `login-key`, `two-factor-shield`, `passkey-bio`, `locked-vault`, `api-token`, `encrypted-cloud`, `audit-log`, `privacy-mask`, `session-expired`, `sso-handshake`
+- **Success &amp; Milestones (11)**: `task-complete`, `rocket-launch`, `milestone-trophy`, `payment-success`, `account-verified`, `deploy-live`, `inbox-zero`, `streak-flame`, `celebration-burst`, `export-ready`, `onboarding-welcome`
+- **Auth &amp; Security (11)**: `login-key`, `two-factor-shield`, `passkey-bio`, `locked-vault`, `api-token`, `encrypted-cloud`, `audit-log`, `privacy-mask`, `session-expired`, `sso-handshake`, `cookie-preferences`
 - **Files &amp; Media (10)**: `drag-drop-upload`, `cloud-sync`, `document-draft`, `pdf-export`, `image-gallery`, `video-render`, `archive-zip`, `version-diff`, `markdown-notes`, `audio-waveform`
-- **Team &amp; Collaboration (10)**: `invite-team`, `shared-workspace`, `live-comments`, `code-review`, `handoff-relay`, `video-meeting`, `role-permissions`, `org-chart`, `mention-bell`, `feedback-board`
+- **Team &amp; Collaboration (11)**: `invite-team`, `shared-workspace`, `live-comments`, `code-review`, `handoff-relay`, `video-meeting`, `role-permissions`, `org-chart`, `mention-bell`, `feedback-board`, `referral-gift`
 - **Analytics &amp; Billing (8)**: `revenue-chart`, `usage-meter`, `upgrade-crown`, `invoice-receipt`, `plan-compare`, `funnel-drop`, `live-metrics`, `quota-warning`
-- **Developer &amp; DevOps (8)**: `webhook-plug`, `terminal-cli`, `git-branch`, `api-endpoints`, `database-cluster`, `ci-pipeline`, `plugin-store`, `sdk-package`
+- **Developer &amp; DevOps (9)**: `webhook-plug`, `terminal-cli`, `git-branch`, `api-endpoints`, `database-cluster`, `ci-pipeline`, `plugin-store`, `sdk-package`, `theme-switcher`
 
 ---
 
@@ -131,7 +139,7 @@ Browse, search, recolor, toggle Light/Dark, and export SVG or 2× PNG at **[aver
 Every illustration in `craft-spots` passes automated verification in real Chromium:
 
 ```bash
-# Verify all 102 illustrations + generate light/dark contact sheets
+# Verify all 108 illustrations + generate light/dark contact sheets
 npm run check
 
 # Verify a newly drawn illustration side-by-side with reference spots

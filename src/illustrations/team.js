@@ -247,4 +247,32 @@ export const teamSpots = [
       sparkle(184, 40, 5),
     ].join(""),
   },
+  {
+    id: "referral-gift",
+    name: "Referral Gift",
+    nameZh: "邀请有礼",
+    category: "team",
+    keywords: ["gift", "referral", "reward", "bonus", "invite", "礼物", "邀请有礼", "奖励"],
+    description: "A crisp ribbon-wrapped gift box with a floating lid releasing celebratory sparkles.",
+    motionSummary: "Gift lid and ribbon bow float upward to reveal celebratory sparkles.",
+    render: () => [
+      backdrop("diamond"),
+      shadow(120, 152, 52, 7),
+      // Gift box body
+      card(74, 82, 92, 58, { rx: 9, fill: "var(--cs-surface)" }),
+      // Vertical ribbon on body
+      `<rect x="111" y="82" width="18" height="58" fill="var(--cs-accent)" stroke="var(--cs-ink)" stroke-width="2"/>`,
+      // Floating lid + bow
+      `<g class="cs-anim cs-float">`,
+      // Bow loops
+      `<path d="M120 58c-6-14-24-16-24-5 0 9 14 9 24 5Z" fill="var(--cs-accent-soft)" stroke="var(--cs-ink)" stroke-width="2" stroke-linejoin="round"/>`,
+      `<path d="M120 58c6-14 24-16 24-5 0 9-14 9-24 5Z" fill="var(--cs-accent-soft)" stroke="var(--cs-ink)" stroke-width="2" stroke-linejoin="round"/>`,
+      // Lid
+      card(68, 58, 104, 18, { rx: 6, fill: "var(--cs-surface)" }),
+      `<rect x="111" y="58" width="18" height="18" fill="var(--cs-accent)" stroke="var(--cs-ink)" stroke-width="2"/>`,
+      `</g>`,
+      sparkle(64, 48, 6),
+      sparkle(176, 46, 5.5),
+    ].join(""),
+  },
 ];

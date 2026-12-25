@@ -20,8 +20,8 @@ import * as corePkg from "../packages/core/index.js";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 
-test("library contains at least 102 distinct spots across 10 categories", () => {
-  assert.ok(spots.length >= 102, `Expected >= 102 spots, got ${spots.length}`);
+test("library contains at least 108 distinct spots across 10 categories", () => {
+  assert.ok(spots.length >= 108, `Expected >= 108 spots, got ${spots.length}`);
   assert.equal(CATEGORIES.length, 10);
 
   const ids = new Set();
@@ -73,7 +73,7 @@ test("searchSpots matches English, Chinese, and category filters", () => {
   assert.ok(searchSpots("收件箱").some((s) => s.id === "empty-inbox"));
   assert.ok(searchSpots("404").some((s) => s.id === "error-404"));
   assert.ok(searchSpots("", "ai").every((s) => s.category === "ai"));
-  assert.equal(searchSpots("", "ai").length, 12);
+  assert.equal(searchSpots("", "ai").length, 13);
 });
 
 test("evaluateSpotMetrics catches clipping, missing motion, and low visibility", () => {
@@ -113,4 +113,21 @@ test("built packages and static SVG exports match source of truth", () => {
   assert.ok(fs.existsSync(path.join(ROOT, "packages/static/light/ai-thinking.svg")));
   assert.ok(fs.existsSync(path.join(ROOT, "packages/static/dark/ai-thinking.svg")));
   assert.ok(fs.existsSync(path.join(ROOT, "docs/spots-bundle.js")));
+});
+
+test("v0.1.1 skill blind-pass spots are present and render cleanly", () => {
+  const newIds = [
+    "onboarding-welcome",
+    "cookie-preferences",
+    "ai-translation",
+    "empty-trash",
+    "referral-gift",
+    "theme-switcher",
+  ];
+  for (const id of newIds) {
+    const s = getSpot(id);
+    assert.ok(s, `Missing new spot: ${id}`);
+    const svg = renderSpotById(id, { theme: "auto", accent: "#6366F1", trigger: "hover" });
+    assert.ok(svg.includes(`data-spot="${id}"`));
+  }
 });

@@ -34,6 +34,7 @@ export const EmptyTable = (props) => CraftSpot({ ...props, name: "empty-table" }
 export const NoUploads = (props) => CraftSpot({ ...props, name: "no-uploads" });
 export const EmptyWorkspace = (props) => CraftSpot({ ...props, name: "empty-workspace" });
 export const NoTags = (props) => CraftSpot({ ...props, name: "no-tags" });
+export const EmptyTrash = (props) => CraftSpot({ ...props, name: "empty-trash" });
 export const NoResults = (props) => CraftSpot({ ...props, name: "no-results" });
 export const EmptyFilter = (props) => CraftSpot({ ...props, name: "empty-filter" });
 export const LostCompass = (props) => CraftSpot({ ...props, name: "lost-compass" });
@@ -56,6 +57,7 @@ export const ModelTraining = (props) => CraftSpot({ ...props, name: "model-train
 export const MemoryGraph = (props) => CraftSpot({ ...props, name: "memory-graph" });
 export const ToolCalling = (props) => CraftSpot({ ...props, name: "tool-calling" });
 export const SafetyGuard = (props) => CraftSpot({ ...props, name: "safety-guard" });
+export const AiTranslation = (props) => CraftSpot({ ...props, name: "ai-translation" });
 export const Error404 = (props) => CraftSpot({ ...props, name: "error-404" });
 export const Error500 = (props) => CraftSpot({ ...props, name: "error-500" });
 export const OfflineNetwork = (props) => CraftSpot({ ...props, name: "offline-network" });
@@ -76,6 +78,7 @@ export const InboxZero = (props) => CraftSpot({ ...props, name: "inbox-zero" });
 export const StreakFlame = (props) => CraftSpot({ ...props, name: "streak-flame" });
 export const CelebrationBurst = (props) => CraftSpot({ ...props, name: "celebration-burst" });
 export const ExportReady = (props) => CraftSpot({ ...props, name: "export-ready" });
+export const OnboardingWelcome = (props) => CraftSpot({ ...props, name: "onboarding-welcome" });
 export const LoginKey = (props) => CraftSpot({ ...props, name: "login-key" });
 export const TwoFactorShield = (props) => CraftSpot({ ...props, name: "two-factor-shield" });
 export const PasskeyBio = (props) => CraftSpot({ ...props, name: "passkey-bio" });
@@ -86,6 +89,7 @@ export const AuditLog = (props) => CraftSpot({ ...props, name: "audit-log" });
 export const PrivacyMask = (props) => CraftSpot({ ...props, name: "privacy-mask" });
 export const SessionExpired = (props) => CraftSpot({ ...props, name: "session-expired" });
 export const SsoHandshake = (props) => CraftSpot({ ...props, name: "sso-handshake" });
+export const CookiePreferences = (props) => CraftSpot({ ...props, name: "cookie-preferences" });
 export const DragDropUpload = (props) => CraftSpot({ ...props, name: "drag-drop-upload" });
 export const CloudSync = (props) => CraftSpot({ ...props, name: "cloud-sync" });
 export const DocumentDraft = (props) => CraftSpot({ ...props, name: "document-draft" });
@@ -106,6 +110,7 @@ export const RolePermissions = (props) => CraftSpot({ ...props, name: "role-perm
 export const OrgChart = (props) => CraftSpot({ ...props, name: "org-chart" });
 export const MentionBell = (props) => CraftSpot({ ...props, name: "mention-bell" });
 export const FeedbackBoard = (props) => CraftSpot({ ...props, name: "feedback-board" });
+export const ReferralGift = (props) => CraftSpot({ ...props, name: "referral-gift" });
 export const RevenueChart = (props) => CraftSpot({ ...props, name: "revenue-chart" });
 export const UsageMeter = (props) => CraftSpot({ ...props, name: "usage-meter" });
 export const UpgradeCrown = (props) => CraftSpot({ ...props, name: "upgrade-crown" });
@@ -122,3 +127,4 @@ export const DatabaseCluster = (props) => CraftSpot({ ...props, name: "database-
 export const CiPipeline = (props) => CraftSpot({ ...props, name: "ci-pipeline" });
 export const PluginStore = (props) => CraftSpot({ ...props, name: "plugin-store" });
 export const SdkPackage = (props) => CraftSpot({ ...props, name: "sdk-package" });
+export const ThemeSwitcher = (props) => CraftSpot({ ...props, name: "theme-switcher" });

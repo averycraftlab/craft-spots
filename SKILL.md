@@ -10,7 +10,7 @@ You are adding or customizing animated UI spot illustrations in the **craft-spot
 ## Before You Draw Anything
 
 1. **Read `PROMPT.md`** in full. It defines the non-negotiable 240×180 grid, safe box, 4-layer stack, stroke grammar, single-accent CSS tokens, and micro-motion vocabulary.
-2. **Search existing illustrations first**: Check `src/illustrations/` (102 ready-to-use spots across 10 categories) before inventing a duplicate.
+2. **Search existing illustrations first**: Check `src/illustrations/` (108 ready-to-use spots across 10 categories) before inventing a duplicate.
 3. **Use the engine & primitives**: Always compose new spots with `src/primitives.js` (`backdrop`, `shadow`, `card`, `appWindow`, `textLine`, `badge`, `sparkle`, `avatar`, `cloud`, `shield`, `bubble`, `gear`, `magnifier`, `docSheet`) and render through `src/engine.js`. Never hardcode hex colors inside spot geometry — always use CSS custom properties (`var(--cs-accent)`, `var(--cs-accent-soft)`, `var(--cs-ink)`, `var(--cs-surface)`, `var(--cs-surface-2)`, `var(--cs-surface-3)`).
 
 ## Workflow to Add a New Illustration
@@ -27,7 +27,7 @@ You are adding or customizing animated UI spot illustrations in the **craft-spot
    ```bash
    node scripts/check.mjs --only <new-spot-id> --with ai-thinking,empty-inbox
    ```
-5. Inspect `check-out/findings.md`, `check-out/sheet-light.png`, and `check-out/sheet-dark.png`. Fix every clipping, balance, contrast, or motion issue until **100% PASS** with 0 errors.
+5. **Visual & Silhouette Check**: Inspect `check-out/findings.md`, `check-out/sheet-light.png`, and `check-out/sheet-dark.png`. Fix every clipping, balance, contrast, or motion issue until **100% PASS** with 0 errors. Verify with your own eyes that the silhouette is immediately recognizable, overlapping layers occlude cleanly (no outline bleed-through), and stroke weights match the reference spots.
 6. Rebuild multi-framework packages, static SVGs, and verify tests:
    ```bash
    npm run build && npm run export && npm test

@@ -155,7 +155,7 @@ writeOut(
   JSON.stringify(
     {
       name: "@craft-spots/core",
-      version: "0.1.0",
+      version: "0.1.1",
       type: "module",
       main: "./index.js",
       types: "./index.d.ts",
@@ -229,7 +229,7 @@ writeOut(
   JSON.stringify(
     {
       name: "@craft-spots/react",
-      version: "0.1.0",
+      version: "0.1.1",
       type: "module",
       main: "./index.js",
       types: "./index.d.ts",
@@ -298,7 +298,7 @@ writeOut(
   JSON.stringify(
     {
       name: "@craft-spots/vue",
-      version: "0.1.0",
+      version: "0.1.1",
       type: "module",
       main: "./index.js",
       types: "./index.d.ts",
@@ -339,7 +339,7 @@ writeOut(
   JSON.stringify(
     {
       name: "@craft-spots/svelte",
-      version: "0.1.0",
+      version: "0.1.1",
       type: "module",
       main: "./index.js",
       svelte: "./index.js",

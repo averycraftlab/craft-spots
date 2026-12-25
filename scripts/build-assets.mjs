@@ -140,7 +140,7 @@ async function main() {
       .tile{background:#141417;border:1px solid #27272A;border-radius:16px;padding:12px;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(0,0,0,0.4)}
     </style></head><body>
       <div class="left">
-        <span class="badge">✦ AGENT SKILL + 102 ANIMATED SPOTS</span>
+        <span class="badge">✦ AGENT SKILL + 108 ANIMATED SPOTS</span>
         <h1>craft-spots</h1>
         <p class="desc">Animated UI spot illustrations in one consistent style — with a headless-Chrome visual self-check Agent Skill.</p>
         <div class="pills">
@@ -202,9 +202,100 @@ async function main() {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 
+
+  // -------------------------------------------------------------------------
+  // 4. assets/skill-blind.png (1400 x 660 — Reference vs 6 Skill-Drawn Spots)
+  // -------------------------------------------------------------------------
+  {
+    const REF_3 = ["ai-thinking", "empty-inbox", "rocket-launch"];
+    const NEW_6 = [
+      "onboarding-welcome",
+      "cookie-preferences",
+      "ai-translation",
+      "empty-trash",
+      "referral-gift",
+      "theme-switcher",
+    ];
+    const renderTile = (id, isNew) => {
+      const spot = getSpot(id);
+      const svg = renderSpot(spot, {
+        theme: "light",
+        accent: "#6366F1",
+        trigger: "none",
+        width: 196,
+        height: 147,
+        scopeId: "cs-blind-" + id,
+      });
+      return `<div class="tile ${isNew ? "is-new" : ""}">
+        <div class="stage">${svg}</div>
+        <div class="meta">
+          <span class="name">${spot.name}</span>
+          <span class="tag ${isNew ? "tag-new" : "tag-ref"}">${isNew ? "NEW" : "REF"}</span>
+        </div>
+      </div>`;
+    };
+
+    const page = await browser.newPage({ viewport: { width: 1400, height: 660 }, deviceScaleFactor: 1 });
+    await page.setContent(`<!doctype html><html><head><meta charset="utf-8"/><style>
+      *{box-sizing:border-box;margin:0;padding:0}
+      body{
+        width:1400px;height:660px;
+        background:#FAFAFA;
+        color:#18181B;
+        font-family:Inter,ui-sans-serif,system-ui,sans-serif;
+        padding:32px 36px;
+        display:flex;
+        flex-direction:column;
+        gap:22px;
+        overflow:hidden;
+      }
+      .top{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid #E4E4E7;padding-bottom:14px}
+      .top h1{font-size:22px;font-weight:800;letter-spacing:-0.02em}
+      .top p{font-size:13.5px;color:#71717A}
+      .layout{display:grid;grid-template-columns:1fr 2px 2.15fr;gap:26px;flex:1;align-items:stretch}
+      .divider{background:repeating-linear-gradient(to bottom,#D4D4D8 0 6px,transparent 6px 12px);border-radius:2px}
+      .col{display:flex;flex-direction:column;gap:14px}
+      .col-head{display:flex;align-items:center;justify-content:space-between}
+      .pill{font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;letter-spacing:.03em}
+      .pill-ref{background:#E4E4E7;color:#27272A}
+      .pill-new{background:rgba(99,102,241,0.14);color:#4F46E5;border:1px solid rgba(99,102,241,0.32)}
+      .sub{font-size:12px;color:#71717A;font-family:ui-monospace,monospace}
+      .ref-grid{display:grid;grid-template-columns:1fr;gap:12px;flex:1}
+      .new-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;flex:1}
+      .tile{background:#FFFFFF;border:1px solid #E4E4E7;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+      .tile.is-new{border-color:rgba(99,102,241,0.35)}
+      .stage{flex:1;display:flex;align-items:center;justify-content:center;padding:4px}
+      .ref-grid .stage svg{width:168px;height:126px}
+      .meta{display:flex;align-items:center;justify-content:space-between;padding:7px 12px;border-top:1px solid #F4F4F5}
+      .name{font-size:12px;font-weight:600;color:#27272A}
+      .tag{font-size:10px;font-weight:700;padding:2px 6px;border-radius:5px;letter-spacing:.04em}
+      .tag-ref{background:#F4F4F5;color:#71717A}
+      .tag-new{background:rgba(99,102,241,0.14);color:#4F46E5}
+    </style></head><body>
+      <div class="top">
+        <h1>Skill Blind-Test Proof — Reference vs. 6 Freshly Drawn Spots</h1>
+        <p>Drawn from SKILL.md + PROMPT.md · 9/9 PASS via scripts/check.mjs</p>
+      </div>
+      <div class="layout">
+        <section class="col">
+          <div class="col-head"><span class="pill pill-ref">EXISTING REFERENCE (3)</span><span class="sub">v0.1.0 baseline</span></div>
+          <div class="ref-grid">${REF_3.map((id) => renderTile(id, false)).join("")}</div>
+        </section>
+        <div class="divider"></div>
+        <section class="col">
+          <div class="col-head"><span class="pill pill-new">✦ DRAWN VIA SKILL.md + PROMPT.md (6 NEW)</span><span class="sub">v0.1.1 blind pass · 100% QA pass</span></div>
+          <div class="new-grid">${NEW_6.map((id) => renderTile(id, true)).join("")}</div>
+        </section>
+      </div>
+    </body></html>`);
+    await page.waitForTimeout(80);
+    await page.screenshot({ path: path.join(ASSETS, "skill-blind.png") });
+    await page.close();
+  }
+
   await browser.close();
 
-  for (const f of ["hero-grid.gif", "hero-dark-light.png", "social-preview.png"]) {
+  for (const f of ["hero-grid.gif", "hero-dark-light.png", "social-preview.png", "skill-blind.png"]) {
     const stat = fs.statSync(path.join(ASSETS, f));
     console.log(`Generated assets/${f} (${(stat.size / 1024).toFixed(1)} KB)`);
   }

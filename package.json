@@ -1,8 +1,8 @@
 {
   "name": "craft-spots",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
-  "description": "An agent skill that draws animated UI spot illustrations in one consistent style — plus 102 open-source empty states & feature spots for React, Vue, Svelte, Web Components & SVG.",
+  "description": "An agent skill that draws animated UI spot illustrations in one consistent style — plus 108 open-source empty states & feature spots for React, Vue, Svelte, Web Components & SVG.",
   "license": "MIT",
   "author": "Avery Craft Lab",
   "repository": {

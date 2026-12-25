@@ -190,4 +190,35 @@ export const developerSpots = [
       plus(66, 60, 3.5),
     ].join(""),
   },
+  {
+    id: "theme-switcher",
+    name: "Theme Switcher",
+    nameZh: "深浅主题切换",
+    category: "developer",
+    keywords: ["theme", "dark mode", "light mode", "sun", "moon", "toggle", "深色模式", "主题切换"],
+    description: "A tactile pill switch balancing a crisp sun dial and a glowing crescent moon thumb.",
+    motionSummary: "Moon thumb glides smoothly inside the theme toggle track.",
+    render: () => [
+      backdrop("halo"),
+      shadow(120, 152, 56, 7),
+      // Pill track
+      card(52, 62, 136, 60, { rx: 30, fill: "var(--cs-surface)" }),
+      card(58, 68, 124, 48, { rx: 24, fill: "var(--cs-surface-2)", stroke: "none", sw: 0 }),
+      // Sun icon on left
+      `<circle cx="86" cy="92" r="10" fill="var(--cs-accent-soft)" stroke="var(--cs-ink)" stroke-width="2"/>`,
+      `<g stroke="var(--cs-ink)" stroke-width="1.8" stroke-linecap="round">`,
+      `<line x1="86" y1="74" x2="86" y2="77"/><line x1="86" y1="107" x2="86" y2="110"/>`,
+      `<line x1="68" y1="92" x2="71" y2="92"/><line x1="101" y1="92" x2="104" y2="92"/>`,
+      `<line x1="73" y1="79" x2="75.5" y2="81.5"/><line x1="96.5" y1="102.5" x2="99" y2="105"/>`,
+      `<line x1="99" y1="79" x2="96.5" y2="81.5"/><line x1="75.5" y1="102.5" x2="73" y2="105"/>`,
+      `</g>`,
+      // Animated sliding accent thumb with crescent moon
+      `<g class="cs-anim cs-scan">`,
+      `<circle cx="152" cy="92" r="23" fill="var(--cs-accent)" stroke="var(--cs-ink)" stroke-width="2"/>`,
+      `<path d="M158 82a11 11 0 1 0 6 19.2 9 9 0 0 1-6-19.2Z" fill="var(--cs-white)"/>`,
+      `</g>`,
+      sparkle(178, 46, 5.5),
+      plus(62, 48, 3.5),
+    ].join(""),
+  },
 ];

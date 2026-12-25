@@ -366,4 +366,33 @@ export const emptySpots = [
       plus(66, 118, 3.5),
     ].join(""),
   },
+  {
+    id: "empty-trash",
+    name: "Trash Empty",
+    nameZh: "回收站已清空",
+    category: "empty",
+    keywords: ["trash", "bin", "recycle", "deleted", "clean", "回收站", "垃圾桶", "已清空"],
+    description: "A minimalist waste bin with a floating lifted lid and a spotless sparkle inside.",
+    motionSummary: "Bin lid floats softly open while a clean sparkle pulses above the rim.",
+    render: () => [
+      backdrop("halo"),
+      shadow(120, 152, 46, 7),
+      // Floating tilted lid
+      `<g class="cs-anim cs-bob">`,
+      `<g transform="rotate(-11 120 56)">`,
+      `<path d="M106 48v-5a5 5 0 0 1 5-5h18a5 5 0 0 1 5 5v5" stroke="var(--cs-ink)" stroke-width="2" stroke-linecap="round"/>`,
+      card(78, 48, 84, 12, { rx: 6, fill: "var(--cs-accent)" }),
+      `</g>`,
+      `</g>`,
+      // Tapered bin body
+      `<path d="M84 72h72l-6 62a8 8 0 0 1-8 7H98a8 8 0 0 1-8-7l-6-62Z" fill="var(--cs-surface)" stroke="var(--cs-ink)" stroke-width="2" stroke-linejoin="round"/>`,
+      `<path d="M90 78h60l-5 54a4 4 0 0 1-4 4H99a4 4 0 0 1-4-4l-5-54Z" fill="var(--cs-surface-2)"/>`,
+      // Vertical flutes
+      `<line x1="106" y1="88" x2="108" y2="124" stroke="var(--cs-ink-muted)" stroke-width="2" stroke-linecap="round"/>`,
+      `<line x1="120" y1="88" x2="120" y2="124" stroke="var(--cs-accent)" stroke-width="2" stroke-linecap="round"/>`,
+      `<line x1="134" y1="88" x2="132" y2="124" stroke="var(--cs-ink-muted)" stroke-width="2" stroke-linecap="round"/>`,
+      sparkle(166, 56, 6.5),
+      plus(66, 86, 3.5),
+    ].join(""),
+  },
 ];

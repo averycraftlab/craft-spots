@@ -230,4 +230,37 @@ export const securitySpots = [
       badge(120, 93, 12, checkMark(120, 93, 4.5)),
     ].join(""),
   },
+  {
+    id: "cookie-preferences",
+    name: "Cookie Preferences",
+    nameZh: "Cookie 偏好设置",
+    category: "security",
+    keywords: ["cookie", "consent", "privacy", "gdpr", "preferences", "偏好设置", "隐私协议"],
+    description: "A crisp bitten geometric cookie paired with an interactive privacy toggle pill.",
+    motionSummary: "Floating cookie gently bobs while the consent toggle pulses.",
+    render: () => [
+      backdrop("blob"),
+      shadow(116, 152, 52, 7),
+      // Geometric bitten cookie
+      `<g class="cs-anim cs-bob">`,
+      `<path d="M112 46a44 44 0 1 0 43.2 52.4 13 13 0 0 1-14.8-13.2 12 12 0 0 1-13.4-13.8A13 13 0 0 1 112 46Z" fill="var(--cs-surface)" stroke="var(--cs-ink)" stroke-width="2.2" stroke-linejoin="round"/>`,
+      `<path d="M110 54a36 36 0 1 0 36 44 16 16 0 0 1-18-16 16 16 0 0 1-18-28Z" fill="var(--cs-accent-soft)"/>`,
+      // Chocolate chips
+      `<circle cx="96" cy="76" r="4.5" fill="var(--cs-ink)"/>`,
+      `<circle cx="88" cy="100" r="3.8" fill="var(--cs-accent)"/>`,
+      `<circle cx="110" cy="96" r="5" fill="var(--cs-accent)"/>`,
+      `<circle cx="104" cy="118" r="4" fill="var(--cs-ink)"/>`,
+      `<circle cx="128" cy="112" r="4.2" fill="var(--cs-ink)"/>`,
+      `</g>`,
+      // Floating consent toggle pill (opaque backing)
+      `<g class="cs-anim cs-float">`,
+      card(134, 102, 50, 26, { rx: 13, fill: "var(--cs-accent)" }),
+      `<circle cx="171" cy="115" r="8.5" fill="var(--cs-white)" stroke="var(--cs-ink)" stroke-width="1.8"/>`,
+      `</g>`,
+      // Crumbs + sparkle
+      `<circle cx="152" cy="64" r="3" fill="var(--cs-accent-mid)"/>`,
+      `<circle cx="164" cy="74" r="2.2" fill="var(--cs-ink-muted)"/>`,
+      sparkle(164, 48, 5.5),
+    ].join(""),
+  },
 ];

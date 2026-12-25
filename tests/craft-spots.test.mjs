@@ -59,13 +59,16 @@ test("every spot renders unique, valid standalone SVG with scoped IDs and motion
 
 test("deriveTokens derives distinct light and dark palettes from a single accent", () => {
   for (const p of Object.values(PALETTES)) {
-    const { light, dark } = deriveTokens(p.hex);
-    assert.equal(light["--cs-ink"], "#18181B");
-    assert.equal(dark["--cs-ink"], "#F4F4F5");
-    assert.equal(light["--cs-surface"], "#FFFFFF");
-    assert.equal(dark["--cs-surface"], "#18181B");
-    assert.ok(light["--cs-accent"].startsWith("#"));
-    assert.ok(dark["--cs-accent"].startsWith("#"));
+    const ed = deriveTokens(p.hex, "editorial", "cs-test");
+    assert.equal(ed.light["--cs-ink"], "#18181B");
+    assert.equal(ed.dark["--cs-ink"], "#F4F4F5");
+    assert.equal(ed.light["--cs-surface"], "#FFFFFF");
+    assert.equal(ed.dark["--cs-surface"], "#18181B");
+
+    const lay = deriveTokens(p.hex, "layered", "cs-test");
+    assert.equal(lay.light["--cs-accent"], "url(#cs-test-acc)");
+    assert.equal(lay.dark["--cs-surface"], "url(#cs-test-surf)");
+    assert.notEqual(lay.light["--cs-ink"], lay.dark["--cs-ink"]);
   }
 });
 
@@ -130,4 +133,22 @@ test("v0.1.1 skill blind-pass spots are present and render cleanly", () => {
     const svg = renderSpotById(id, { theme: "auto", accent: "#6366F1", trigger: "hover" });
     assert.ok(svg.includes(`data-spot="${id}"`));
   }
+});
+
+test("all 4 style variants render distinct valid SVGs with scoped defs and zero collisions", () => {
+  const variants = ["layered", "duotone", "glass", "editorial"];
+  const outputs = new Set();
+  for (const v of variants) {
+    const svgLight = renderSpotById("ai-thinking", { accent: "#6366F1", theme: "light", variant: v, trigger: "hover" });
+    const svgDark = renderSpotById("ai-thinking", { accent: "#6366F1", theme: "dark", style: v, trigger: "hover" });
+    assert.ok(svgLight.includes(`data-variant="${v}"`), `Missing data-variant for ${v}`);
+    assert.ok(svgDark.includes(`data-variant="${v}"`), `Missing style alias support for ${v}`);
+    assert.ok(svgLight.includes(`cs-style-${v}`));
+    outputs.add(svgLight);
+    outputs.add(svgDark);
+    if (v === "layered" || v === "glass" || v === "editorial") {
+      assert.ok(svgLight.includes("<defs>"), `Expected <defs> for ${v}`);
+    }
+  }
+  assert.equal(outputs.size, 8, "Expected 8 distinct outputs across 4 variants x 2 themes");
 });

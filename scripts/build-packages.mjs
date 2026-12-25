@@ -43,7 +43,7 @@ const engineSrc = fs.readFileSync(path.join(ROOT, "src/engine.js"), "utf8");
 // ---------------------------------------------------------------------------
 const coreDataJs = `export const CATEGORIES = ${JSON.stringify(CATEGORIES, null, 2)};\nexport const spots = ${JSON.stringify(serializedSpots)};\n`;
 
-const coreIndexJs = `import { renderSpot, deriveTokens, PALETTES, VIEWBOX, WIDTH, HEIGHT } from "./engine.js";
+const coreIndexJs = `import { renderSpot, deriveTokens, normalizeVariant, PALETTES, STYLES, VIEWBOX, WIDTH, HEIGHT } from "./engine.js";
 import { spots, CATEGORIES } from "./data.js";
 
 export const spotMap = new Map(spots.map((s) => [s.id, s]));
@@ -68,14 +68,14 @@ export function searchSpots(query = "", category = "all") {
   });
 }
 
-export { renderSpot, deriveTokens, PALETTES, VIEWBOX, WIDTH, HEIGHT, spots, CATEGORIES };
+export { renderSpot, deriveTokens, normalizeVariant, PALETTES, STYLES, VIEWBOX, WIDTH, HEIGHT, spots, CATEGORIES };
 `;
 
 const coreWebComponentJs = `import { renderSpotById } from "./index.js";
 
 export class CraftSpotElement extends HTMLElement {
   static get observedAttributes() {
-    return ["name", "accent", "theme", "trigger", "width", "height"];
+    return ["name", "accent", "theme", "variant", "trigger", "width", "height"];
   }
   connectedCallback() {
     this.render();
@@ -87,11 +87,12 @@ export class CraftSpotElement extends HTMLElement {
     const name = this.getAttribute("name") || "ai-thinking";
     const accent = this.getAttribute("accent") || "#6366F1";
     const theme = this.getAttribute("theme") || "auto";
+    const variant = this.getAttribute("variant") || "layered";
     const trigger = this.getAttribute("trigger") || "hover";
     const width = this.getAttribute("width") || 240;
     const height = this.getAttribute("height") || 180;
     try {
-      this.innerHTML = renderSpotById(name, { accent, theme, trigger, width, height });
+      this.innerHTML = renderSpotById(name, { accent, theme, variant, trigger, width, height });
     } catch (err) {
       this.textContent = String(err.message || err);
     }
@@ -111,6 +112,7 @@ const spotIdUnion = serializedSpots.map((s) => JSON.stringify(s.id)).join(" | ")
 
 const coreDts = `export type SpotId = ${spotIdUnion};
 export type SpotTheme = "light" | "dark" | "auto";
+export type SpotVariant = "layered" | "duotone" | "glass" | "editorial";
 export type SpotTrigger = "hover" | "always" | "auto" | "none";
 
 export interface SpotDescriptor {
@@ -127,6 +129,8 @@ export interface SpotDescriptor {
 export interface RenderSpotOptions {
   accent?: string;
   theme?: SpotTheme;
+  variant?: SpotVariant;
+  style?: SpotVariant;
   trigger?: SpotTrigger;
   width?: number | string;
   height?: number | string;
@@ -136,6 +140,7 @@ export interface RenderSpotOptions {
 }
 
 export const PALETTES: Record<string, { name: string; hex: string }>;
+export const STYLES: { id: SpotVariant; name: string; nameZh: string }[];
 export const CATEGORIES: { id: string; name: string; nameZh: string }[];\nexport const spots: SpotDescriptor[];
 export const spotMap: Map<string, SpotDescriptor>;
 export function getSpot(id: string): SpotDescriptor | null;
@@ -155,7 +160,7 @@ writeOut(
   JSON.stringify(
     {
       name: "@craft-spots/core",
-      version: "0.1.1",
+      version: "0.2.0",
       type: "module",
       main: "./index.js",
       types: "./index.d.ts",
@@ -184,6 +189,7 @@ export function CraftSpot({
   name,
   accent = "#6366F1",
   theme = "auto",
+  variant = "layered",
   trigger = "hover",
   width = 240,
   height = 180,
@@ -191,7 +197,7 @@ export function CraftSpot({
   style,
   ...rest
 }) {
-  const html = renderSpotById(name, { accent, theme, trigger, width, height, className });
+  const html = renderSpotById(name, { accent, theme, variant, trigger, width, height, className });
   return React.createElement("span", {
     ...rest,
     style: { display: "inline-block", lineHeight: 0, ...style },
@@ -207,12 +213,13 @@ const reactNamedTypes = serializedSpots
   .join("\n");
 
 const reactDts = `import type * as React from "react";
-import type { SpotId, SpotTheme, SpotTrigger } from "../core/index.js";
+import type { SpotId, SpotTheme, SpotTrigger, SpotVariant } from "../core/index.js";
 
 export interface CraftSpotProps extends React.HTMLAttributes<HTMLSpanElement> {
   name: SpotId;
   accent?: string;
   theme?: SpotTheme;
+  variant?: SpotVariant;
   trigger?: SpotTrigger;
   width?: number | string;
   height?: number | string;
@@ -229,7 +236,7 @@ writeOut(
   JSON.stringify(
     {
       name: "@craft-spots/react",
-      version: "0.1.1",
+      version: "0.2.0",
       type: "module",
       main: "./index.js",
       types: "./index.d.ts",
@@ -253,6 +260,7 @@ export const CraftSpot = defineComponent({
     name: { type: String, required: true },
     accent: { type: String, default: "#6366F1" },
     theme: { type: String, default: "auto" },
+    variant: { type: String, default: "layered" },
     trigger: { type: String, default: "hover" },
     width: { type: [Number, String], default: 240 },
     height: { type: [Number, String], default: 180 },
@@ -264,6 +272,7 @@ export const CraftSpot = defineComponent({
         innerHTML: renderSpotById(props.name, {
           accent: props.accent,
           theme: props.theme,
+          variant: props.variant,
           trigger: props.trigger,
           width: props.width,
           height: props.height,
@@ -276,12 +285,13 @@ export default CraftSpot;
 `;
 
 const vueDts = `import type { DefineComponent } from "vue";
-import type { SpotId, SpotTheme, SpotTrigger } from "../core/index.js";
+import type { SpotId, SpotTheme, SpotTrigger, SpotVariant } from "../core/index.js";
 
 export interface CraftSpotVueProps {
   name: SpotId;
   accent?: string;
   theme?: SpotTheme;
+  variant?: SpotVariant;
   trigger?: SpotTrigger;
   width?: number | string;
   height?: number | string;
@@ -298,7 +308,7 @@ writeOut(
   JSON.stringify(
     {
       name: "@craft-spots/vue",
-      version: "0.1.1",
+      version: "0.2.0",
       type: "module",
       main: "./index.js",
       types: "./index.d.ts",
@@ -320,13 +330,14 @@ const svelteComp = `<script>
     name = "ai-thinking",
     accent = "#6366F1",
     theme = "auto",
+    variant = "layered",
     trigger = "hover",
     width = 240,
     height = 180,
     class: className = "",
   } = $props();
 
-  let svg = $derived(renderSpotById(name, { accent, theme, trigger, width, height, className }));
+  let svg = $derived(renderSpotById(name, { accent, theme, variant, trigger, width, height, className }));
 </script>
 
 <span style="display:inline-block;line-height:0">{@html svg}</span>
@@ -339,7 +350,7 @@ writeOut(
   JSON.stringify(
     {
       name: "@craft-spots/svelte",
-      version: "0.1.1",
+      version: "0.2.0",
       type: "module",
       main: "./index.js",
       svelte: "./index.js",
@@ -384,6 +395,7 @@ ${cleanEngineBody}
 
   global.CraftSpots = {
     PALETTES,
+    STYLES,
     CATEGORIES,
     spots,
     getSpot,

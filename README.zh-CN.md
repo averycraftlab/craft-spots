@@ -2,11 +2,11 @@
 
 # craft-spots
 
-**风格严丝合缝的开源动态 UI 场景插画库 — 附带 108 张即拿即用的高频插画与无头 Chrome 量化自检 Agent Skill。**
+**支持 4 套工作室级画风实时切换的开源动态 UI 场景插画库 — 108 张原创插画 × 4 套画风 = 432 款即拿即用成品，附带无头 Chrome 量化自检 Agent Skill。**
 
 [![CI](https://github.com/averycraftlab/craft-spots/actions/workflows/ci.yml/badge.svg)](https://github.com/averycraftlab/craft-spots/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![插画数量](https://img.shields.io/badge/spots-108%20张动态插画-6366F1.svg)](https://averycraftlab.github.io/craft-spots/)
+[![插画数量](https://img.shields.io/badge/spots-108%20%C3%97%204%20画风%20(432)-6366F1.svg)](https://averycraftlab.github.io/craft-spots/)
 [![在线选图官网](https://img.shields.io/badge/官网-在线实时改色选图-10B981.svg)](https://averycraftlab.github.io/craft-spots/)
 
 [在线交互式选图官网](https://averycraftlab.github.io/craft-spots/) · [English](README.md) · [Agent Skill (`SKILL.md`)](SKILL.md) · [视觉硬规则 (`PROMPT.md`)](PROMPT.md)
@@ -16,6 +16,14 @@
 ![craft-spots 动态画廊预览](assets/hero-grid.gif)
 
 </div>
+
+---
+
+## 同一张插画，4 套工作室级画风一键切换
+
+全部 **108 张场景插画**原生支持通过 `variant="layered" | "duotone" | "glass" | "editorial"` 在 **立体分层（默认）/ 现代双色 / 磨砂玻璃 / 极简线面** 4 套风格间无缝切换（共 **432 款**动态插画成品），全部从单个品牌主色自动推导浅深双主题：
+
+![craft-spots 4 套画风对比展示](assets/style-showcase.png)
 
 ---
 
@@ -65,7 +73,7 @@ npx skills add averycraftlab/craft-spots
 - **零构建 Web Component**：
   ```html
   <script type="module" src="https://cdn.jsdelivr.net/gh/averycraftlab/craft-spots@main/packages/core/web-component.js"></script>
-  <craft-spot name="ai-thinking" accent="#6366F1" theme="auto" trigger="hover"></craft-spot>
+  <craft-spot name="ai-thinking" variant="layered" accent="#6366F1" theme="auto" trigger="hover"></craft-spot>
   ```
 - **按品牌主色批量导出静态 SVG**：
   ```bash

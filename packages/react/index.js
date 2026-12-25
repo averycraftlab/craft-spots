@@ -5,6 +5,7 @@ export function CraftSpot({
   name,
   accent = "#6366F1",
   theme = "auto",
+  variant = "layered",
   trigger = "hover",
   width = 240,
   height = 180,
@@ -12,7 +13,7 @@ export function CraftSpot({
   style,
   ...rest
 }) {
-  const html = renderSpotById(name, { accent, theme, trigger, width, height, className });
+  const html = renderSpotById(name, { accent, theme, variant, trigger, width, height, className });
   return React.createElement("span", {
     ...rest,
     style: { display: "inline-block", lineHeight: 0, ...style },

@@ -7,6 +7,7 @@ export const CraftSpot = defineComponent({
     name: { type: String, required: true },
     accent: { type: String, default: "#6366F1" },
     theme: { type: String, default: "auto" },
+    variant: { type: String, default: "layered" },
     trigger: { type: String, default: "hover" },
     width: { type: [Number, String], default: 240 },
     height: { type: [Number, String], default: 180 },
@@ -18,6 +19,7 @@ export const CraftSpot = defineComponent({
         innerHTML: renderSpotById(props.name, {
           accent: props.accent,
           theme: props.theme,
+          variant: props.variant,
           trigger: props.trigger,
           width: props.width,
           height: props.height,

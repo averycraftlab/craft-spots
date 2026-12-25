@@ -140,13 +140,13 @@ async function main() {
       .tile{background:#141417;border:1px solid #27272A;border-radius:16px;padding:12px;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(0,0,0,0.4)}
     </style></head><body>
       <div class="left">
-        <span class="badge">✦ AGENT SKILL + 108 ANIMATED SPOTS</span>
+        <span class="badge">✦ 4 STYLES · 108×4 = 432 ANIMATED SPOTS</span>
         <h1>craft-spots</h1>
-        <p class="desc">Animated UI spot illustrations in one consistent style — with a headless-Chrome visual self-check Agent Skill.</p>
+        <p class="desc">One illustration, 4 switchable studio styles (Layered, Duotone, Glass, Editorial) — plus a visual self-check Agent Skill.</p>
         <div class="pills">
           <span>React · Vue · Svelte</span>
           <span>Web Component</span>
-          <span>Light &amp; Dark Auto</span>
+          <span>4 Switchable Styles</span>
           <span>MIT Open Source</span>
         </div>
         <div class="footer">github.com/averycraftlab/craft-spots</div>
@@ -293,9 +293,108 @@ async function main() {
     await page.close();
   }
 
+
+  // -------------------------------------------------------------------------
+  // 5. assets/style-showcase.png (1440 x 860 — 4 Iconic Spots x 4 Studio Styles)
+  // -------------------------------------------------------------------------
+  {
+    const SHOW_4 = [
+      { id: "ai-thinking", accent: "#6366F1" },
+      { id: "empty-inbox", accent: "#06B6D4" },
+      { id: "rocket-launch", accent: "#F43F5E" },
+      { id: "two-factor-shield", accent: "#10B981" },
+    ];
+    const STYLE_ROWS = [
+      { id: "layered",   title: "Layered",   badge: "DEFAULT", desc: "Tactile gradients, ambient aura & soft elevation", theme: "light", darkRow: false },
+      { id: "duotone",   title: "Duotone",   badge: "EDITORIAL", desc: "Bold 3-tone color blocking & accent-harmonized edges", theme: "light", darkRow: false },
+      { id: "glass",     title: "Glass",     badge: "AI DARK", desc: "Frosted translucent surfaces & luminous neon bloom", theme: "dark", darkRow: true },
+      { id: "editorial", title: "Editorial", badge: "MINIMAL", desc: "Architectural dot-grid & crisp minimalist ink", theme: "light", darkRow: false },
+    ];
+
+    const rowsHtml = STYLE_ROWS.map((r) => {
+      const cells = SHOW_4.map(({ id, accent }) => {
+        const spot = getSpot(id);
+        const svg = renderSpot(spot, {
+          accent,
+          theme: r.theme,
+          variant: r.id,
+          trigger: "none",
+          width: 210,
+          height: 158,
+          scopeId: "cs-show-" + r.id + "-" + id,
+        });
+        return `<div class="tile">${svg}</div>`;
+      }).join("");
+      return `<div class="row ${r.darkRow ? "row-dark" : ""}">
+        <div class="info">
+          <div class="info-top"><strong>${r.title}</strong><span class="tag">${r.badge}</span></div>
+          <p>${r.desc}</p>
+          <code>variant="${r.id}"</code>
+        </div>
+        ${cells}
+      </div>`;
+    }).join("");
+
+    const page = await browser.newPage({ viewport: { width: 1440, height: 860 }, deviceScaleFactor: 1 });
+    await page.setContent(`<!doctype html><html><head><meta charset="utf-8"/><style>
+      *{box-sizing:border-box;margin:0;padding:0}
+      body{
+        width:1440px;height:860px;
+        background:#F8FAFC;
+        color:#0F172A;
+        font-family:Inter,ui-sans-serif,system-ui,sans-serif;
+        padding:28px 34px;
+        display:flex;
+        flex-direction:column;
+        gap:16px;
+        overflow:hidden;
+      }
+      .header{display:flex;align-items:baseline;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid #E2E8F0}
+      .header h1{font-size:23px;font-weight:800;letter-spacing:-0.025em}
+      .header span{font-size:13.5px;color:#64748B;font-weight:500}
+      .rows{display:flex;flex-direction:column;gap:12px;flex:1}
+      .row{
+        display:grid;
+        grid-template-columns:250px repeat(4,1fr);
+        gap:14px;
+        align-items:stretch;
+        flex:1;
+        padding:10px 14px;
+        border-radius:18px;
+        background:#FFFFFF;
+        border:1px solid #E2E8F0;
+      }
+      .row-dark{
+        background:radial-gradient(circle at 60% 50%, rgba(99,102,241,0.14), transparent 65%), #09090B;
+        border-color:#27272A;
+        color:#F4F4F5;
+      }
+      .info{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:6px 8px}
+      .info-top{display:flex;align-items:center;gap:8px}
+      .info strong{font-size:19px;font-weight:800;letter-spacing:-0.02em}
+      .tag{font-size:10px;font-weight:700;padding:3px 7px;border-radius:999px;background:rgba(99,102,241,0.14);color:#4F46E5;letter-spacing:.04em}
+      .row-dark .tag{background:rgba(129,140,248,0.22);color:#A5B4FC}
+      .info p{font-size:12.5px;line-height:1.4;color:#64748B}
+      .row-dark .info p{color:#A1A1AA}
+      .info code{align-self:flex-start;margin-top:2px;font-size:11.5px;font-family:ui-monospace,monospace;padding:3px 7px;border-radius:6px;background:#F1F5F9;color:#334155}
+      .row-dark .info code{background:#18181B;color:#E4E4E7;border:1px solid #27272A}
+      .tile{display:flex;align-items:center;justify-content:center;border-radius:14px;background:#FAFAFA;border:1px solid #F1F5F9}
+      .row-dark .tile{background:#121216;border-color:#27272A}
+    </style></head><body>
+      <div class="header">
+        <h1>One Illustration, 4 Switchable Studio Styles — craft-spots v0.2.0</h1>
+        <span>108 Open-Source Spots × 4 Styles = 432 Ready-to-Use Animated Illustrations · Single-Accent Light &amp; Dark</span>
+      </div>
+      <div class="rows">${rowsHtml}</div>
+    </body></html>`);
+    await page.waitForTimeout(80);
+    await page.screenshot({ path: path.join(ASSETS, "style-showcase.png") });
+    await page.close();
+  }
+
   await browser.close();
 
-  for (const f of ["hero-grid.gif", "hero-dark-light.png", "social-preview.png", "skill-blind.png"]) {
+  for (const f of ["hero-grid.gif", "hero-dark-light.png", "social-preview.png", "skill-blind.png", "style-showcase.png"]) {
     const stat = fs.statSync(path.join(ASSETS, f));
     console.log(`Generated assets/${f} (${(stat.size / 1024).toFixed(1)} KB)`);
   }

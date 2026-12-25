@@ -2,7 +2,7 @@ import { renderSpotById } from "./index.js";
 
 export class CraftSpotElement extends HTMLElement {
   static get observedAttributes() {
-    return ["name", "accent", "theme", "trigger", "width", "height"];
+    return ["name", "accent", "theme", "variant", "trigger", "width", "height"];
   }
   connectedCallback() {
     this.render();
@@ -14,11 +14,12 @@ export class CraftSpotElement extends HTMLElement {
     const name = this.getAttribute("name") || "ai-thinking";
     const accent = this.getAttribute("accent") || "#6366F1";
     const theme = this.getAttribute("theme") || "auto";
+    const variant = this.getAttribute("variant") || "layered";
     const trigger = this.getAttribute("trigger") || "hover";
     const width = this.getAttribute("width") || 240;
     const height = this.getAttribute("height") || 180;
     try {
-      this.innerHTML = renderSpotById(name, { accent, theme, trigger, width, height });
+      this.innerHTML = renderSpotById(name, { accent, theme, variant, trigger, width, height });
     } catch (err) {
       this.textContent = String(err.message || err);
     }

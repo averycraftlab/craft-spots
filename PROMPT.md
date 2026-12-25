@@ -72,3 +72,7 @@ Required passing thresholds:
 - Every illustration must be recognizable in under 1 second at half size (`120×90`).
 - Avoid micro-details smaller than `3px` or tiny body text; if using a glyph (`404`, `A`, `文`, `?`, `@`), keep `font-size >= 14` and bold weight.
 - Never let a floating lid, badge, or sparkle touch `y < 24` or `x < 24 / x > 216`.
+
+## 9. Multi-Style Compatibility (`layered` | `duotone` | `glass` | `editorial`)
+- Because `src/engine.js` automatically maps CSS tokens (`--cs-surface`, `--cs-surface-2`, `--cs-accent`, `--cs-ink`) to gradients, frosted glass fills, and elevation filters across all 4 styles, **never hardcode raw colors or inline `filter` attributes** in spot geometry.
+- Always keep `backdrop()` first and `shadow()` second so `engine.js` wraps the foreground layers cleanly inside `.cs-fg`.

@@ -1,6 +1,6 @@
 {
   "name": "@craft-spots/svelte",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "type": "module",
   "main": "./index.js",
   "svelte": "./index.js",

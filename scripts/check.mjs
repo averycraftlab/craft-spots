@@ -17,7 +17,7 @@ const ROOT = path.resolve(__dirname, "..");
 const OUT_DIR = path.join(ROOT, "check-out");
 
 function parseArgs(argv) {
-  const args = { only: [], withRefs: [], accent: "#6366F1" };
+  const args = { only: [], withRefs: [], accent: "#6366F1", variant: "layered" };
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === "--only" && argv[i + 1]) {
       args.only = argv[++i].split(",").map((s) => s.trim()).filter(Boolean);
@@ -25,6 +25,8 @@ function parseArgs(argv) {
       args.withRefs = argv[++i].split(",").map((s) => s.trim()).filter(Boolean);
     } else if (argv[i] === "--accent" && argv[i + 1]) {
       args.accent = argv[++i].trim();
+    } else if ((argv[i] === "--variant" || argv[i] === "--style") && argv[i + 1]) {
+      args.variant = argv[++i].trim();
     }
   }
   return args;
@@ -45,7 +47,7 @@ function findChromeExecutable() {
   return undefined;
 }
 
-function buildSheetHtml(selectedSpots, { theme, accent, cellW, cellH, cols, active }) {
+function buildSheetHtml(selectedSpots, { theme, accent, variant, cellW, cellH, cols, active }) {
   const bg = theme === "dark" ? "#09090B" : "#FFFFFF";
   const cardBg = theme === "dark" ? "#111114" : "#FAFAFA";
   const border = theme === "dark" ? "#27272A" : "#E4E4E7";
@@ -58,6 +60,7 @@ function buildSheetHtml(selectedSpots, { theme, accent, cellW, cellH, cols, acti
       const svg = renderSpot(spot, {
         theme,
         accent,
+        variant,
         trigger: "always",
         width: cellW,
         height: cellH,
@@ -154,6 +157,7 @@ async function main() {
   const lightHtml = buildSheetHtml(selected, {
     theme: "light",
     accent: args.accent,
+    variant: args.variant,
     cellW: 240,
     cellH: 180,
     cols,
@@ -211,6 +215,7 @@ async function main() {
   const darkHtml = buildSheetHtml(selected, {
     theme: "dark",
     accent: args.accent,
+    variant: args.variant,
     cellW: 240,
     cellH: 180,
     cols,
@@ -228,6 +233,7 @@ async function main() {
   const smallHtml = buildSheetHtml(selected, {
     theme: "light",
     accent: args.accent,
+    variant: args.variant,
     cellW: 120,
     cellH: 90,
     cols: smallCols,
@@ -324,7 +330,7 @@ async function main() {
 
   fs.writeFileSync(path.join(OUT_DIR, "findings.md"), mdLines.join("\n") + "\n");
 
-  console.log(`craft-spots check: ${passed}/${results.length} passed | distinct: ${distinct.uniqueCount}/${distinct.totalCount} | console errors: ${consoleErrors.length}`);
+  console.log(`craft-spots check [${args.variant}]: ${passed}/${results.length} passed | distinct: ${distinct.uniqueCount}/${distinct.totalCount} | console errors: ${consoleErrors.length}`);
   if (failed.length > 0) {
     for (const f of failed) {
       console.error(`  FAIL ${f.id}: ${f.issues.join("; ")}`);

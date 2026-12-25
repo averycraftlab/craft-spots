@@ -1,10 +1,11 @@
 import type * as React from "react";
-import type { SpotId, SpotTheme, SpotTrigger } from "../core/index.js";
+import type { SpotId, SpotTheme, SpotTrigger, SpotVariant } from "../core/index.js";
 
 export interface CraftSpotProps extends React.HTMLAttributes<HTMLSpanElement> {
   name: SpotId;
   accent?: string;
   theme?: SpotTheme;
+  variant?: SpotVariant;
   trigger?: SpotTrigger;
   width?: number | string;
   height?: number | string;

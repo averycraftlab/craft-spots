@@ -2,11 +2,11 @@
 
 # craft-spots
 
-**An agent skill that draws animated UI spot illustrations in one consistent style — plus 108 open-source empty states &amp; feature spots.**
+**An agent skill that draws animated UI spot illustrations in 4 switchable studio styles — 108 open-source spots × 4 styles = 432 ready-to-use empty states &amp; feature spots.**
 
 [![CI](https://github.com/averycraftlab/craft-spots/actions/workflows/ci.yml/badge.svg)](https://github.com/averycraftlab/craft-spots/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Illustrations](https://img.shields.io/badge/spots-108%20animated-6366F1.svg)](https://averycraftlab.github.io/craft-spots/)
+[![Illustrations](https://img.shields.io/badge/spots-108%20%C3%97%204%20styles%20(432)-6366F1.svg)](https://averycraftlab.github.io/craft-spots/)
 [![Live Gallery](https://img.shields.io/badge/gallery-live%20demo-10B981.svg)](https://averycraftlab.github.io/craft-spots/)
 
 [Live Interactive Gallery](https://averycraftlab.github.io/craft-spots/) · [简体中文](README.zh-CN.md) · [Agent Skill (`SKILL.md`)](SKILL.md) · [Design Grammar (`PROMPT.md`)](PROMPT.md)
@@ -16,6 +16,14 @@
 ![craft-spots animated hero grid](assets/hero-grid.gif)
 
 </div>
+
+---
+
+## One Illustration, 4 Switchable Studio Styles
+
+Every single one of the **108 illustrations** switches live across **4 art-directed styles** via `variant="layered" | "duotone" | "glass" | "editorial"` — giving you **432 ready-to-use animated spots** from one brand accent color:
+
+![craft-spots 4 switchable studio styles showcase](assets/style-showcase.png)
 
 ---
 
@@ -70,6 +78,7 @@ export function EmptyState() {
   return (
     <EmptyInbox
       accent="#6366F1"
+      variant="layered" // "layered" | "duotone" | "glass" | "editorial"
       theme="auto"      // "light" | "dark" | "auto"
       trigger="hover"   // "hover" | "always" | "auto" | "none"
     />
@@ -85,7 +94,7 @@ import { CraftSpot } from "craft-spots/packages/vue";
 </script>
 
 <template>
-  <CraftSpot name="rocket-launch" accent="#F43F5E" theme="auto" trigger="hover" />
+  <CraftSpot name="rocket-launch" variant="glass" accent="#F43F5E" theme="auto" trigger="hover" />
 </template>
 ```
 
@@ -96,7 +105,7 @@ import { CraftSpot } from "craft-spots/packages/vue";
   import { CraftSpot } from "craft-spots/packages/svelte";
 </script>
 
-<CraftSpot name="agent-workflow" accent="#8B5CF6" theme="auto" trigger="always" />
+<CraftSpot name="agent-workflow" variant="duotone" accent="#8B5CF6" theme="auto" trigger="always" />
 ```
 
 ### Zero-Build Web Component (CDN)
@@ -104,7 +113,7 @@ import { CraftSpot } from "craft-spots/packages/vue";
 ```html
 <script type="module" src="https://cdn.jsdelivr.net/gh/averycraftlab/craft-spots@main/packages/core/web-component.js"></script>
 
-<craft-spot name="ai-thinking" accent="#10B981" theme="auto" trigger="hover"></craft-spot>
+<craft-spot name="ai-thinking" variant="layered" accent="#10B981" theme="auto" trigger="hover"></craft-spot>
 ```
 
 ### Static SVGs

@@ -350,6 +350,29 @@
       display: flex;
       gap: 6px;
     }
+    .style-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 600px) { .style-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .style-thumb {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 6px;
+      background: var(--bg-subtle);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: border-color 0.14s ease, transform 0.14s ease;
+    }
+    .style-thumb:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .style-thumb.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+    .style-thumb span { font-size: 11px; font-weight: 600; color: var(--text-muted); }
+    .style-thumb.active span { color: var(--accent); }
     .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
     .tab-btn {
       padding: 6px 11px;
@@ -415,7 +438,7 @@
     </header>
 
     <section class="hero">
-      <div class="hero-badge" id="heroBadge">✦ 108 Animated UI Spot Illustrations · MIT Open Source</div>
+      <div class="hero-badge" id="heroBadge">✦ 108 Spots × 4 Styles = 432 Animated Illustrations · MIT</div>
       <h1 id="heroTitle">Consistent animated UI spot illustrations — plus the Agent Skill that draws more.</h1>
       <p id="heroSub">Empty states, AI agents, errors, onboarding &amp; feature spots with single-accent light/dark adaptation, semantic micro-motion, and headless-Chrome quantitative visual QA.</p>
       <div class="hero-cta">
@@ -433,6 +456,12 @@
           <input id="searchInput" type="search" placeholder="Search 108 spots (e.g. empty, AI, 404, 收件箱)..." />
         </div>
         <div class="control-group">
+          <div class="segmented" id="styleBar" title="Illustration Style">
+            <button type="button" data-style="layered" class="active">Layered</button>
+            <button type="button" data-style="duotone">Duotone</button>
+            <button type="button" data-style="glass">Glass</button>
+            <button type="button" data-style="editorial">Editorial</button>
+          </div>
           <div class="swatches" id="swatchBar" title="Brand Accent Color"></div>
           <div class="segmented" id="motionBar">
             <button type="button" data-motion="hover" class="active">Hover</button>
@@ -484,6 +513,7 @@
         <div id="modalSvgHost"></div>
         <div style="font-size:12px;opacity:.75" id="modalMotionText"></div>
       </div>
+      <div class="style-strip" id="modalStyleStrip"></div>
       <div class="tabs" id="codeTabs">
         <button class="tab-btn active" data-tab="react" type="button">React</button>
         <button class="tab-btn" data-tab="vue" type="button">Vue</button>
@@ -513,6 +543,7 @@
         category: "all",
         accent: "#6366F1",
         theme: "light",
+        variant: "layered",
         motion: "hover",
         lang: "en",
         activeSpot: null,
@@ -522,7 +553,7 @@
 
       const i18n = {
         en: {
-          badge: "✦ 108 Animated UI Spot Illustrations · MIT Open Source",
+          badge: "✦ 108 Spots × 4 Styles = 432 Animated Illustrations · MIT",
           title: "Consistent animated UI spot illustrations — plus the Agent Skill that draws more.",
           sub: "Empty states, AI agents, errors, onboarding & feature spots with single-accent light/dark adaptation, semantic micro-motion, and headless-Chrome quantitative visual QA.",
           browse: "Browse 108 Spots",
@@ -533,10 +564,10 @@
           skillTitle: "Teach your AI agent to draw matching illustrations",
           skillDesc: "Paste this prompt into Claude Code, Codex, or Cursor to install the craft-spots skill — complete with our deterministic engine, strict design grammar, and headless-Chrome quantitative visual self-check.",
           copySkill: "Copy Install Prompt",
-          showing: (n) => "Showing " + n + " illustrations",
+          showing: (n) => "Showing " + n + " illustrations (" + state.variant + " style)",
         },
         zh: {
-          badge: "✦ 108 张开源动态 UI 场景插画 · MIT 协议",
+          badge: "✦ 108 张插画 × 4 套画风 = 432 款动态场景插画 · MIT 协议",
           title: "风格严丝合缝的动态 UI 场景插画库 — 附带视觉自检 Agent Skill",
           sub: "覆盖空状态、AI 智能体、搜索、报错、团队协作与开发者工具；单品牌主色自动推导浅深双主题，支持语义微动效与无头 Chrome 量化自检。",
           browse: "浏览全部 108 张插画",
@@ -547,7 +578,7 @@
           skillTitle: "让你的 AI 编程助手照着同一画风继续画",
           skillDesc: "把下面这段话直接发给 Claude Code、Codex 或 Cursor，即可自动加载 craft-spots Skill：固定渲染引擎 + 硬规则画风 + 无头 Chrome 量化自检。",
           copySkill: "复制安装提示词",
-          showing: (n) => "共显示 " + n + " 张插画",
+          showing: (n) => "共显示 " + n + " 张插画（当前画风：" + state.variant + "）",
         },
       };
 
@@ -634,6 +665,7 @@
             const svg = CS.renderSpot(s, {
               accent: state.accent,
               theme: state.theme,
+              variant: state.variant,
               trigger: state.motion,
               width: 240,
               height: 180,
@@ -670,6 +702,7 @@
         const comp = toPascal(spot.id);
         const accent = state.accent;
         const theme = state.modalTheme;
+        const variant = state.variant;
         const trigger = state.motion;
         const endScript = "</" + "script>";
         switch (tab) {
@@ -678,7 +711,7 @@
               'import { ' + comp + ' } from "@craft-spots/react";',
               '',
               'export function EmptyState() {',
-              '  return <' + comp + ' accent="' + accent + '" theme="' + theme + '" trigger="' + trigger + '" />;',
+              '  return <' + comp + ' accent="' + accent + '" variant="' + variant + '" theme="' + theme + '" trigger="' + trigger + '" />;',
               '}',
             ].join("\n");
           case "vue":
@@ -688,7 +721,7 @@
               endScript,
               '',
               '<template>',
-              '  <CraftSpot name="' + spot.id + '" accent="' + accent + '" theme="' + theme + '" trigger="' + trigger + '" />',
+              '  <CraftSpot name="' + spot.id + '" accent="' + accent + '" variant="' + variant + '" theme="' + theme + '" trigger="' + trigger + '" />',
               '</template>',
             ].join("\n");
           case "svelte":
@@ -697,16 +730,16 @@
               '  import { CraftSpot } from "@craft-spots/svelte";',
               endScript,
               '',
-              '<CraftSpot name="' + spot.id + '" accent="' + accent + '" theme="' + theme + '" trigger="' + trigger + '" />',
+              '<CraftSpot name="' + spot.id + '" accent="' + accent + '" variant="' + variant + '" theme="' + theme + '" trigger="' + trigger + '" />',
             ].join("\n");
           case "wc":
             return [
               '<script type="module" src="https://cdn.jsdelivr.net/gh/averycraftlab/craft-spots@main/packages/core/web-component.js">' + endScript,
               '',
-              '<craft-spot name="' + spot.id + '" accent="' + accent + '" theme="' + theme + '" trigger="' + trigger + '"></craft-spot>',
+              '<craft-spot name="' + spot.id + '" accent="' + accent + '" variant="' + variant + '" theme="' + theme + '" trigger="' + trigger + '"></craft-spot>',
             ].join("\n");
           case "svg":
-            return CS.renderSpot(spot, { accent, theme, trigger, width: 240, height: 180 });
+            return CS.renderSpot(spot, { accent, theme, variant, trigger, width: 240, height: 180 });
           case "prompt":
             return 'Using the craft-spots skill (PROMPT.md + src/primitives.js), draw a new animated spot illustration matching the style of "' + spot.id + '" (' + spot.name + ') with brand accent ' + accent + ', then verify it via: node scripts/check.mjs --only <new-id> --with ' + spot.id;
           default:
@@ -729,12 +762,35 @@
         $("modalSvgHost").innerHTML = CS.renderSpot(spot, {
           accent: state.accent,
           theme: state.modalTheme,
+          variant: state.variant,
           trigger: "always",
           width: 300,
           height: 225,
-          scopeId: "cs-modal-" + spot.id,
+          scopeId: "cs-modal-" + spot.id + "-" + state.variant,
         });
 
+        const strip = $("modalStyleStrip");
+        strip.innerHTML = CS.STYLES.map((st) => {
+          const thumbSvg = CS.renderSpot(spot, {
+            accent: state.accent,
+            theme: state.modalTheme,
+            variant: st.id,
+            trigger: "none",
+            width: 120,
+            height: 90,
+            scopeId: "cs-thumb-" + spot.id + "-" + st.id,
+          });
+          const lbl = state.lang === "zh" ? st.nameZh : st.name;
+          return '<button type="button" class="style-thumb' + (state.variant === st.id ? " active" : "") + '" data-v="' + st.id + '">' + thumbSvg + "<span>" + lbl + "</span></button>";
+        }).join("");
+        strip.querySelectorAll(".style-thumb").forEach((btn) => {
+          btn.onclick = () => {
+            state.variant = btn.dataset.v;
+            $("styleBar").querySelectorAll("button").forEach((b) => b.classList.toggle("active", b.dataset.style === state.variant));
+            renderGrid();
+            renderModal();
+          };
+        });
         $("modalCode").textContent = getSnippet(spot, state.codeTab);
       }
 
@@ -751,6 +807,7 @@
         $("skillDesc").textContent = t.skillDesc;
         $("copySkillBtn").textContent = t.copySkill;
         $("langBtn").textContent = state.lang === "en" ? "中文" : "EN";
+        syncStyleBarLabels();
         renderCategories();
         renderGrid();
       }
@@ -761,6 +818,20 @@
         renderGrid();
       };
 
+      function syncStyleBarLabels() {
+        $("styleBar").querySelectorAll("button").forEach((btn) => {
+          const st = CS.STYLES.find((x) => x.id === btn.dataset.style);
+          if (st) btn.textContent = state.lang === "zh" ? st.nameZh : st.name;
+        });
+      }
+      $("styleBar").querySelectorAll("button").forEach((btn) => {
+        btn.onclick = () => {
+          state.variant = btn.dataset.style;
+          $("styleBar").querySelectorAll("button").forEach((b) => b.classList.toggle("active", b === btn));
+          renderGrid();
+          if (state.activeSpot) renderModal();
+        };
+      });
       $("motionBar").querySelectorAll("button").forEach((btn) => {
         btn.onclick = () => {
           state.motion = btn.dataset.motion;
@@ -818,6 +889,7 @@
         const svg = CS.renderSpot(state.activeSpot, {
           accent: state.accent,
           theme: state.modalTheme,
+          variant: state.variant,
           trigger: state.motion,
           width: 240,
           height: 180,
@@ -834,6 +906,7 @@
         const svg = CS.renderSpot(state.activeSpot, {
           accent: state.accent,
           theme: state.modalTheme,
+          variant: state.variant,
           trigger: "none",
           width: 480,
           height: 360,

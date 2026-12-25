@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>craft-spots — 108 Animated UI Spot Illustrations &amp; Agent Skill</title>
+  <title>craft-spots — 108 Animated UI Spot Illustrations × 6 Big-Tech Styles &amp; Agent Skill</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%232563EB%27/%3E%3Cpath d=%27M16 7l2.2 6.8L25 16l-6.8 2.2L16 25l-2.2-6.8L7 16l6.8-2.2Z%27 fill=%27%23FFF%27/%3E%3C/svg%3E" />
   <meta name="description" content="An agent skill that draws animated UI spot illustrations in one consistent style — plus 102 open-source empty states & feature spots for React, Vue, Svelte, Web Components & SVG." />
   <style>
     :root {
@@ -254,7 +255,7 @@
     /* Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px;
       padding-bottom: 64px;
     }
@@ -438,7 +439,7 @@
     </header>
 
     <section class="hero">
-      <div class="hero-badge" id="heroBadge">✦ 108 Spots × 4 Styles = 432 Animated Illustrations · MIT</div>
+      <div class="hero-badge" id="heroBadge">✦ 108 Spots × 6 Big-Tech Styles = 648 Animated Illustrations · MIT</div>
       <h1 id="heroTitle">Consistent animated UI spot illustrations — plus the Agent Skill that draws more.</h1>
       <p id="heroSub">Empty states, AI agents, errors, onboarding &amp; feature spots with single-accent light/dark adaptation, semantic micro-motion, and headless-Chrome quantitative visual QA.</p>
       <div class="hero-cta">
@@ -456,11 +457,13 @@
           <input id="searchInput" type="search" placeholder="Search 108 spots (e.g. empty, AI, 404, 收件箱)..." />
         </div>
         <div class="control-group">
-          <div class="segmented" id="styleBar" title="Illustration Style">
-            <button type="button" data-style="layered" class="active">Layered</button>
-            <button type="button" data-style="duotone">Duotone</button>
-            <button type="button" data-style="glass">Glass</button>
-            <button type="button" data-style="editorial">Editorial</button>
+          <div class="segmented" id="styleBar" title="Illustration Style" style="flex-wrap:wrap">
+            <button type="button" data-style="saas-lofi-duotone" class="active">SaaS Lo-Fi</button>
+            <button type="button" data-style="notion-ink">Notion Ink</button>
+            <button type="button" data-style="linear-micro-ui">Linear Dark</button>
+            <button type="button" data-style="isometric-vector">Isometric</button>
+            <button type="button" data-style="anthropic-warm">Anthropic Warm</button>
+            <button type="button" data-style="monochrome-glass">Mono Glass</button>
           </div>
           <div class="swatches" id="swatchBar" title="Brand Accent Color"></div>
           <div class="segmented" id="motionBar">
@@ -541,9 +544,9 @@
       const state = {
         query: "",
         category: "all",
-        accent: "#6366F1",
+        accent: "#2563EB",
         theme: "light",
-        variant: "layered",
+        variant: CS.DEFAULT_VARIANT || "saas-lofi-duotone",
         motion: "hover",
         lang: "en",
         activeSpot: null,
@@ -551,32 +554,41 @@
         codeTab: "react",
       };
 
+      const SHORT_LABELS = {
+        "saas-lofi-duotone": { en: "SaaS Lo-Fi", zh: "现代双色" },
+        "notion-ink":        { en: "Notion Ink", zh: "极简钢笔" },
+        "linear-micro-ui":   { en: "Linear Dark", zh: "暗色微 UI" },
+        "isometric-vector":  { en: "Isometric", zh: "等距矢量" },
+        "anthropic-warm":    { en: "Anthropic Warm", zh: "暖纸编辑" },
+        "monochrome-glass":  { en: "Mono Glass", zh: "单色玻璃" },
+      };
+
       const i18n = {
         en: {
-          badge: "✦ 108 Spots × 4 Styles = 432 Animated Illustrations · MIT",
+          badge: "✦ 108 Spots × 6 Big-Tech Styles = 648 Animated Illustrations · MIT",
           title: "Consistent animated UI spot illustrations — plus the Agent Skill that draws more.",
-          sub: "Empty states, AI agents, errors, onboarding & feature spots with single-accent light/dark adaptation, semantic micro-motion, and headless-Chrome quantitative visual QA.",
+          sub: "Empty states, AI agents, errors, onboarding & feature spots in 6 SVG-native big-tech styles (Atlassian, Notion, Linear, Stripe, Anthropic, Apple VisionOS) with headless-Chrome quantitative visual QA.",
           browse: "Browse 108 Spots",
           skillCta: "Add to Claude Code / Codex / Cursor",
           searchPh: "Search 108 spots (e.g. empty, AI, 404, 收件箱)...",
           allCat: "All",
-          hint: "Click any card to copy React / Vue / Svelte / SVG / Agent Prompt",
+          hint: "Click any card to compare all 6 styles & copy React / Vue / Svelte / SVG / Agent Prompt",
           skillTitle: "Teach your AI agent to draw matching illustrations",
-          skillDesc: "Paste this prompt into Claude Code, Codex, or Cursor to install the craft-spots skill — complete with our deterministic engine, strict design grammar, and headless-Chrome quantitative visual self-check.",
+          skillDesc: "Paste this prompt into Claude Code, Codex, or Cursor to install the craft-spots skill — complete with our 6-style deterministic SVG engine, strict design grammar, and headless-Chrome quantitative visual self-check.",
           copySkill: "Copy Install Prompt",
-          showing: (n) => "Showing " + n + " illustrations (" + state.variant + " style)",
+          showing: (n) => "Showing " + n + " illustrations (" + state.variant + ")",
         },
         zh: {
-          badge: "✦ 108 张插画 × 4 套画风 = 432 款动态场景插画 · MIT 协议",
+          badge: "✦ 108 张插画 × 6 套大厂风格 = 648 款动态场景插画 · MIT 协议",
           title: "风格严丝合缝的动态 UI 场景插画库 — 附带视觉自检 Agent Skill",
-          sub: "覆盖空状态、AI 智能体、搜索、报错、团队协作与开发者工具；单品牌主色自动推导浅深双主题，支持语义微动效与无头 Chrome 量化自检。",
+          sub: "覆盖空状态、AI 智能体、搜索、报错、团队协作与开发者工具；原生支持 6 套国际大厂纯 SVG 画风与无头 Chrome 量化自检。",
           browse: "浏览全部 108 张插画",
           skillCta: "接入 Claude Code / Codex / Cursor",
           searchPh: "搜索 108 张插画（如 空状态、AI、404、webhook）...",
           allCat: "全部",
-          hint: "点击任意卡片，一键复制 React / Vue / Svelte / SVG 代码或 Agent 提示词",
+          hint: "点击任意卡片，对比全部 6 套大厂画风并一键复制代码或 Agent 提示词",
           skillTitle: "让你的 AI 编程助手照着同一画风继续画",
-          skillDesc: "把下面这段话直接发给 Claude Code、Codex 或 Cursor，即可自动加载 craft-spots Skill：固定渲染引擎 + 硬规则画风 + 无头 Chrome 量化自检。",
+          skillDesc: "把下面这段话直接发给 Claude Code、Codex 或 Cursor，即可自动加载 craft-spots Skill：6 风格固定渲染引擎 + 硬规则画风 + 无头 Chrome 量化自检。",
           copySkill: "复制安装提示词",
           showing: (n) => "共显示 " + n + " 张插画（当前画风：" + state.variant + "）",
         },
@@ -586,6 +598,21 @@
 
       function toPascal(id) {
         return id.split("-").map((p) => p[0].toUpperCase() + p.slice(1)).join("");
+      }
+
+      function getEffectiveTheme(variant, requestedTheme) {
+        const meta = CS.getStyleMeta(variant);
+        if (meta.surface === "dark") return "dark";
+        return requestedTheme;
+      }
+
+      function getStageBg(variant, requestedTheme) {
+        const meta = CS.getStyleMeta(variant);
+        if (variant === "monochrome-glass") {
+          return "radial-gradient(circle at 50% 46%, #242834 0%, #141720 58%, #0E1016 100%)";
+        }
+        if (meta.surface === "dark") return meta.bgDark;
+        return requestedTheme === "dark" ? meta.bgDark : meta.bgLight;
       }
 
       function applyRootAccent() {
@@ -659,12 +686,14 @@
       function renderGrid() {
         const list = CS.searchSpots(state.query, state.category);
         $("countLabel").textContent = i18n[state.lang].showing(list.length);
+        const effTheme = getEffectiveTheme(state.variant, state.theme);
+        const stageBg = getStageBg(state.variant, state.theme);
         const grid = $("spotGrid");
         grid.innerHTML = list
           .map((s) => {
             const svg = CS.renderSpot(s, {
               accent: state.accent,
-              theme: state.theme,
+              theme: effTheme,
               variant: state.variant,
               trigger: state.motion,
               width: 240,
@@ -675,7 +704,9 @@
               '<article class="spot-card" data-id="' +
               s.id +
               '">' +
-              '<div class="spot-stage">' +
+              '<div class="spot-stage" style="background:' +
+              stageBg +
+              '">' +
               svg +
               "</div>" +
               '<div class="spot-meta"><span class="spot-title">' +
@@ -691,7 +722,7 @@
         grid.querySelectorAll(".spot-card").forEach((el) => {
           el.onclick = () => {
             state.activeSpot = CS.getSpot(el.dataset.id);
-            state.modalTheme = state.theme;
+            state.modalTheme = getEffectiveTheme(state.variant, state.theme);
             renderModal();
             $("modalBackdrop").classList.add("open");
           };
@@ -709,39 +740,39 @@
           case "react":
             return [
               'import { ' + comp + ' } from "@craft-spots/react";',
-              '',
-              'export function EmptyState() {',
+              "",
+              "export function EmptyState() {",
               '  return <' + comp + ' accent="' + accent + '" variant="' + variant + '" theme="' + theme + '" trigger="' + trigger + '" />;',
-              '}',
+              "}",
             ].join("\n");
           case "vue":
             return [
-              '<script setup>',
+              "<script setup>",
               'import { CraftSpot } from "@craft-spots/vue";',
               endScript,
-              '',
-              '<template>',
+              "",
+              "<template>",
               '  <CraftSpot name="' + spot.id + '" accent="' + accent + '" variant="' + variant + '" theme="' + theme + '" trigger="' + trigger + '" />',
-              '</template>',
+              "</template>",
             ].join("\n");
           case "svelte":
             return [
-              '<script>',
+              "<script>",
               '  import { CraftSpot } from "@craft-spots/svelte";',
               endScript,
-              '',
+              "",
               '<CraftSpot name="' + spot.id + '" accent="' + accent + '" variant="' + variant + '" theme="' + theme + '" trigger="' + trigger + '" />',
             ].join("\n");
           case "wc":
             return [
               '<script type="module" src="https://cdn.jsdelivr.net/gh/averycraftlab/craft-spots@main/packages/core/web-component.js">' + endScript,
-              '',
+              "",
               '<craft-spot name="' + spot.id + '" accent="' + accent + '" variant="' + variant + '" theme="' + theme + '" trigger="' + trigger + '"></craft-spot>',
             ].join("\n");
           case "svg":
             return CS.renderSpot(spot, { accent, theme, variant, trigger, width: 240, height: 180 });
           case "prompt":
-            return 'Using the craft-spots skill (PROMPT.md + src/primitives.js), draw a new animated spot illustration matching the style of "' + spot.id + '" (' + spot.name + ') with brand accent ' + accent + ', then verify it via: node scripts/check.mjs --only <new-id> --with ' + spot.id;
+            return 'Using the craft-spots skill (PROMPT.md + src/primitives.js), draw a new animated spot illustration matching "' + spot.id + '" (' + spot.name + ') in variant "' + variant + '" with accent ' + accent + ', then verify across all 6 styles via: node scripts/check.mjs --all-variants --only <new-id> --with ' + spot.id;
           default:
             return "";
         }
@@ -750,18 +781,21 @@
       function renderModal() {
         const spot = state.activeSpot;
         if (!spot) return;
-        $("modalTitle").textContent = (state.lang === "zh" ? spot.nameZh + " · " + spot.name : spot.name);
+        $("modalTitle").textContent = state.lang === "zh" ? spot.nameZh + " · " + spot.name : spot.name;
         $("modalDesc").textContent = spot.description;
-        $("modalIdBadge").textContent = spot.id;
+        $("modalIdBadge").textContent = spot.id + " · " + state.variant;
         $("modalMotionText").textContent = "Motion: " + spot.motionSummary;
 
+        const meta = CS.getStyleMeta(state.variant);
+        const effTheme = getEffectiveTheme(state.variant, state.modalTheme);
         const preview = $("modalPreview");
-        preview.className = "modal-preview " + (state.modalTheme === "dark" ? "preview-dark" : "preview-light");
+        preview.className = "modal-preview " + (effTheme === "dark" ? "preview-dark" : "preview-light");
+        preview.style.background = getStageBg(state.variant, state.modalTheme);
         $("modalThemeToggle").textContent = state.modalTheme === "dark" ? "Switch Light" : "Switch Dark";
 
         $("modalSvgHost").innerHTML = CS.renderSpot(spot, {
           accent: state.accent,
-          theme: state.modalTheme,
+          theme: effTheme,
           variant: state.variant,
           trigger: "always",
           width: 300,
@@ -771,27 +805,52 @@
 
         const strip = $("modalStyleStrip");
         strip.innerHTML = CS.STYLES.map((st) => {
+          const stTheme = getEffectiveTheme(st.id, state.modalTheme);
+          const stBg = getStageBg(st.id, state.modalTheme);
           const thumbSvg = CS.renderSpot(spot, {
             accent: state.accent,
-            theme: state.modalTheme,
+            theme: stTheme,
             variant: st.id,
             trigger: "none",
             width: 120,
             height: 90,
             scopeId: "cs-thumb-" + spot.id + "-" + st.id,
           });
-          const lbl = state.lang === "zh" ? st.nameZh : st.name;
-          return '<button type="button" class="style-thumb' + (state.variant === st.id ? " active" : "") + '" data-v="' + st.id + '">' + thumbSvg + "<span>" + lbl + "</span></button>";
+          const lbl = SHORT_LABELS[st.id] ? SHORT_LABELS[st.id][state.lang] : st.name;
+          const lblColor = stTheme === "dark" ? "#CBD5E1" : "#475569";
+          return (
+            '<button type="button" class="style-thumb' +
+            (state.variant === st.id ? " active" : "") +
+            '" data-v="' +
+            st.id +
+            '" style="background:' +
+            stBg +
+            '">' +
+            thumbSvg +
+            '<span style="color:' +
+            lblColor +
+            '">' +
+            lbl +
+            "</span></button>"
+          );
         }).join("");
         strip.querySelectorAll(".style-thumb").forEach((btn) => {
           btn.onclick = () => {
             state.variant = btn.dataset.v;
+            state.modalTheme = getEffectiveTheme(state.variant, state.modalTheme);
             $("styleBar").querySelectorAll("button").forEach((b) => b.classList.toggle("active", b.dataset.style === state.variant));
             renderGrid();
             renderModal();
           };
         });
         $("modalCode").textContent = getSnippet(spot, state.codeTab);
+      }
+
+      function syncStyleBarLabels() {
+        $("styleBar").querySelectorAll("button").forEach((btn) => {
+          const lbl = SHORT_LABELS[btn.dataset.style];
+          if (lbl) btn.textContent = lbl[state.lang];
+        });
       }
 
       function applyLanguage() {
@@ -812,26 +871,23 @@
         renderGrid();
       }
 
-      // Wire events
       $("searchInput").oninput = (e) => {
         state.query = e.target.value;
         renderGrid();
       };
 
-      function syncStyleBarLabels() {
-        $("styleBar").querySelectorAll("button").forEach((btn) => {
-          const st = CS.STYLES.find((x) => x.id === btn.dataset.style);
-          if (st) btn.textContent = state.lang === "zh" ? st.nameZh : st.name;
-        });
-      }
       $("styleBar").querySelectorAll("button").forEach((btn) => {
         btn.onclick = () => {
           state.variant = btn.dataset.style;
           $("styleBar").querySelectorAll("button").forEach((b) => b.classList.toggle("active", b === btn));
           renderGrid();
-          if (state.activeSpot) renderModal();
+          if (state.activeSpot) {
+            state.modalTheme = getEffectiveTheme(state.variant, state.modalTheme);
+            renderModal();
+          }
         };
       });
+
       $("motionBar").querySelectorAll("button").forEach((btn) => {
         btn.onclick = () => {
           state.motion = btn.dataset.motion;
@@ -886,9 +942,10 @@
 
       $("downloadSvgBtn").onclick = () => {
         if (!state.activeSpot) return;
+        const effTheme = getEffectiveTheme(state.variant, state.modalTheme);
         const svg = CS.renderSpot(state.activeSpot, {
           accent: state.accent,
-          theme: state.modalTheme,
+          theme: effTheme,
           variant: state.variant,
           trigger: state.motion,
           width: 240,
@@ -897,15 +954,17 @@
         const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
-        a.download = state.activeSpot.id + "-" + state.modalTheme + ".svg";
+        a.download = state.activeSpot.id + "-" + state.variant + "-" + effTheme + ".svg";
         a.click();
       };
 
       $("downloadPngBtn").onclick = () => {
         if (!state.activeSpot) return;
+        const effTheme = getEffectiveTheme(state.variant, state.modalTheme);
+        const meta = CS.getStyleMeta(state.variant);
         const svg = CS.renderSpot(state.activeSpot, {
           accent: state.accent,
-          theme: state.modalTheme,
+          theme: effTheme,
           variant: state.variant,
           trigger: "none",
           width: 480,
@@ -918,13 +977,13 @@
           canvas.width = 480;
           canvas.height = 360;
           const ctx = canvas.getContext("2d");
-          ctx.fillStyle = state.modalTheme === "dark" ? "#09090B" : "#FFFFFF";
+          ctx.fillStyle = effTheme === "dark" ? meta.bgDark : meta.bgLight;
           ctx.fillRect(0, 0, 480, 360);
           ctx.drawImage(img, 0, 0, 480, 360);
           URL.revokeObjectURL(url);
           const a = document.createElement("a");
           a.href = canvas.toDataURL("image/png");
-          a.download = state.activeSpot.id + "-" + state.modalTheme + "@2x.png";
+          a.download = state.activeSpot.id + "-" + state.variant + "-" + effTheme + "@2x.png";
           a.click();
         };
         img.src = url;

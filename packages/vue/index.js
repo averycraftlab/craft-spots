@@ -1,13 +1,13 @@
 import { defineComponent, h } from "vue";
-import { renderSpotById } from "../core/index.js";
+import { renderSpotById, DEFAULT_VARIANT } from "../core/index.js";
 
 export const CraftSpot = defineComponent({
   name: "CraftSpot",
   props: {
     name: { type: String, required: true },
-    accent: { type: String, default: "#6366F1" },
+    accent: { type: String, default: "#2563EB" },
     theme: { type: String, default: "auto" },
-    variant: { type: String, default: "layered" },
+    variant: { type: String, default: DEFAULT_VARIANT },
     trigger: { type: String, default: "hover" },
     width: { type: [Number, String], default: 240 },
     height: { type: [Number, String], default: 180 },

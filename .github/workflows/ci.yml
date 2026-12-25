@@ -20,5 +20,5 @@ jobs:
         run: npm run build && npm run export
       - name: Run unit tests
         run: npm test
-      - name: Run headless-Chrome quantitative visual QA (102 spots)
-        run: npm run check
+      - name: Run headless-Chrome quantitative visual QA (108 spots × 6 styles = 648)
+        run: npm run check:all

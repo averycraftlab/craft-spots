@@ -1,4 +1,4 @@
-import { renderSpotById } from "./index.js";
+import { renderSpotById, DEFAULT_VARIANT } from "./index.js";
 
 export class CraftSpotElement extends HTMLElement {
   static get observedAttributes() {
@@ -12,9 +12,9 @@ export class CraftSpotElement extends HTMLElement {
   }
   render() {
     const name = this.getAttribute("name") || "ai-thinking";
-    const accent = this.getAttribute("accent") || "#6366F1";
+    const accent = this.getAttribute("accent") || "#2563EB";
     const theme = this.getAttribute("theme") || "auto";
-    const variant = this.getAttribute("variant") || "layered";
+    const variant = this.getAttribute("variant") || DEFAULT_VARIANT;
     const trigger = this.getAttribute("trigger") || "hover";
     const width = this.getAttribute("width") || 240;
     const height = this.getAttribute("height") || 180;

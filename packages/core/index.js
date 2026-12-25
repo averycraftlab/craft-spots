@@ -1,4 +1,4 @@
-import { renderSpot, deriveTokens, normalizeVariant, PALETTES, STYLES, VIEWBOX, WIDTH, HEIGHT } from "./engine.js";
+import { renderSpot, deriveTokens, normalizeVariant, getStyleMeta, DEFAULT_VARIANT, PALETTES, STYLES, STYLE_MAP, VIEWBOX, WIDTH, HEIGHT } from "./engine.js";
 import { spots, CATEGORIES } from "./data.js";
 
 export const spotMap = new Map(spots.map((s) => [s.id, s]));
@@ -23,4 +23,4 @@ export function searchSpots(query = "", category = "all") {
   });
 }
 
-export { renderSpot, deriveTokens, normalizeVariant, PALETTES, STYLES, VIEWBOX, WIDTH, HEIGHT, spots, CATEGORIES };
+export { renderSpot, deriveTokens, normalizeVariant, getStyleMeta, DEFAULT_VARIANT, PALETTES, STYLES, STYLE_MAP, VIEWBOX, WIDTH, HEIGHT, spots, CATEGORIES };

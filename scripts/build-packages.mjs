@@ -6,10 +6,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { spots, CATEGORIES, PALETTES, renderSpot } from "../src/index.js";
+import { spots, CATEGORIES, PALETTES, STYLES, DEFAULT_VARIANT, renderSpot } from "../src/index.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
+const VERSION = "0.3.0";
 
 function toPascal(id) {
   return id
@@ -43,7 +44,7 @@ const engineSrc = fs.readFileSync(path.join(ROOT, "src/engine.js"), "utf8");
 // ---------------------------------------------------------------------------
 const coreDataJs = `export const CATEGORIES = ${JSON.stringify(CATEGORIES, null, 2)};\nexport const spots = ${JSON.stringify(serializedSpots)};\n`;
 
-const coreIndexJs = `import { renderSpot, deriveTokens, normalizeVariant, PALETTES, STYLES, VIEWBOX, WIDTH, HEIGHT } from "./engine.js";
+const coreIndexJs = `import { renderSpot, deriveTokens, normalizeVariant, getStyleMeta, DEFAULT_VARIANT, PALETTES, STYLES, STYLE_MAP, VIEWBOX, WIDTH, HEIGHT } from "./engine.js";
 import { spots, CATEGORIES } from "./data.js";
 
 export const spotMap = new Map(spots.map((s) => [s.id, s]));
@@ -68,10 +69,10 @@ export function searchSpots(query = "", category = "all") {
   });
 }
 
-export { renderSpot, deriveTokens, normalizeVariant, PALETTES, STYLES, VIEWBOX, WIDTH, HEIGHT, spots, CATEGORIES };
+export { renderSpot, deriveTokens, normalizeVariant, getStyleMeta, DEFAULT_VARIANT, PALETTES, STYLES, STYLE_MAP, VIEWBOX, WIDTH, HEIGHT, spots, CATEGORIES };
 `;
 
-const coreWebComponentJs = `import { renderSpotById } from "./index.js";
+const coreWebComponentJs = `import { renderSpotById, DEFAULT_VARIANT } from "./index.js";
 
 export class CraftSpotElement extends HTMLElement {
   static get observedAttributes() {
@@ -85,9 +86,9 @@ export class CraftSpotElement extends HTMLElement {
   }
   render() {
     const name = this.getAttribute("name") || "ai-thinking";
-    const accent = this.getAttribute("accent") || "#6366F1";
+    const accent = this.getAttribute("accent") || "#2563EB";
     const theme = this.getAttribute("theme") || "auto";
-    const variant = this.getAttribute("variant") || "layered";
+    const variant = this.getAttribute("variant") || DEFAULT_VARIANT;
     const trigger = this.getAttribute("trigger") || "hover";
     const width = this.getAttribute("width") || 240;
     const height = this.getAttribute("height") || 180;
@@ -109,11 +110,23 @@ defineCraftSpot();
 `;
 
 const spotIdUnion = serializedSpots.map((s) => JSON.stringify(s.id)).join(" | ");
+const styleIdUnion = STYLES.map((s) => JSON.stringify(s.id)).join(" | ");
 
 const coreDts = `export type SpotId = ${spotIdUnion};
 export type SpotTheme = "light" | "dark" | "auto";
-export type SpotVariant = "layered" | "duotone" | "glass" | "editorial";
+export type SpotVariant = ${styleIdUnion};
 export type SpotTrigger = "hover" | "always" | "auto" | "none";
+
+export interface StyleMeta {
+  id: SpotVariant;
+  name: string;
+  nameZh: string;
+  surface: "light" | "dark";
+  bgLight: string;
+  bgDark: string;
+  ref: string;
+  description: string;
+}
 
 export interface SpotDescriptor {
   id: SpotId;
@@ -139,15 +152,20 @@ export interface RenderSpotOptions {
   active?: boolean;
 }
 
+export const DEFAULT_VARIANT: SpotVariant;
 export const PALETTES: Record<string, { name: string; hex: string }>;
-export const STYLES: { id: SpotVariant; name: string; nameZh: string }[];
-export const CATEGORIES: { id: string; name: string; nameZh: string }[];\nexport const spots: SpotDescriptor[];
+export const STYLES: StyleMeta[];
+export const STYLE_MAP: Map<SpotVariant, StyleMeta>;
+export const CATEGORIES: { id: string; name: string; nameZh: string }[];
+export const spots: SpotDescriptor[];
 export const spotMap: Map<string, SpotDescriptor>;
+export function getStyleMeta(variant?: string): StyleMeta;
+export function normalizeVariant(variant?: string): SpotVariant;
 export function getSpot(id: string): SpotDescriptor | null;
 export function renderSpot(spot: SpotDescriptor, options?: RenderSpotOptions): string;
 export function renderSpotById(id: SpotId, options?: RenderSpotOptions): string;
 export function searchSpots(query?: string, category?: string): SpotDescriptor[];
-export function deriveTokens(accentHex?: string): { light: Record<string, string>; dark: Record<string, string> };
+export function deriveTokens(accentHex?: string, variant?: SpotVariant, scope?: string): { light: Record<string, string>; dark: Record<string, string> };
 `;
 
 writeOut("packages/core/engine.js", engineSrc);
@@ -160,7 +178,7 @@ writeOut(
   JSON.stringify(
     {
       name: "@craft-spots/core",
-      version: "0.2.0",
+      version: VERSION,
       type: "module",
       main: "./index.js",
       types: "./index.d.ts",
@@ -183,13 +201,13 @@ const reactNamedExports = serializedSpots
   .join("\n");
 
 const reactIndexJs = `import React from "react";
-import { renderSpotById } from "../core/index.js";
+import { renderSpotById, DEFAULT_VARIANT } from "../core/index.js";
 
 export function CraftSpot({
   name,
-  accent = "#6366F1",
+  accent = "#2563EB",
   theme = "auto",
-  variant = "layered",
+  variant = DEFAULT_VARIANT,
   trigger = "hover",
   width = 240,
   height = 180,
@@ -236,7 +254,7 @@ writeOut(
   JSON.stringify(
     {
       name: "@craft-spots/react",
-      version: "0.2.0",
+      version: VERSION,
       type: "module",
       main: "./index.js",
       types: "./index.d.ts",
@@ -252,15 +270,15 @@ writeOut(
 // 3. packages/vue
 // ---------------------------------------------------------------------------
 const vueIndexJs = `import { defineComponent, h } from "vue";
-import { renderSpotById } from "../core/index.js";
+import { renderSpotById, DEFAULT_VARIANT } from "../core/index.js";
 
 export const CraftSpot = defineComponent({
   name: "CraftSpot",
   props: {
     name: { type: String, required: true },
-    accent: { type: String, default: "#6366F1" },
+    accent: { type: String, default: "#2563EB" },
     theme: { type: String, default: "auto" },
-    variant: { type: String, default: "layered" },
+    variant: { type: String, default: DEFAULT_VARIANT },
     trigger: { type: String, default: "hover" },
     width: { type: [Number, String], default: 240 },
     height: { type: [Number, String], default: 180 },
@@ -308,7 +326,7 @@ writeOut(
   JSON.stringify(
     {
       name: "@craft-spots/vue",
-      version: "0.2.0",
+      version: VERSION,
       type: "module",
       main: "./index.js",
       types: "./index.d.ts",
@@ -324,13 +342,13 @@ writeOut(
 // 4. packages/svelte
 // ---------------------------------------------------------------------------
 const svelteComp = `<script>
-  import { renderSpotById } from "../core/index.js";
+  import { renderSpotById, DEFAULT_VARIANT } from "../core/index.js";
 
   let {
     name = "ai-thinking",
-    accent = "#6366F1",
+    accent = "#2563EB",
     theme = "auto",
-    variant = "layered",
+    variant = DEFAULT_VARIANT,
     trigger = "hover",
     width = 240,
     height = 180,
@@ -350,7 +368,7 @@ writeOut(
   JSON.stringify(
     {
       name: "@craft-spots/svelte",
-      version: "0.2.0",
+      version: VERSION,
       type: "module",
       main: "./index.js",
       svelte: "./index.js",
@@ -363,50 +381,53 @@ writeOut(
 );
 
 // ---------------------------------------------------------------------------
-// 5. docs/spots-bundle.js (Self-contained IIFE for GitHub Pages gallery)
+// 5. docs/spots-bundle.js (self-contained browser bundle for GitHub Pages)
 // ---------------------------------------------------------------------------
-const cleanEngineBody = engineSrc.replace(/^export /gm, "");
-const docsBundle = `(function (global) {
-  "use strict";
-${cleanEngineBody}
-  const CATEGORIES = ${JSON.stringify(CATEGORIES)};
-  const spots = ${JSON.stringify(serializedSpots)};
-  const spotMap = new Map(spots.map((s) => [s.id, s]));
+const engineNoExports = engineSrc.replace(/^export /gm, "");
+const docsBundle = `/* Auto-generated by scripts/build-packages.mjs — do not edit directly */
+(function (global) {
+${engineNoExports}
+const CATEGORIES = ${JSON.stringify(CATEGORIES)};
+const spots = ${JSON.stringify(serializedSpots)};
+const spotMap = new Map(spots.map((s) => [s.id, s]));
 
-  function getSpot(id) {
-    return spotMap.get(id) || null;
-  }
+function getSpot(id) { return spotMap.get(id) || null; }
+function renderSpotById(id, options) {
+  const s = getSpot(id);
+  if (!s) throw new Error("Unknown spot: " + id);
+  return renderSpot(s, options);
+}
+function searchSpots(query, category) {
+  const q = String(query || "").trim().toLowerCase();
+  return spots.filter((s) => {
+    if (category && category !== "all" && s.category !== category) return false;
+    if (!q) return true;
+    const hay = [s.id, s.name, s.nameZh, s.category, s.description, ...(s.keywords || [])].join(" ").toLowerCase();
+    return hay.includes(q);
+  });
+}
 
-  function renderSpotById(id, options) {
-    const spot = getSpot(id);
-    if (!spot) throw new Error("Unknown spot: " + id);
-    return renderSpot(spot, options);
-  }
-
-  function searchSpots(query, category) {
-    const q = String(query || "").trim().toLowerCase();
-    return spots.filter((s) => {
-      if (category && category !== "all" && s.category !== category) return false;
-      if (!q) return true;
-      const hay = [s.id, s.name, s.nameZh, s.category, s.description, ...(s.keywords || [])].join(" ").toLowerCase();
-      return hay.includes(q);
-    });
-  }
-
-  global.CraftSpots = {
-    PALETTES,
-    STYLES,
-    CATEGORIES,
-    spots,
-    getSpot,
-    renderSpot,
-    renderSpotById,
-    searchSpots,
-    deriveTokens,
-  };
+global.CraftSpots = {
+  PALETTES,
+  STYLES,
+  STYLE_MAP,
+  DEFAULT_VARIANT,
+  CATEGORIES,
+  spots,
+  getSpot,
+  getStyleMeta,
+  normalizeVariant,
+  renderSpot,
+  renderSpotById,
+  searchSpots,
+  deriveTokens,
+  VIEWBOX,
+  WIDTH,
+  HEIGHT,
+};
 })(typeof window !== "undefined" ? window : globalThis);
 `;
 
 writeOut("docs/spots-bundle.js", docsBundle);
 
-console.log(`Built packages (core, react, vue, svelte) + docs/spots-bundle.js for ${serializedSpots.length} spots.`);
+console.log(`Built @craft-spots/{core,react,vue,svelte} v${VERSION} + docs/spots-bundle.js (${serializedSpots.length} spots × ${STYLES.length} styles = ${serializedSpots.length * STYLES.length} combinations)`);

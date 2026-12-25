@@ -1,22 +1,20 @@
 #!/usr/bin/env node
 /**
- * craft-spots — Export standalone static SVG files (light & dark) to packages/static/
+ * craft-spots — Export standalone animated SVGs (light & dark) to packages/static/
  * Usage:
- *   node scripts/export.mjs
- *   node scripts/export.mjs --variant glass --accent #10B981
- *   node scripts/export.mjs --all-variants
+ *   node scripts/export.mjs [--accent #2563EB] [--variant saas-lofi-duotone] [--all-variants]
  */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { spots, renderSpot, STYLES, normalizeVariant } from "../src/index.js";
+import { spots, renderSpot, normalizeVariant, STYLES, DEFAULT_VARIANT } from "../src/index.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const STATIC_DIR = path.join(ROOT, "packages/static");
 
-let accent = "#6366F1";
-let variant = "layered";
+let accent = "#2563EB";
+let variant = DEFAULT_VARIANT;
 let allVariants = false;
 
 for (let i = 2; i < process.argv.length; i++) {
@@ -51,7 +49,10 @@ function exportVariant(v, baseDir) {
       dark: `dark/${spot.id}.svg`,
     });
   }
-  fs.writeFileSync(path.join(baseDir, "manifest.json"), JSON.stringify({ accent, variant: v, count: manifest.length, spots: manifest }, null, 2) + "\n");
+  fs.writeFileSync(
+    path.join(baseDir, "manifest.json"),
+    JSON.stringify({ accent, variant: v, count: manifest.length, spots: manifest }, null, 2) + "\n"
+  );
   return manifest.length;
 }
 
@@ -60,9 +61,8 @@ if (allVariants) {
   for (const st of STYLES) {
     total += exportVariant(st.id, path.join(STATIC_DIR, st.id));
   }
-  // Also keep default layered at top level for backwards compatibility
-  exportVariant("layered", STATIC_DIR);
-  console.log(`Exported ${total} spots across all 4 variants (light + dark) to packages/static/`);
+  exportVariant(DEFAULT_VARIANT, STATIC_DIR);
+  console.log(`Exported ${total} spots across all ${STYLES.length} variants (light + dark) to packages/static/`);
 } else {
   const n = exportVariant(variant, STATIC_DIR);
   console.log(`Exported ${n} light + ${n} dark (${variant}) standalone SVGs to packages/static/`);

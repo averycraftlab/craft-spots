@@ -1,15 +1,18 @@
 #!/usr/bin/env node
 /**
- * craft-spots — Headless Chrome Quantitative Visual Self-Check
+ * craft-spots — Headless Chrome Quantitative Visual Self-Check (v0.3.0)
  * Usage:
  *   node scripts/check.mjs
+ *   node scripts/check.mjs --variant notion-ink
+ *   node scripts/check.mjs --all-variants
  *   node scripts/check.mjs --only ai-thinking,empty-inbox --with rocket-launch
  */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
-import { spots, getSpot, renderSpot } from "../src/index.js";
+import { spots, getSpot, renderSpot, STYLES, DEFAULT_VARIANT, getStyleMeta, normalizeVariant } from "../src/index.js";
+import { parseHex } from "../src/engine.js";
 import { checkDistinctness, decodePng, analyzeCellPixels, evaluateSpotMetrics } from "./measure.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -17,7 +20,7 @@ const ROOT = path.resolve(__dirname, "..");
 const OUT_DIR = path.join(ROOT, "check-out");
 
 function parseArgs(argv) {
-  const args = { only: [], withRefs: [], accent: "#6366F1", variant: "layered" };
+  const args = { only: [], withRefs: [], accent: "#2563EB", variant: DEFAULT_VARIANT, allVariants: false };
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === "--only" && argv[i + 1]) {
       args.only = argv[++i].split(",").map((s) => s.trim()).filter(Boolean);
@@ -26,7 +29,9 @@ function parseArgs(argv) {
     } else if (argv[i] === "--accent" && argv[i + 1]) {
       args.accent = argv[++i].trim();
     } else if ((argv[i] === "--variant" || argv[i] === "--style") && argv[i + 1]) {
-      args.variant = argv[++i].trim();
+      args.variant = normalizeVariant(argv[++i].trim());
+    } else if (argv[i] === "--all-variants") {
+      args.allVariants = true;
     }
   }
   return args;
@@ -47,11 +52,12 @@ function findChromeExecutable() {
   return undefined;
 }
 
-function buildSheetHtml(selectedSpots, { theme, accent, variant, cellW, cellH, cols, active }) {
-  const bg = theme === "dark" ? "#09090B" : "#FFFFFF";
-  const cardBg = theme === "dark" ? "#111114" : "#FAFAFA";
-  const border = theme === "dark" ? "#27272A" : "#E4E4E7";
-  const text = theme === "dark" ? "#E4E4E7" : "#18181B";
+function buildSheetHtml(selectedSpots, { theme, accent, variant, stageBg, cellW, cellH, cols, active }) {
+  const isDark = theme === "dark";
+  const bg = stageBg || (isDark ? "#09090B" : "#FFFFFF");
+  const cardBg = isDark ? "#111114" : "#FAFAFA";
+  const border = isDark ? "#27272A" : "#E4E4E7";
+  const text = isDark ? "#E4E4E7" : "#18181B";
   const pad = 16;
   const labelH = 22;
 
@@ -119,45 +125,22 @@ function buildSheetHtml(selectedSpots, { theme, accent, variant, cellW, cellH, c
 </html>`;
 }
 
-async function main() {
-  const args = parseArgs(process.argv.slice(2));
-  fs.mkdirSync(OUT_DIR, { recursive: true });
-
-  let selected = spots;
-  if (args.only.length > 0) {
-    const ids = [...new Set([...args.only, ...args.withRefs])];
-    selected = ids.map((id) => {
-      const s = getSpot(id);
-      if (!s) throw new Error(`Spot not found: ${id}`);
-      return s;
-    });
-  }
-
-  // 1. Distinctness check across entire library
-  const distinct = checkDistinctness(spots, renderSpot);
-
-  const executablePath = findChromeExecutable();
-  const browser = await chromium.launch({
-    headless: true,
-    executablePath,
-    args: ["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage"],
-  });
-
-  const consoleErrors = [];
-  const page = await browser.newPage({ viewport: { width: 1580, height: 900 }, deviceScaleFactor: 1 });
-  page.on("pageerror", (e) => consoleErrors.push(e.message));
-  page.on("console", (msg) => {
-    if (msg.type() === "error") consoleErrors.push(msg.text());
-  });
-
+async function runVariantCheck(page, selected, { variant, accent, writeSheets }) {
+  const meta = getStyleMeta(variant);
   const cols = selected.length <= 6 ? Math.max(1, selected.length) : 6;
   const rows = Math.ceil(selected.length / cols);
 
-  // 2. Render LIGHT sheet (240x180) and collect DOM bounding box & animation metrics
+  const lightBgHex = meta.surface === "dark" ? "#FFFFFF" : meta.bgLight;
+  const darkBgHex = meta.bgDark;
+  const lightBgRgb = parseHex(lightBgHex);
+  const darkBgRgb = parseHex(darkBgHex);
+
+  // 1. LIGHT sheet
   const lightHtml = buildSheetHtml(selected, {
     theme: "light",
-    accent: args.accent,
-    variant: args.variant,
+    accent,
+    variant,
+    stageBg: lightBgHex,
     cellW: 240,
     cellH: 180,
     cols,
@@ -168,7 +151,7 @@ async function main() {
     height: Math.min(16000, rows * 204 + (rows - 1) * 12 + 32),
   });
   await page.setContent(lightHtml, { waitUntil: "load" });
-  await page.waitForTimeout(120);
+  await page.waitForTimeout(100);
 
   const domMetrics = await page.evaluate(() => {
     const cells = Array.from(document.querySelectorAll(".cell"));
@@ -208,32 +191,37 @@ async function main() {
   });
 
   const lightPngBuf = await page.screenshot({ fullPage: true });
-  fs.writeFileSync(path.join(OUT_DIR, "sheet-light.png"), lightPngBuf);
+  if (writeSheets) fs.writeFileSync(path.join(OUT_DIR, "sheet-light.png"), lightPngBuf);
   const lightPng = decodePng(lightPngBuf);
 
-  // 3. Render DARK sheet (240x180)
+  // 2. DARK sheet
   const darkHtml = buildSheetHtml(selected, {
     theme: "dark",
-    accent: args.accent,
-    variant: args.variant,
+    accent,
+    variant,
+    stageBg: darkBgHex,
     cellW: 240,
     cellH: 180,
     cols,
     active: true,
   });
   await page.setContent(darkHtml, { waitUntil: "load" });
-  await page.waitForTimeout(120);
+  await page.waitForTimeout(100);
   const darkPngBuf = await page.screenshot({ fullPage: true });
-  fs.writeFileSync(path.join(OUT_DIR, "sheet-dark.png"), darkPngBuf);
+  if (writeSheets) fs.writeFileSync(path.join(OUT_DIR, "sheet-dark.png"), darkPngBuf);
   const darkPng = decodePng(darkPngBuf);
 
-  // 4. Render SMALL sheet (120x90) for small-size legibility check
+  // 3. SMALL sheet (120x90) on native surface
   const smallCols = Math.min(10, selected.length);
   const smallRows = Math.ceil(selected.length / smallCols);
+  const smallTheme = meta.surface === "dark" ? "dark" : "light";
+  const smallBgHex = meta.surface === "dark" ? darkBgHex : lightBgHex;
+  const smallBgRgb = parseHex(smallBgHex);
   const smallHtml = buildSheetHtml(selected, {
-    theme: "light",
-    accent: args.accent,
-    variant: args.variant,
+    theme: smallTheme,
+    accent,
+    variant,
+    stageBg: smallBgHex,
     cellW: 120,
     cellH: 90,
     cols: smallCols,
@@ -244,7 +232,7 @@ async function main() {
     height: Math.min(16000, smallRows * 114 + (smallRows - 1) * 12 + 32),
   });
   await page.setContent(smallHtml, { waitUntil: "load" });
-  await page.waitForTimeout(80);
+  await page.waitForTimeout(70);
   const smallBoxes = await page.evaluate(() =>
     Array.from(document.querySelectorAll(".cell")).map((cell) => {
       const r = cell.querySelector(".stage").getBoundingClientRect();
@@ -255,19 +243,16 @@ async function main() {
   const smallPng = decodePng(smallPngBuf);
   const smallBoxMap = new Map(smallBoxes.map((b) => [b.id, b]));
 
-  await browser.close();
-
-  // 5. Evaluate every illustration quantitatively
   const results = domMetrics.map((m) => {
     const lightStats = m.stageBox
-      ? analyzeCellPixels(lightPng, m.stageBox.x, m.stageBox.y, m.stageBox.width, m.stageBox.height, { r: 255, g: 255, b: 255 })
+      ? analyzeCellPixels(lightPng, m.stageBox.x, m.stageBox.y, m.stageBox.width, m.stageBox.height, lightBgRgb)
       : { visibleRatio: 0, highContrastRatio: 0 };
     const darkStats = m.stageBox
-      ? analyzeCellPixels(darkPng, m.stageBox.x, m.stageBox.y, m.stageBox.width, m.stageBox.height, { r: 9, g: 9, b: 11 })
+      ? analyzeCellPixels(darkPng, m.stageBox.x, m.stageBox.y, m.stageBox.width, m.stageBox.height, darkBgRgb)
       : { visibleRatio: 0, highContrastRatio: 0 };
     const sb = smallBoxMap.get(m.id);
     const smallStats = sb
-      ? analyzeCellPixels(smallPng, sb.x, sb.y, sb.w, sb.h, { r: 255, g: 255, b: 255 })
+      ? analyzeCellPixels(smallPng, sb.x, sb.y, sb.w, sb.h, smallBgRgb)
       : { visibleRatio: 0, highContrastRatio: 0 };
 
     return {
@@ -287,16 +272,78 @@ async function main() {
 
   const passed = results.filter((r) => r.pass).length;
   const failed = results.filter((r) => !r.pass);
+  return { variant, results, passed, failed };
+}
 
-  // 6. Write check-out/findings.md
+async function main() {
+  const args = parseArgs(process.argv.slice(2));
+  fs.mkdirSync(OUT_DIR, { recursive: true });
+
+  let selected = spots;
+  if (args.only.length > 0) {
+    const ids = [...new Set([...args.only, ...args.withRefs])];
+    selected = ids.map((id) => {
+      const s = getSpot(id);
+      if (!s) throw new Error(`Spot not found: ${id}`);
+      return s;
+    });
+  }
+
+  const distinct = checkDistinctness(spots, renderSpot);
+
+  const executablePath = findChromeExecutable();
+  const browser = await chromium.launch({
+    headless: true,
+    executablePath,
+    args: ["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage"],
+  });
+
+  const consoleErrors = [];
+  const page = await browser.newPage({ viewport: { width: 1580, height: 900 }, deviceScaleFactor: 1 });
+  page.on("pageerror", (e) => consoleErrors.push(e.message));
+  page.on("console", (msg) => {
+    if (msg.type() === "error") consoleErrors.push(msg.text());
+  });
+
+  const variantsToCheck = args.allVariants ? STYLES.map((s) => s.id) : [args.variant];
+  const summaries = [];
+  let totalPassed = 0;
+  let totalChecked = 0;
+  let anyFailure = false;
+
+  for (let i = 0; i < variantsToCheck.length; i++) {
+    const v = variantsToCheck[i];
+    const res = await runVariantCheck(page, selected, {
+      variant: v,
+      accent: args.accent,
+      writeSheets: i === 0,
+    });
+    summaries.push(res);
+    totalPassed += res.passed;
+    totalChecked += res.results.length;
+    if (res.failed.length > 0) anyFailure = true;
+    console.log(`craft-spots check [${v}]: ${res.passed}/${res.results.length} passed`);
+    for (const f of res.failed) {
+      console.error(`  FAIL [${v}] ${f.id}: ${f.issues.join("; ")}`);
+    }
+  }
+
+  await browser.close();
+
   const mdLines = [
-    "# craft-spots Visual Self-Check Findings",
+    "# craft-spots Visual Self-Check Findings (v0.3.0)",
     "",
-    `- **Checked**: ${results.length} illustrations (Accent: \`${args.accent}\`)`,
-    `- **Passed**: ${passed}/${results.length}`,
+    `- **Variants Checked**: ${variantsToCheck.join(", ")}`,
+    `- **Total Passed**: ${totalPassed}/${totalChecked} (Accent: \`${args.accent}\`)`,
     `- **Distinctness (full library)**: ${distinct.uniqueCount}/${distinct.totalCount} unique SVG hashes`,
     `- **Browser Console Errors**: ${consoleErrors.length}`,
     `- **Contact Sheets**: \`check-out/sheet-light.png\`, \`check-out/sheet-dark.png\``,
+    "",
+    "## Per-Variant Summary",
+    "",
+    "| Variant | Passed | Failed |",
+    "| --- | --- | --- |",
+    ...summaries.map((s) => `| \`${s.variant}\` | ${s.passed}/${s.results.length} | ${s.failed.length} |`),
     "",
   ];
 
@@ -308,35 +355,22 @@ async function main() {
     mdLines.push("");
   }
 
-  if (failed.length > 0) {
+  if (anyFailure) {
     mdLines.push("## Failures", "");
-    for (const f of failed) {
-      mdLines.push(`- **${f.id}**: ${f.issues.join("; ")}`);
+    for (const s of summaries) {
+      for (const f of s.failed) {
+        mdLines.push(`- **[${s.variant}] ${f.id}**: ${f.issues.join("; ")}`);
+      }
     }
     mdLines.push("");
   } else {
     mdLines.push("## Status: ALL CHECKS PASSED", "");
   }
 
-  mdLines.push("## Sample Metrics (First 12)", "");
-  mdLines.push("| ID | BBox (W×H) | Light Vis | Dark Vis | 120×90 Vis | Animations | Status |");
-  mdLines.push("| --- | --- | --- | --- | --- | --- | --- |");
-  for (const r of results.slice(0, 12)) {
-    const dim = r.bbox ? `${r.bbox.width.toFixed(0)}×${r.bbox.height.toFixed(0)}` : "n/a";
-    mdLines.push(
-      `| \`${r.id}\` | ${dim} | ${(r.lightVisibleRatio * 100).toFixed(1)}% | ${(r.darkVisibleRatio * 100).toFixed(1)}% | ${(r.smallVisibleRatio * 100).toFixed(1)}% | ${r.activeAnimations} | ${r.pass ? "PASS" : "FAIL"} |`
-    );
-  }
-
   fs.writeFileSync(path.join(OUT_DIR, "findings.md"), mdLines.join("\n") + "\n");
 
-  console.log(`craft-spots check [${args.variant}]: ${passed}/${results.length} passed | distinct: ${distinct.uniqueCount}/${distinct.totalCount} | console errors: ${consoleErrors.length}`);
-  if (failed.length > 0) {
-    for (const f of failed) {
-      console.error(`  FAIL ${f.id}: ${f.issues.join("; ")}`);
-    }
-  }
-  if (failed.length > 0 || distinct.duplicates.length > 0 || consoleErrors.length > 0) {
+  console.log(`Total: ${totalPassed}/${totalChecked} passed | distinct: ${distinct.uniqueCount}/${distinct.totalCount} | console errors: ${consoleErrors.length}`);
+  if (anyFailure || distinct.duplicates.length > 0 || consoleErrors.length > 0) {
     process.exit(1);
   }
 }

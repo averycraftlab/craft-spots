@@ -1,38 +1,110 @@
 /**
- * craft-spots — Deterministic Multi-Style SVG Rendering & Motion Engine (v0.2.0)
- * 4 Switchable Studio Styles: "layered" (default) | "duotone" | "glass" | "editorial"
+ * craft-spots — Deterministic Multi-Style SVG Rendering & Motion Engine (v0.3.0)
+ * 6 Switchable SVG-Native Big-Tech Styles:
+ *   1. "saas-lofi-duotone" (default) — Atlassian / B2B low-fi UI duotone
+ *   2. "notion-ink"                  — Notion / Dropbox monochrome editorial ink
+ *   3. "linear-micro-ui"             — Linear / Vercel / Raycast dark micro-UI
+ *   4. "isometric-vector"            — Stripe / Overflow flat architectural vector
+ *   5. "anthropic-warm"              — Anthropic warm editorial flat
+ *   6. "monochrome-glass"            — Apple VisionOS / macOS smoked monochrome glass
+ *
  * ViewBox: 0 0 240 180 | Safe Zone: x 24..216, y 16..164
  */
 
 export const PALETTES = {
-  indigo:  { name: "Indigo",  hex: "#6366F1" },
-  emerald: { name: "Emerald", hex: "#10B981" },
-  amber:   { name: "Amber",   hex: "#F59E0B" },
-  rose:    { name: "Rose",    hex: "#F43F5E" },
-  cyan:    { name: "Cyan",    hex: "#06B6D4" },
-  violet:  { name: "Violet",  hex: "#8B5CF6" },
-  slate:   { name: "Slate",   hex: "#475569" },
+  blue:       { name: "Blue",       hex: "#2563EB" },
+  indigo:     { name: "Indigo",     hex: "#6366F1" },
+  terracotta: { name: "Terracotta", hex: "#D97757" },
+  emerald:    { name: "Emerald",    hex: "#10B981" },
+  amber:      { name: "Amber",      hex: "#F59E0B" },
+  rose:       { name: "Rose",       hex: "#F43F5E" },
+  cyan:       { name: "Cyan",       hex: "#06B6D4" },
+  violet:     { name: "Violet",     hex: "#8B5CF6" },
+  slate:      { name: "Slate",      hex: "#475569" },
 };
 
+export const DEFAULT_VARIANT = "saas-lofi-duotone";
+
 export const STYLES = [
-  { id: "layered",   name: "Layered",   nameZh: "立体分层" },
-  { id: "duotone",   name: "Duotone",   nameZh: "现代双色" },
-  { id: "glass",     name: "Glass",     nameZh: "磨砂玻璃" },
-  { id: "editorial", name: "Editorial", nameZh: "极简线面" },
+  {
+    id: "saas-lofi-duotone",
+    name: "SaaS Lo-Fi Duotone",
+    nameZh: "现代低保真双色",
+    surface: "light",
+    bgLight: "#FFFFFF",
+    bgDark: "#0F172A",
+    ref: "Atlassian · B2B SaaS",
+    description: "Clean micro-UI skeletons with calm neutral slate borders (#CBD5E1) and brand color strictly reserved for focal badges.",
+  },
+  {
+    id: "notion-ink",
+    name: "Notion Ink",
+    nameZh: "极简单色钢笔",
+    surface: "light",
+    bgLight: "#FDFCFA",
+    bgDark: "#141413",
+    ref: "Notion · Dropbox Editorial",
+    description: "Warm archival paper (#FDFCFA), confident 1.8px black ink lines, crisp directional solid shadow, and restrained light-gray fills.",
+  },
+  {
+    id: "linear-micro-ui",
+    name: "Linear Micro-UI",
+    nameZh: "精密暗色微 UI",
+    surface: "dark",
+    bgLight: "#0A0B10",
+    bgDark: "#0A0B10",
+    ref: "Linear · Vercel · Raycast",
+    description: "Deep obsidian dark surface (#0A0B10), lifted dark cards with crisp 1px specular borders and restrained single-point accent glow.",
+  },
+  {
+    id: "isometric-vector",
+    name: "Isometric Vector",
+    nameZh: "建筑感等距矢量",
+    surface: "light",
+    bgLight: "#F8FAFC",
+    bgDark: "#0F172A",
+    ref: "Stripe · Overflow · Tech Docs",
+    description: "Architectural flat 3-step lit planes (#FFFFFF / #EDF2F7 / #CBD5E1), uniform 1.65px slate ink, subtle 30° grid, zero muddy blur.",
+  },
+  {
+    id: "anthropic-warm",
+    name: "Anthropic Warm",
+    nameZh: "暖纸人文编辑",
+    surface: "light",
+    bgLight: "#FAF8F5",
+    bgDark: "#1C1917",
+    ref: "Anthropic · Claude Editorial",
+    description: "Warm parchment (#FAF8F5), sand editorial backdrop, espresso charcoal ink (#1F1D1A), and warm terracotta accent focus.",
+  },
+  {
+    id: "monochrome-glass",
+    name: "Monochrome Glass",
+    nameZh: "克制单色磨砂玻璃",
+    surface: "dark",
+    bgLight: "#0E1016",
+    bgDark: "#0E1016",
+    ref: "Apple VisionOS · macOS",
+    description: "Smoked neutral obsidian with soft radial backlight, translucent silver-frosted gradients, crisp 1px white chamfer rim, zero neon clutter.",
+  },
 ];
 
+export const STYLE_MAP = new Map(STYLES.map((s) => [s.id, s]));
 export const VALID_STYLES = new Set(STYLES.map((s) => s.id));
 export const VIEWBOX = "0 0 240 180";
 export const WIDTH = 240;
 export const HEIGHT = 180;
 
+export function getStyleMeta(variantOrStyle) {
+  return STYLE_MAP.get(normalizeVariant(variantOrStyle)) || STYLES[0];
+}
+
 export function normalizeVariant(variantOrStyle) {
-  const v = String(variantOrStyle || "layered").toLowerCase().trim();
-  return VALID_STYLES.has(v) ? v : "layered";
+  const v = String(variantOrStyle || DEFAULT_VARIANT).toLowerCase().trim();
+  return VALID_STYLES.has(v) ? v : DEFAULT_VARIANT;
 }
 
 export function parseHex(hex) {
-  const clean = String(hex || "#6366F1").trim().replace(/^#/, "");
+  const clean = String(hex || "#2563EB").trim().replace(/^#/, "");
   if (/^[0-9a-fA-F]{3}$/.test(clean)) {
     return {
       r: parseInt(clean[0] + clean[0], 16),
@@ -47,7 +119,7 @@ export function parseHex(hex) {
       b: parseInt(clean.slice(4, 6), 16),
     };
   }
-  return { r: 99, g: 102, b: 241 };
+  return { r: 37, g: 99, b: 235 };
 }
 
 function clampByte(n) {
@@ -80,172 +152,294 @@ function relativeLuminance({ r, g, b }) {
 
 const WHITE = { r: 255, g: 255, b: 255 };
 const BLACK = { r: 9, g: 9, b: 11 };
-const SLATE_DARK = { r: 24, g: 24, b: 32 };
-const SLATE_LIGHT = { r: 241, g: 245, b: 249 };
+const TERRACOTTA = { r: 217, g: 119, b: 87 }; // #D97757
 
 /**
- * Derive rich light and dark CSS custom properties for a given accent + style variant.
+ * Derive crisp light and dark CSS custom properties for a given accent + style variant.
  */
-export function deriveTokens(accentHex = "#6366F1", variantInput = "layered", scope = "cs") {
+export function deriveTokens(accentHex = "#2563EB", variantInput = DEFAULT_VARIANT, scope = "cs") {
   const variant = normalizeVariant(variantInput);
   const rgb = parseHex(accentHex);
   const lum = relativeLuminance(rgb);
 
   const darkAccentRgb =
-    lum < 0.14 ? mixRgb(rgb, WHITE, 0.36) : mixRgb(rgb, WHITE, 0.14);
+    lum < 0.14 ? mixRgb(rgb, WHITE, 0.34) : mixRgb(rgb, WHITE, 0.14);
   const strongLightRgb = mixRgb(rgb, BLACK, 0.2);
   const strongDarkRgb = mixRgb(darkAccentRgb, WHITE, 0.2);
 
-  // Subtle accent-harmonized ink for layered & duotone
-  const layeredInkLight = rgbToHex(mixRgb(SLATE_DARK, rgb, 0.18));
-  const layeredInkDark = rgbToHex(mixRgb({ r: 236, g: 236, b: 244 }, darkAccentRgb, 0.12));
-
-  const duotoneInkLight = rgbToHex(mixRgb(rgb, { r: 15, g: 23, b: 42 }, 0.44));
-  const duotoneInkDark = rgbToHex(mixRgb(darkAccentRgb, WHITE, 0.48));
-
   const baseLight = {
     "--cs-accent-raw": rgbToHex(rgb),
-    "--cs-accent-light": rgbToHex(mixRgb(rgb, WHITE, 0.28)),
-    "--cs-accent-deep": rgbToHex(mixRgb(rgb, BLACK, 0.16)),
+    "--cs-accent-light": rgbToHex(mixRgb(rgb, WHITE, 0.3)),
+    "--cs-accent-deep": rgbToHex(mixRgb(rgb, BLACK, 0.18)),
     "--cs-accent": rgbToHex(rgb),
     "--cs-accent-strong": rgbToHex(strongLightRgb),
-    "--cs-accent-soft": rgba(rgb, 0.14),
-    "--cs-accent-mid": rgba(rgb, 0.28),
-    "--cs-accent-faint": rgba(rgb, 0.07),
+    "--cs-accent-soft": rgba(rgb, 0.12),
+    "--cs-accent-mid": rgba(rgb, 0.26),
+    "--cs-accent-faint": rgba(rgb, 0.06),
     "--cs-ink": "#18181B",
     "--cs-ink-muted": "#71717A",
     "--cs-surface": "#FFFFFF",
     "--cs-surface-2": "#F4F4F5",
     "--cs-surface-3": "#E4E4E7",
-    "--cs-shadow": "rgba(9, 9, 11, 0.09)",
     "--cs-white": "#FFFFFF",
-    "--cs-surf-top": "#FFFFFF",
-    "--cs-surf-bot": rgbToHex(mixRgb(SLATE_LIGHT, rgb, 0.05)),
-    "--cs-surf2-top": rgbToHex(mixRgb({ r: 248, g: 250, b: 252 }, rgb, 0.06)),
-    "--cs-surf2-bot": rgbToHex(mixRgb({ r: 226, g: 232, b: 240 }, rgb, 0.10)),
+    "--cs-shadow": "rgba(15, 23, 42, 0.09)",
   };
 
   const baseDark = {
     "--cs-accent-raw": rgbToHex(darkAccentRgb),
-    "--cs-accent-light": rgbToHex(mixRgb(darkAccentRgb, WHITE, 0.26)),
-    "--cs-accent-deep": rgbToHex(mixRgb(darkAccentRgb, BLACK, 0.18)),
+    "--cs-accent-light": rgbToHex(mixRgb(darkAccentRgb, WHITE, 0.28)),
+    "--cs-accent-deep": rgbToHex(mixRgb(darkAccentRgb, BLACK, 0.26)),
     "--cs-accent": rgbToHex(darkAccentRgb),
     "--cs-accent-strong": rgbToHex(strongDarkRgb),
-    "--cs-accent-soft": rgba(darkAccentRgb, 0.22),
-    "--cs-accent-mid": rgba(darkAccentRgb, 0.38),
-    "--cs-accent-faint": rgba(darkAccentRgb, 0.12),
+    "--cs-accent-soft": rgba(darkAccentRgb, 0.18),
+    "--cs-accent-mid": rgba(darkAccentRgb, 0.34),
+    "--cs-accent-faint": rgba(darkAccentRgb, 0.09),
     "--cs-ink": "#F4F4F5",
     "--cs-ink-muted": "#A1A1AA",
     "--cs-surface": "#18181B",
     "--cs-surface-2": "#27272A",
     "--cs-surface-3": "#3F3F46",
-    "--cs-shadow": "rgba(0, 0, 0, 0.48)",
     "--cs-white": "#FFFFFF",
-    "--cs-surf-top": rgbToHex(mixRgb({ r: 46, g: 46, b: 56 }, darkAccentRgb, 0.06)),
-    "--cs-surf-bot": rgbToHex(mixRgb({ r: 24, g: 24, b: 30 }, darkAccentRgb, 0.04)),
-    "--cs-surf2-top": rgbToHex(mixRgb({ r: 54, g: 54, b: 66 }, darkAccentRgb, 0.10)),
-    "--cs-surf2-bot": rgbToHex(mixRgb({ r: 34, g: 34, b: 42 }, darkAccentRgb, 0.08)),
+    "--cs-shadow": "rgba(0, 0, 0, 0.48)",
   };
 
-  if (variant === "layered") {
+  // -------------------------------------------------------------------------
+  // 1. saas-lofi-duotone — Atlassian / B2B SaaS
+  // Calm neutral slate borders (#94A3B8/#CBD5E1) + soft card drop shadow;
+  // brand color strictly reserved for focal badges & primary accents.
+  // -------------------------------------------------------------------------
+  if (variant === "saas-lofi-duotone") {
     return {
       light: {
         ...baseLight,
-        "--cs-accent": `url(#${scope}-acc)`,
-        "--cs-surface": `url(#${scope}-surf)`,
-        "--cs-surface-2": `url(#${scope}-surf2)`,
-        "--cs-surface-3": rgbToHex(mixRgb({ r: 196, g: 208, b: 224 }, rgb, 0.22)),
-        "--cs-accent-soft": rgba(rgb, 0.18),
-        "--cs-accent-mid": rgba(rgb, 0.36),
-        "--cs-ink": rgba(mixRgb(SLATE_DARK, rgb, 0.28), 0.56),
-        "--cs-ink-muted": rgba(mixRgb({ r: 71, g: 85, b: 105 }, rgb, 0.25), 0.55),
-        "--cs-shadow": rgba(mixRgb(BLACK, rgb, 0.45), 0.16),
-        "--cs-surf-top": "#FFFFFF",
-        "--cs-surf-bot": rgbToHex(mixRgb({ r: 232, g: 238, b: 248 }, rgb, 0.10)),
-        "--cs-surf2-top": rgbToHex(mixRgb({ r: 236, g: 242, b: 252 }, rgb, 0.16)),
-        "--cs-surf2-bot": rgbToHex(mixRgb({ r: 214, g: 224, b: 240 }, rgb, 0.22)),
-      },
-      dark: {
-        ...baseDark,
-        "--cs-accent": `url(#${scope}-acc)`,
-        "--cs-surface": `url(#${scope}-surf)`,
-        "--cs-surface-2": `url(#${scope}-surf2)`,
-        "--cs-surface-3": rgbToHex(mixRgb({ r: 78, g: 80, b: 98 }, darkAccentRgb, 0.18)),
-        "--cs-ink": rgba(mixRgb(WHITE, darkAccentRgb, 0.18), 0.42),
-        "--cs-ink-muted": rgba(mixRgb(WHITE, darkAccentRgb, 0.24), 0.36),
-        "--cs-shadow": "rgba(0, 0, 0, 0.58)",
-        "--cs-surf-top": rgbToHex(mixRgb({ r: 58, g: 60, b: 74 }, darkAccentRgb, 0.09)),
-        "--cs-surf-bot": rgbToHex(mixRgb({ r: 26, g: 27, b: 36 }, darkAccentRgb, 0.06)),
-        "--cs-surf2-top": rgbToHex(mixRgb({ r: 72, g: 74, b: 92 }, darkAccentRgb, 0.16)),
-        "--cs-surf2-bot": rgbToHex(mixRgb({ r: 38, g: 40, b: 52 }, darkAccentRgb, 0.14)),
-      },
-    };
-  }
-
-  if (variant === "duotone") {
-    return {
-      light: {
-        ...baseLight,
-        "--cs-ink": rgbToHex(mixRgb(rgb, { r: 15, g: 23, b: 42 }, 0.36)),
-        "--cs-ink-muted": rgba(rgb, 0.60),
+        "--cs-ink": "#64748B",
+        "--cs-ink-muted": "#94A3B8",
         "--cs-surface": "#FFFFFF",
-        "--cs-surface-2": rgbToHex(mixRgb(rgb, WHITE, 0.68)),
-        "--cs-surface-3": rgbToHex(mixRgb(rgb, WHITE, 0.52)),
+        "--cs-surface-2": "#F1F5F9",
+        "--cs-surface-3": "#CBD5E1",
         "--cs-accent": rgbToHex(rgb),
-        "--cs-accent-soft": rgbToHex(mixRgb(rgb, WHITE, 0.84)),
-        "--cs-accent-mid": rgbToHex(mixRgb(rgb, WHITE, 0.46)),
-        "--cs-shadow": rgba(rgb, 0.18),
+        "--cs-accent-soft": rgba(rgb, 0.10),
+        "--cs-accent-mid": rgba(rgb, 0.24),
+        "--cs-accent-faint": rgba(rgb, 0.05),
+        "--cs-shadow": "rgba(15, 23, 42, 0.07)",
       },
       dark: {
         ...baseDark,
-        "--cs-ink": rgbToHex(mixRgb(darkAccentRgb, WHITE, 0.38)),
-        "--cs-ink-muted": rgba(darkAccentRgb, 0.68),
-        "--cs-surface": rgbToHex(mixRgb({ r: 20, g: 20, b: 28 }, darkAccentRgb, 0.16)),
-        "--cs-surface-2": rgbToHex(mixRgb({ r: 24, g: 24, b: 34 }, darkAccentRgb, 0.40)),
-        "--cs-surface-3": rgbToHex(mixRgb({ r: 30, g: 30, b: 44 }, darkAccentRgb, 0.56)),
+        "--cs-ink": "#94A3B8",
+        "--cs-ink-muted": "#64748B",
+        "--cs-surface": "#1E293B",
+        "--cs-surface-2": "#162032",
+        "--cs-surface-3": "#334155",
         "--cs-accent": rgbToHex(darkAccentRgb),
-        "--cs-accent-soft": rgba(darkAccentRgb, 0.22),
-        "--cs-accent-mid": rgba(darkAccentRgb, 0.48),
-        "--cs-shadow": "rgba(0, 0, 0, 0.50)",
+        "--cs-accent-soft": rgba(darkAccentRgb, 0.16),
+        "--cs-accent-mid": rgba(darkAccentRgb, 0.34),
+        "--cs-accent-faint": rgba(darkAccentRgb, 0.08),
+        "--cs-shadow": "rgba(2, 6, 23, 0.55)",
       },
     };
   }
 
-  if (variant === "glass") {
+  // -------------------------------------------------------------------------
+  // 2. notion-ink — Notion / Dropbox Editorial Monochrome Ink
+  // Warm archival paper #FDFCFA, confident 1.8px #18181B black ink,
+  // crisp solid-black cast shadow, restrained warm-gray fills.
+  // -------------------------------------------------------------------------
+  if (variant === "notion-ink") {
     return {
       light: {
         ...baseLight,
-        "--cs-accent": `url(#${scope}-acc)`,
-        "--cs-surface": `url(#${scope}-glass)`,
-        "--cs-surface-2": rgba(rgb, 0.12),
-        "--cs-surface-3": rgba(rgb, 0.22),
-        "--cs-accent-soft": rgba(rgb, 0.16),
-        "--cs-accent-mid": rgba(rgb, 0.34),
-        "--cs-ink": rgba(mixRgb(rgb, { r: 15, g: 23, b: 42 }, 0.35), 0.78),
-        "--cs-ink-muted": rgba(rgb, 0.50),
-        "--cs-shadow": rgba(rgb, 0.16),
-        "--cs-glass-top": "rgba(255, 255, 255, 0.86)",
-        "--cs-glass-bot": rgba(mixRgb(WHITE, rgb, 0.18), 0.56),
+        "--cs-ink": "#18181B",
+        "--cs-ink-muted": "#52525B",
+        "--cs-surface": "#FDFCFA",
+        "--cs-surface-2": "#ECEAE4",
+        "--cs-surface-3": "#D4D0C8",
+        "--cs-accent": "#18181B",
+        "--cs-accent-raw": "#18181B",
+        "--cs-accent-strong": "#09090B",
+        "--cs-accent-soft": "#F2F0EB",
+        "--cs-accent-mid": "#D6D3CB",
+        "--cs-accent-faint": "#F7F5F0",
+        "--cs-white": "#FDFCFA",
+        "--cs-shadow": "#18181B",
       },
       dark: {
         ...baseDark,
-        "--cs-accent": `url(#${scope}-acc)`,
-        "--cs-surface": `url(#${scope}-glass)`,
-        "--cs-surface-2": "rgba(255, 255, 255, 0.08)",
-        "--cs-surface-3": "rgba(255, 255, 255, 0.18)",
-        "--cs-accent-soft": rgba(darkAccentRgb, 0.24),
-        "--cs-accent-mid": rgba(darkAccentRgb, 0.44),
-        "--cs-ink": "rgba(255, 255, 255, 0.74)",
-        "--cs-ink-muted": "rgba(255, 255, 255, 0.40)",
-        "--cs-shadow": rgba(darkAccentRgb, 0.22),
-        "--cs-glass-top": "rgba(255, 255, 255, 0.20)",
-        "--cs-glass-bot": "rgba(255, 255, 255, 0.05)",
+        "--cs-ink": "#F5F4F0",
+        "--cs-ink-muted": "#A8A69E",
+        "--cs-surface": "#1C1B19",
+        "--cs-surface-2": "#282724",
+        "--cs-surface-3": "#3D3B36",
+        "--cs-accent": "#F5F4F0",
+        "--cs-accent-raw": "#F5F4F0",
+        "--cs-accent-strong": "#FFFFFF",
+        "--cs-accent-soft": "rgba(245, 244, 240, 0.08)",
+        "--cs-accent-mid": "rgba(245, 244, 240, 0.22)",
+        "--cs-accent-faint": "rgba(245, 244, 240, 0.04)",
+        "--cs-white": "#141413",
+        "--cs-shadow": "#050505",
       },
     };
   }
 
-  // "editorial" — refined architectural ink & accent
-  return { light: baseLight, dark: baseDark };
+  // -------------------------------------------------------------------------
+  // 3. linear-micro-ui — Linear / Vercel / Raycast Precision Dark Micro-UI
+  // Lifted dark slate cards, crisp 1px silver-white highlight borders,
+  // restrained single-point accent glow. Native dark-surface style.
+  // -------------------------------------------------------------------------
+  if (variant === "linear-micro-ui") {
+    const linAccent = lum < 0.16 ? mixRgb(rgb, WHITE, 0.28) : rgb;
+    const linLight = mixRgb(linAccent, WHITE, 0.26);
+    const linDeep = mixRgb(linAccent, BLACK, 0.22);
+    const linearDarkTokens = {
+      ...baseDark,
+      "--cs-accent-raw": rgbToHex(linAccent),
+      "--cs-accent-light": rgbToHex(linLight),
+      "--cs-accent-deep": rgbToHex(linDeep),
+      "--cs-accent": `url(#${scope}-lin-acc)`,
+      "--cs-accent-strong": rgbToHex(linLight),
+      "--cs-accent-soft": rgba(linAccent, 0.16),
+      "--cs-accent-mid": rgba(linAccent, 0.34),
+      "--cs-accent-faint": rgba(linAccent, 0.08),
+      "--cs-ink": "rgba(226, 232, 240, 0.80)",
+      "--cs-ink-muted": "rgba(148, 163, 184, 0.58)",
+      "--cs-surface": `url(#${scope}-lin-surf)`,
+      "--cs-surface-2": "#1A1E30",
+      "--cs-surface-3": "#3B4260",
+      "--cs-surf-top": "#2A3048",
+      "--cs-surf-bot": "#1B2033",
+      "--cs-white": "#FFFFFF",
+      "--cs-shadow": "rgba(0, 0, 0, 0.62)",
+    };
+    return {
+      // Dark-surface schematic keeps crisp high-contrast dark cards even on light containers
+      light: {
+        ...linearDarkTokens,
+        "--cs-ink": "#3B425E",
+        "--cs-ink-muted": "#64748B",
+        "--cs-shadow": "rgba(10, 11, 16, 0.22)",
+      },
+      dark: linearDarkTokens,
+    };
+  }
+
+  // -------------------------------------------------------------------------
+  // 4. isometric-vector — Stripe / Overflow Crisp Flat Architectural Vector
+  // Standard 3-step flat face shading (#FFFFFF / #EDF2F7 / #CBD5E1),
+  // uniform 1.65px deep slate ink, sharp flat directional shadow, zero blur.
+  // -------------------------------------------------------------------------
+  if (variant === "isometric-vector") {
+    return {
+      light: {
+        ...baseLight,
+        "--cs-ink": "#0F172A",
+        "--cs-ink-muted": "#64748B",
+        "--cs-surface": "#FFFFFF",
+        "--cs-surface-2": "#EDF2F7",
+        "--cs-surface-3": "#CBD5E1",
+        "--cs-accent": rgbToHex(rgb),
+        "--cs-accent-soft": rgba(rgb, 0.13),
+        "--cs-accent-mid": rgba(rgb, 0.28),
+        "--cs-accent-faint": rgba(rgb, 0.06),
+        "--cs-shadow": "#94A3B8",
+      },
+      dark: {
+        ...baseDark,
+        "--cs-ink": "#E2E8F0",
+        "--cs-ink-muted": "#94A3B8",
+        "--cs-surface": "#1E293B",
+        "--cs-surface-2": "#162032",
+        "--cs-surface-3": "#334155",
+        "--cs-accent": rgbToHex(darkAccentRgb),
+        "--cs-accent-soft": rgba(darkAccentRgb, 0.18),
+        "--cs-accent-mid": rgba(darkAccentRgb, 0.36),
+        "--cs-accent-faint": rgba(darkAccentRgb, 0.09),
+        "--cs-shadow": "#020617",
+      },
+    };
+  }
+
+  // -------------------------------------------------------------------------
+  // 5. anthropic-warm — Anthropic / Claude Warm Minimalist Editorial Flat
+  // Warm parchment #FAF8F5, sand backdrop, espresso charcoal ink #1F1D1A,
+  // warm terracotta-harmonized focal accent.
+  // -------------------------------------------------------------------------
+  if (variant === "anthropic-warm") {
+    const isDefaultBlue = accentHex.toLowerCase() === "#2563eb" || accentHex.toLowerCase() === "#6366f1";
+    const warmAccent = isDefaultBlue ? TERRACOTTA : mixRgb(rgb, TERRACOTTA, 0.22);
+    const warmDarkAccent = mixRgb(warmAccent, WHITE, 0.16);
+    return {
+      light: {
+        ...baseLight,
+        "--cs-accent-raw": rgbToHex(warmAccent),
+        "--cs-accent": rgbToHex(warmAccent),
+        "--cs-accent-strong": rgbToHex(mixRgb(warmAccent, BLACK, 0.18)),
+        "--cs-accent-soft": "#EAE3D5",
+        "--cs-accent-mid": rgba(warmAccent, 0.32),
+        "--cs-accent-faint": "#F2EDE3",
+        "--cs-ink": "#1F1D1A",
+        "--cs-ink-muted": "#78716C",
+        "--cs-surface": "#FFFDF9",
+        "--cs-surface-2": "#EFE9DF",
+        "--cs-surface-3": "#D6CEC0",
+        "--cs-white": "#FFFDF9",
+        "--cs-shadow": "rgba(31, 29, 26, 0.10)",
+      },
+      dark: {
+        ...baseDark,
+        "--cs-accent-raw": rgbToHex(warmDarkAccent),
+        "--cs-accent": rgbToHex(warmDarkAccent),
+        "--cs-accent-strong": rgbToHex(mixRgb(warmDarkAccent, WHITE, 0.2)),
+        "--cs-accent-soft": "rgba(214, 198, 175, 0.12)",
+        "--cs-accent-mid": rgba(warmDarkAccent, 0.34),
+        "--cs-accent-faint": "rgba(214, 198, 175, 0.06)",
+        "--cs-ink": "#F5F0E8",
+        "--cs-ink-muted": "#A8A29E",
+        "--cs-surface": "#292524",
+        "--cs-surface-2": "#211E1C",
+        "--cs-surface-3": "#44403C",
+        "--cs-white": "#1C1917",
+        "--cs-shadow": "rgba(0, 0, 0, 0.52)",
+      },
+    };
+  }
+
+  // -------------------------------------------------------------------------
+  // 6. monochrome-glass — Apple VisionOS / macOS Smoked Monochrome Frosted Glass
+  // Pure neutral silver-gray frosted gradients, crisp 1px white chamfer rim,
+  // soft neutral radial backlight, zero neon clutter.
+  // -------------------------------------------------------------------------
+  return {
+    light: {
+      ...baseLight,
+      "--cs-accent": `url(#${scope}-mg-acc-l)`,
+      "--cs-accent-raw": "#334155",
+      "--cs-accent-soft": "rgba(15, 23, 42, 0.06)",
+      "--cs-accent-mid": "rgba(15, 23, 42, 0.18)",
+      "--cs-accent-faint": "rgba(15, 23, 42, 0.03)",
+      "--cs-ink": "rgba(30, 41, 59, 0.62)",
+      "--cs-ink-muted": "rgba(71, 85, 105, 0.45)",
+      "--cs-surface": `url(#${scope}-mg-fill-l)`,
+      "--cs-surface-2": "rgba(15, 23, 42, 0.08)",
+      "--cs-surface-3": "rgba(15, 23, 42, 0.18)",
+      "--cs-white": "#FFFFFF",
+      "--cs-shadow": "rgba(15, 23, 42, 0.14)",
+    },
+    dark: {
+      ...baseDark,
+      "--cs-accent": `url(#${scope}-mg-acc)`,
+      "--cs-accent-raw": "#F8FAFC",
+      "--cs-accent-soft": "rgba(255, 255, 255, 0.06)",
+      "--cs-accent-mid": "rgba(255, 255, 255, 0.22)",
+      "--cs-accent-faint": "rgba(255, 255, 255, 0.03)",
+      "--cs-ink": `url(#${scope}-mg-rim)`,
+      "--cs-ink-muted": "rgba(255, 255, 255, 0.34)",
+      "--cs-surface": `url(#${scope}-mg-fill)`,
+      "--cs-surface-2": "rgba(255, 255, 255, 0.08)",
+      "--cs-surface-3": "rgba(255, 255, 255, 0.20)",
+      "--cs-white": "#0E1016",
+      "--cs-shadow": "rgba(0, 0, 0, 0.56)",
+    },
+  };
 }
 
 function tokenDecl(map) {
@@ -257,54 +451,76 @@ function tokenDecl(map) {
 function buildDefs(scope, variant) {
   const defs = [];
 
-  if (variant === "layered") {
+  if (variant === "saas-lofi-duotone") {
     defs.push(
-      `<linearGradient id="${scope}-acc" gradientUnits="userSpaceOnUse" x1="40" y1="24" x2="200" y2="156">`,
+      `<filter id="${scope}-saas-elev" x="-14%" y="-14%" width="128%" height="134%">`,
+      `<feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.07"/>`,
+      `</filter>`
+    );
+  } else if (variant === "linear-micro-ui") {
+    defs.push(
+      `<linearGradient id="${scope}-lin-acc" gradientUnits="userSpaceOnUse" x1="40" y1="24" x2="200" y2="156">`,
       `<stop offset="0%" stop-color="var(--cs-accent-light)"/>`,
-      `<stop offset="55%" stop-color="var(--cs-accent-raw)"/>`,
       `<stop offset="100%" stop-color="var(--cs-accent-deep)"/>`,
       `</linearGradient>`,
-      `<linearGradient id="${scope}-surf" gradientUnits="userSpaceOnUse" x1="48" y1="28" x2="192" y2="152">`,
+      `<linearGradient id="${scope}-lin-surf" gradientUnits="userSpaceOnUse" x1="44" y1="24" x2="196" y2="156">`,
       `<stop offset="0%" stop-color="var(--cs-surf-top)"/>`,
       `<stop offset="100%" stop-color="var(--cs-surf-bot)"/>`,
       `</linearGradient>`,
-      `<linearGradient id="${scope}-surf2" gradientUnits="userSpaceOnUse" x1="48" y1="28" x2="192" y2="152">`,
-      `<stop offset="0%" stop-color="var(--cs-surf2-top)"/>`,
-      `<stop offset="100%" stop-color="var(--cs-surf2-bot)"/>`,
-      `</linearGradient>`,
-      `<radialGradient id="${scope}-aura" cx="50%" cy="46%" r="52%">`,
-      `<stop offset="0%" stop-color="var(--cs-accent-raw)" stop-opacity="0.26"/>`,
-      `<stop offset="58%" stop-color="var(--cs-accent-raw)" stop-opacity="0.09"/>`,
+      `<radialGradient id="${scope}-lin-glow" cx="50%" cy="48%" r="48%">`,
+      `<stop offset="0%" stop-color="var(--cs-accent-raw)" stop-opacity="0.42"/>`,
+      `<stop offset="48%" stop-color="var(--cs-accent-raw)" stop-opacity="0.14"/>`,
       `<stop offset="100%" stop-color="var(--cs-accent-raw)" stop-opacity="0"/>`,
       `</radialGradient>`,
-      `<filter id="${scope}-elev" x="-16%" y="-16%" width="132%" height="136%">`,
-      `<feDropShadow dx="0" dy="2" stdDeviation="1.6" flood-color="var(--cs-shadow)" flood-opacity="0.9"/><feDropShadow dx="0" dy="8" stdDeviation="6.5" flood-color="var(--cs-shadow)" flood-opacity="0.85"/>`,
+      `<pattern id="${scope}-lin-grid" width="20" height="20" patternUnits="userSpaceOnUse">`,
+      `<path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.075)" stroke-width="0.75"/>`,
+      `</pattern>`,
+      `<filter id="${scope}-lin-elev" x="-16%" y="-16%" width="132%" height="136%">`,
+      `<feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#000000" flood-opacity="0.45"/>`,
       `</filter>`
     );
-  } else if (variant === "glass") {
+  } else if (variant === "isometric-vector") {
     defs.push(
-      `<linearGradient id="${scope}-acc" gradientUnits="userSpaceOnUse" x1="36" y1="20" x2="204" y2="160">`,
-      `<stop offset="0%" stop-color="var(--cs-accent-light)"/>`,
-      `<stop offset="100%" stop-color="var(--cs-accent-raw)"/>`,
-      `</linearGradient>`,
-      `<linearGradient id="${scope}-glass" gradientUnits="userSpaceOnUse" x1="44" y1="24" x2="196" y2="156">`,
-      `<stop offset="0%" stop-color="var(--cs-glass-top)"/>`,
-      `<stop offset="100%" stop-color="var(--cs-glass-bot)"/>`,
-      `</linearGradient>`,
-      `<radialGradient id="${scope}-aura" cx="50%" cy="48%" r="50%">`,
-      `<stop offset="0%" stop-color="var(--cs-accent-raw)" stop-opacity="0.46"/>`,
-      `<stop offset="55%" stop-color="var(--cs-accent-raw)" stop-opacity="0.14"/>`,
-      `<stop offset="100%" stop-color="var(--cs-accent-raw)" stop-opacity="0"/>`,
+      `<pattern id="${scope}-iso-grid" width="24" height="14" patternUnits="userSpaceOnUse">`,
+      `<path d="M0 7L12 0L24 7L12 14Z" fill="none" stroke="var(--cs-ink)" stroke-width="0.55" opacity="0.13"/>`,
+      `</pattern>`,
+      `<filter id="${scope}-iso-shadow" x="-12%" y="-12%" width="128%" height="128%">`,
+      `<feDropShadow dx="3.5" dy="3.5" stdDeviation="0" flood-color="var(--cs-shadow)" flood-opacity="0.85"/>`,
+      `</filter>`
+    );
+  } else if (variant === "monochrome-glass") {
+    defs.push(
+      `<radialGradient id="${scope}-mg-aura" cx="50%" cy="48%" r="48%">`,
+      `<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.14"/>`,
+      `<stop offset="65%" stop-color="#FFFFFF" stop-opacity="0.04"/>`,
+      `<stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>`,
       `</radialGradient>`,
-      `<filter id="${scope}-glow" x="-18%" y="-18%" width="136%" height="136%">`,
-      `<feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="var(--cs-accent-raw)" flood-opacity="0.28"/>`,
+      `<linearGradient id="${scope}-mg-fill" gradientUnits="userSpaceOnUse" x1="40" y1="24" x2="200" y2="156">`,
+      `<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.25"/>`,
+      `<stop offset="48%" stop-color="#FFFFFF" stop-opacity="0.10"/>`,
+      `<stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.15"/>`,
+      `</linearGradient>`,
+      `<linearGradient id="${scope}-mg-rim" gradientUnits="userSpaceOnUse" x1="40" y1="24" x2="200" y2="156">`,
+      `<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.82"/>`,
+      `<stop offset="42%" stop-color="#FFFFFF" stop-opacity="0.30"/>`,
+      `<stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.14"/>`,
+      `</linearGradient>`,
+      `<linearGradient id="${scope}-mg-acc" gradientUnits="userSpaceOnUse" x1="40" y1="24" x2="200" y2="156">`,
+      `<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.94"/>`,
+      `<stop offset="100%" stop-color="#CBD5E1" stop-opacity="0.72"/>`,
+      `</linearGradient>`,
+      `<linearGradient id="${scope}-mg-fill-l" gradientUnits="userSpaceOnUse" x1="40" y1="24" x2="200" y2="156">`,
+      `<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92"/>`,
+      `<stop offset="55%" stop-color="#E2E8F0" stop-opacity="0.62"/>`,
+      `<stop offset="100%" stop-color="#CBD5E1" stop-opacity="0.48"/>`,
+      `</linearGradient>`,
+      `<linearGradient id="${scope}-mg-acc-l" gradientUnits="userSpaceOnUse" x1="40" y1="24" x2="200" y2="156">`,
+      `<stop offset="0%" stop-color="#475569"/>`,
+      `<stop offset="100%" stop-color="#1E293B"/>`,
+      `</linearGradient>`,
+      `<filter id="${scope}-mg-elev" x="-16%" y="-16%" width="132%" height="136%">`,
+      `<feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#000000" flood-opacity="0.36"/>`,
       `</filter>`
-    );
-  } else if (variant === "editorial") {
-    defs.push(
-      `<pattern id="${scope}-grid" width="12" height="12" patternUnits="userSpaceOnUse">`,
-      `<circle cx="2" cy="2" r="1.05" fill="var(--cs-accent-raw)" opacity="0.24"/>`,
-      `</pattern>`
     );
   }
 
@@ -312,103 +528,132 @@ function buildDefs(scope, variant) {
 }
 
 function buildVariantCss(scope, variant) {
-  if (variant === "layered") {
+  if (variant === "saas-lofi-duotone") {
     return [
-      `#${scope} .cs-fg{filter:url(#${scope}-elev)}`,
-      `#${scope} .cs-fg [stroke-width="2"]{stroke-width:1.25}`,
-      `#${scope} .cs-fg [stroke-width="2.2"]{stroke-width:1.4}`,
-      `#${scope} .cs-backdrop{opacity:.68}`,
-    ].join("");
-  }
-  if (variant === "duotone") {
-    return [
-      `#${scope} .cs-fg [stroke-width="2"]{stroke-width:1.35}`,
-      `#${scope} .cs-fg [stroke-width="2.2"]{stroke-width:1.5}`,
-      `#${scope} .cs-fg [stroke-width="1.8"]{stroke-width:1.25}`,
+      `#${scope} .cs-fg{filter:url(#${scope}-saas-elev)}`,
+      `#${scope} .cs-fg [stroke-width="2"]{stroke-width:1.4}`,
+      `#${scope} .cs-fg [stroke-width="2.2"]{stroke-width:1.55}`,
+      `#${scope} .cs-fg [stroke-width="1.8"]{stroke-width:1.3}`,
       `#${scope} .cs-backdrop{opacity:.95}`,
     ].join("");
   }
-  if (variant === "glass") {
+  if (variant === "notion-ink") {
     return [
-      `#${scope} .cs-fg{filter:url(#${scope}-glow)}`,
-      `#${scope} .cs-fg [stroke-width="2"]{stroke-width:1.45}`,
-      `#${scope} .cs-fg [stroke-width="2.2"]{stroke-width:1.6}`,
-      `#${scope} .cs-backdrop{opacity:.42}`,
+      `#${scope} .cs-fg [stroke-width="2"]{stroke-width:1.85}`,
+      `#${scope} .cs-fg [stroke-width="2.2"]{stroke-width:2.0}`,
+      `#${scope} .cs-backdrop{opacity:.62}`,
     ].join("");
   }
-  // editorial
+  if (variant === "linear-micro-ui") {
+    return [
+      `#${scope} .cs-fg{filter:url(#${scope}-lin-elev)}`,
+      `#${scope} .cs-fg [stroke-width="2"]{stroke-width:1.35}`,
+      `#${scope} .cs-fg [stroke-width="2.2"]{stroke-width:1.25}`,
+      `#${scope} .cs-fg [stroke-width="1.8"]{stroke-width:1.1}`,
+      `#${scope} .cs-fg [stroke-width="1.5"]{stroke-width:1.0}`,
+      `#${scope} .cs-backdrop{opacity:.24}`,
+    ].join("");
+  }
+  if (variant === "isometric-vector") {
+    return [
+      `#${scope} .cs-fg{filter:url(#${scope}-iso-shadow)}`,
+      `#${scope} .cs-fg [stroke-width="2"]{stroke-width:1.65}`,
+      `#${scope} .cs-fg [stroke-width="2.2"]{stroke-width:1.75}`,
+      `#${scope} .cs-backdrop{opacity:.52}`,
+    ].join("");
+  }
+  if (variant === "anthropic-warm") {
+    return [
+      `#${scope} .cs-fg [stroke-width="2"]{stroke-width:1.75}`,
+      `#${scope} .cs-fg [stroke-width="2.2"]{stroke-width:1.85}`,
+      `#${scope} .cs-backdrop{opacity:.90}`,
+    ].join("");
+  }
+  // monochrome-glass
   return [
-    `#${scope} .cs-fg [stroke-width="2"]{stroke-width:1.65}`,
-    `#${scope} .cs-fg [stroke-width="2.2"]{stroke-width:1.8}`,
-    `#${scope} .cs-backdrop path,#${scope} .cs-backdrop rect,#${scope} .cs-backdrop circle{stroke:var(--cs-accent-mid);stroke-width:1;stroke-dasharray:3 3}`,
+    `#${scope} .cs-fg{filter:url(#${scope}-mg-elev)}`,
+    `#${scope} .cs-fg [stroke-width="2"]{stroke-width:1.15}`,
+    `#${scope} .cs-fg [stroke-width="2.2"]{stroke-width:1.25}`,
+    `#${scope} .cs-fg [stroke-width="1.8"]{stroke-width:1.05}`,
+    `#${scope} .cs-backdrop{opacity:.38}`,
   ].join("");
 }
 
 function buildBackdropExtras(scope, variant) {
-  if (variant === "layered") {
-    return `<ellipse class="cs-aura" cx="120" cy="88" rx="92" ry="70" fill="url(#${scope}-aura)"/>`;
+  if (variant === "notion-ink") {
+    return `<line class="cs-env" x1="42" y1="154" x2="198" y2="154" stroke="var(--cs-ink)" stroke-width="1.2" stroke-linecap="round" opacity="0.18"/>`;
   }
-  if (variant === "glass") {
-    return `<ellipse class="cs-aura" cx="120" cy="88" rx="88" ry="68" fill="url(#${scope}-aura)"/><circle cx="156" cy="58" r="28" fill="var(--cs-accent-soft)"/>`;
+  if (variant === "linear-micro-ui") {
+    return [
+      `<rect class="cs-env" x="18" y="12" width="204" height="156" rx="14" fill="url(#${scope}-lin-grid)"/>`,
+      `<ellipse class="cs-env" cx="120" cy="88" rx="84" ry="64" fill="url(#${scope}-lin-glow)"/>`,
+    ].join("");
   }
-  if (variant === "editorial") {
-    return `<rect x="34" y="24" width="172" height="132" rx="18" fill="url(#${scope}-grid)"/>`;
+  if (variant === "isometric-vector") {
+    return `<rect class="cs-env" x="24" y="16" width="192" height="148" rx="14" fill="url(#${scope}-iso-grid)"/>`;
+  }
+  if (variant === "monochrome-glass") {
+    return [
+      `<ellipse class="cs-env" cx="120" cy="88" rx="84" ry="66" fill="url(#${scope}-mg-aura)"/>`,
+      `<circle class="cs-env" cx="120" cy="90" r="64" fill="none" stroke="var(--cs-ink-muted)" stroke-width="0.7" opacity="0.35"/>`,
+    ].join("");
   }
   return "";
 }
 
-/**
- * Split inner markup so backdrop + ground shadow stay un-filtered while foreground gets .cs-fg.
- */
 function wrapForeground(inner) {
-  const shadowRegex = new RegExp('<ellipse[^>]*fill="var\\(--cs-shadow\\)"[^>]*/>');
-  const match = inner.match(shadowRegex);
-  if (!match || match.index === undefined) {
-    return `<g class="cs-fg">${inner}</g>`;
+  const m = inner.match(/^<g class="cs-backdrop">[\s\S]*?<\/g>/);
+  if (m) {
+    return `${m[0]}<g class="cs-fg">${inner.slice(m[0].length)}</g>`;
   }
-  const splitAt = match.index + match[0].length;
-  const bgPart = inner.slice(0, splitAt);
-  const fgPart = inner.slice(splitAt);
-  return `${bgPart}<g class="cs-fg">${fgPart}</g>`;
+  return `<g class="cs-fg">${inner}</g>`;
 }
 
 function buildMotionCss(scope, trigger) {
   if (trigger === "none") return "";
 
-  const isHover = trigger === "hover";
-  const playRule = isHover
-    ? `#${scope} .cs-anim{animation-play-state:paused}#${scope}:hover .cs-anim,#${scope}:focus-visible .cs-anim,#${scope}.cs-active .cs-anim{animation-play-state:running}`
-    : `#${scope} .cs-anim{animation-play-state:running}`;
-
-  return [
-    `#${scope} .cs-anim{transform-box:fill-box;transform-origin:center}`,
-    `#${scope} .cs-origin-bottom{transform-origin:center bottom}`,
-    `#${scope} .cs-float{animation:${scope}-float 3.2s ease-in-out infinite}`,
-    `#${scope} .cs-float-slow{animation:${scope}-float 4.2s ease-in-out infinite;animation-delay:-1.1s}`,
-    `#${scope} .cs-bob{animation:${scope}-bob 2.8s ease-in-out infinite}`,
-    `#${scope} .cs-pulse{animation:${scope}-pulse 2.4s ease-in-out infinite}`,
-    `#${scope} .cs-tilt{animation:${scope}-tilt 3.0s ease-in-out infinite}`,
-    `#${scope} .cs-spin-slow{animation:${scope}-spin 12s linear infinite}`,
-    `#${scope} .cs-scan{animation:${scope}-scan 2.8s ease-in-out infinite}`,
-    `#${scope} .cs-pop{animation:${scope}-pop 2.2s ease-in-out infinite}`,
-    `#${scope} .cs-wave{animation:${scope}-wave 2.4s ease-in-out infinite}`,
-    `#${scope} .cs-rise{animation:${scope}-rise 2.4s ease-in-out infinite}`,
-    `#${scope} .cs-blink{animation:${scope}-blink 1.5s ease-in-out infinite}`,
-    `#${scope} .cs-dash{animation:${scope}-dash 2.2s linear infinite}`,
-    playRule,
+  const keyframes = [
     `@keyframes ${scope}-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}`,
-    `@keyframes ${scope}-bob{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-3px) rotate(2.5deg)}}`,
-    `@keyframes ${scope}-pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.07);opacity:.86}}`,
-    `@keyframes ${scope}-tilt{0%,100%{transform:rotate(-3.5deg)}50%{transform:rotate(3.5deg)}}`,
-    `@keyframes ${scope}-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}`,
-    `@keyframes ${scope}-scan{0%,100%{transform:translateX(-5px)}50%{transform:translateX(5px)}}`,
-    `@keyframes ${scope}-pop{0%,100%{transform:scale(1)}45%{transform:scale(1.09)}70%{transform:scale(.97)}}`,
-    `@keyframes ${scope}-wave{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}`,
-    `@keyframes ${scope}-rise{0%,100%{transform:translateY(2px)}50%{transform:translateY(-4px)}}`,
+    `@keyframes ${scope}-float-slow{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}`,
+    `@keyframes ${scope}-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}`,
+    `@keyframes ${scope}-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.72;transform:scale(.94)}}`,
     `@keyframes ${scope}-blink{0%,100%{opacity:1}50%{opacity:.22}}`,
-    `@keyframes ${scope}-dash{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}`,
+    `@keyframes ${scope}-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}`,
+    `@keyframes ${scope}-tilt{0%,100%{transform:rotate(0deg)}30%{transform:rotate(-4deg)}70%{transform:rotate(4deg)}}`,
+    `@keyframes ${scope}-wave{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}`,
+    `@keyframes ${scope}-pop{0%,100%{transform:scale(1)}45%{transform:scale(1.07)}}`,
+    `@keyframes ${scope}-rise{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.12)}}`,
+    `@keyframes ${scope}-scan{0%,100%{transform:translateY(0)}50%{transform:translateY(14px)}}`,
+    `@keyframes ${scope}-slide{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}`,
+    `@keyframes ${scope}-dash{to{stroke-dashoffset:-24}}`,
+  ].join("");
+
+  let sel = (cls) => `#${scope}:hover .${cls},#${scope}.cs-active .${cls}`;
+  if (trigger === "always" || trigger === "auto") {
+    sel = (cls) => `#${scope} .${cls}`;
+  }
+
+  const rules = [
+    `#${scope} .cs-anim{transform-box:fill-box;transform-origin:center;transition:transform .3s ease,opacity .3s ease}`,
+    `#${scope} .cs-origin-bottom{transform-origin:50% 100%}`,
+    `${sel("cs-float")}{animation:${scope}-float 2.6s ease-in-out infinite}`,
+    `${sel("cs-float-slow")}{animation:${scope}-float-slow 3.4s ease-in-out infinite}`,
+    `${sel("cs-bob")}{animation:${scope}-bob 2.2s ease-in-out infinite}`,
+    `${sel("cs-pulse")}{animation:${scope}-pulse 2s ease-in-out infinite}`,
+    `${sel("cs-blink")}{animation:${scope}-blink 1.6s ease-in-out infinite}`,
+    `${sel("cs-spin")}{animation:${scope}-spin 9s linear infinite}`,
+    `${sel("cs-spin-slow")}{animation:${scope}-spin 12s linear infinite}`,
+    `${sel("cs-tilt")}{animation:${scope}-tilt 2.4s ease-in-out infinite}`,
+    `${sel("cs-wave")}{animation:${scope}-wave 2s ease-in-out infinite}`,
+    `${sel("cs-pop")}{animation:${scope}-pop 1.9s ease-in-out infinite}`,
+    `${sel("cs-rise")}{animation:${scope}-rise 2.2s ease-in-out infinite}`,
+    `${sel("cs-scan")}{animation:${scope}-scan 2.4s ease-in-out infinite}`,
+    `${sel("cs-slide")}{animation:${scope}-slide 2.2s ease-in-out infinite}`,
+    `${sel("cs-dash")}{animation:${scope}-dash 2.2s linear infinite}`,
     `@media (prefers-reduced-motion:reduce){#${scope} .cs-anim{animation:none!important}}`,
   ].join("");
+
+  return keyframes + rules;
 }
 
 function escapeXml(str) {
@@ -420,28 +665,12 @@ function escapeXml(str) {
 }
 
 /**
- * Render a spot illustration descriptor into a standalone multi-style SVG string.
- *
- * @param {object} spot - Spot descriptor with id, name, description, render(ctx) or svg
- * @param {object} [options]
- * @param {string} [options.accent="#6366F1"] - Single brand accent hex
- * @param {"light"|"dark"|"auto"} [options.theme="auto"] - Color theme
- * @param {"layered"|"duotone"|"glass"|"editorial"} [options.variant="layered"] - Visual style variant
- * @param {"layered"|"duotone"|"glass"|"editorial"} [options.style] - Alias for variant
- * @param {"hover"|"always"|"auto"|"none"} [options.trigger="hover"] - Animation trigger
- * @param {number|string} [options.width=240] - SVG width attribute
- * @param {number|string} [options.height=180] - SVG height attribute
- * @param {string} [options.className=""] - Optional CSS class on root <svg>
- * @param {string} [options.scopeId] - Optional deterministic scope ID
- * @param {boolean} [options.active=false] - Force active animation state
- * @returns {string}
+ * Render a spot descriptor into a self-contained animated SVG string.
  */
 export function renderSpot(spot, options = {}) {
   const {
-    accent = "#6366F1",
+    accent = "#2563EB",
     theme = "auto",
-    variant: variantOpt,
-    style: styleOpt,
     trigger = "hover",
     width = WIDTH,
     height = HEIGHT,
@@ -450,10 +679,9 @@ export function renderSpot(spot, options = {}) {
     active = false,
   } = options;
 
-  const variant = normalizeVariant(variantOpt ?? styleOpt ?? "layered");
+  const variant = normalizeVariant(options.variant ?? options.style ?? DEFAULT_VARIANT);
   const safeId = String(spot.id || "spot").replace(/[^a-zA-Z0-9_-]/g, "");
-  const accentSlug = String(accent || "6366f1").replace(/[^a-zA-Z0-9]/g, "").toLowerCase().slice(0, 6);
-  const scope = scopeId || `cs-${safeId}-${variant}-${theme}-${accentSlug}`;
+  const scope = scopeId || `cs-${safeId}-${variant}`;
   const tokens = deriveTokens(accent, variant, scope);
 
   let themeCss = "";

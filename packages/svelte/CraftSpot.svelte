@@ -1,11 +1,11 @@
 <script>
-  import { renderSpotById } from "../core/index.js";
+  import { renderSpotById, DEFAULT_VARIANT } from "../core/index.js";
 
   let {
     name = "ai-thinking",
-    accent = "#6366F1",
+    accent = "#2563EB",
     theme = "auto",
-    variant = "layered",
+    variant = DEFAULT_VARIANT,
     trigger = "hover",
     width = 240,
     height = 180,

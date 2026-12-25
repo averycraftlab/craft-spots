@@ -1,4 +1,16 @@
-import { renderSpot, deriveTokens, normalizeVariant, PALETTES, STYLES, VIEWBOX, WIDTH, HEIGHT } from "./engine.js";
+import {
+  renderSpot,
+  deriveTokens,
+  normalizeVariant,
+  getStyleMeta,
+  DEFAULT_VARIANT,
+  PALETTES,
+  STYLES,
+  STYLE_MAP,
+  VIEWBOX,
+  WIDTH,
+  HEIGHT,
+} from "./engine.js";
 import { emptySpots } from "./illustrations/empty.js";
 import { searchSpots as searchCategorySpots } from "./illustrations/search.js";
 import { aiSpots } from "./illustrations/ai.js";
@@ -62,4 +74,16 @@ export function searchSpots(query = "", category = "all") {
   });
 }
 
-export { renderSpot, deriveTokens, normalizeVariant, PALETTES, STYLES, VIEWBOX, WIDTH, HEIGHT };
+export {
+  renderSpot,
+  deriveTokens,
+  normalizeVariant,
+  getStyleMeta,
+  DEFAULT_VARIANT,
+  PALETTES,
+  STYLES,
+  STYLE_MAP,
+  VIEWBOX,
+  WIDTH,
+  HEIGHT,
+};

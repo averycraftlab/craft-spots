@@ -1,6 +1,6 @@
 {
-  "accent": "#6366F1",
-  "variant": "layered",
+  "accent": "#2563EB",
+  "variant": "saas-lofi-duotone",
   "count": 108,
   "spots": [
     {
@@ -8,7 +8,7 @@
       "name": "Empty Inbox",
       "nameZh": "收件箱为空",
       "category": "empty",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/empty-inbox.svg",
       "dark": "dark/empty-inbox.svg"
     },
@@ -17,7 +17,7 @@
       "name": "No Messages",
       "nameZh": "暂无消息",
       "category": "empty",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/no-messages.svg",
       "dark": "dark/no-messages.svg"
     },
@@ -26,7 +26,7 @@
       "name": "Empty Folder",
       "nameZh": "空文件夹",
       "category": "empty",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/empty-folder.svg",
       "dark": "dark/empty-folder.svg"
     },
@@ -35,7 +35,7 @@
       "name": "No Projects",
       "nameZh": "暂无项目",
       "category": "empty",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/no-projects.svg",
       "dark": "dark/no-projects.svg"
     },
@@ -44,7 +44,7 @@
       "name": "Empty Cart",
       "nameZh": "购物车为空",
       "category": "empty",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/empty-cart.svg",
       "dark": "dark/empty-cart.svg"
     },
@@ -53,7 +53,7 @@
       "name": "No Notifications",
       "nameZh": "暂无通知",
       "category": "empty",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/no-notifications.svg",
       "dark": "dark/no-notifications.svg"
     },
@@ -62,7 +62,7 @@
       "name": "Empty Calendar",
       "nameZh": "日程为空",
       "category": "empty",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/empty-calendar.svg",
       "dark": "dark/empty-calendar.svg"
     },
@@ -71,7 +71,7 @@
       "name": "No Bookmarks",
       "nameZh": "暂无收藏",
       "category": "empty",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/no-bookmarks.svg",
       "dark": "dark/no-bookmarks.svg"
     },
@@ -80,7 +80,7 @@
       "name": "Empty Activity",
       "nameZh": "暂无动态",
       "category": "empty",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/empty-activity.svg",
       "dark": "dark/empty-activity.svg"
     },
@@ -89,7 +89,7 @@
       "name": "No Comments",
       "nameZh": "暂无评论",
       "category": "empty",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/no-comments.svg",
       "dark": "dark/no-comments.svg"
     },
@@ -98,7 +98,7 @@
       "name": "Empty Table",
       "nameZh": "表格无数据",
       "category": "empty",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/empty-table.svg",
       "dark": "dark/empty-table.svg"
     },
@@ -107,7 +107,7 @@
       "name": "No Uploads",
       "nameZh": "暂无上传",
       "category": "empty",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/no-uploads.svg",
       "dark": "dark/no-uploads.svg"
     },
@@ -116,7 +116,7 @@
       "name": "Empty Workspace",
       "nameZh": "空白工作区",
       "category": "empty",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/empty-workspace.svg",
       "dark": "dark/empty-workspace.svg"
     },
@@ -125,7 +125,7 @@
       "name": "No Tags",
       "nameZh": "暂无标签",
       "category": "empty",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/no-tags.svg",
       "dark": "dark/no-tags.svg"
     },
@@ -134,7 +134,7 @@
       "name": "Trash Empty",
       "nameZh": "回收站已清空",
       "category": "empty",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/empty-trash.svg",
       "dark": "dark/empty-trash.svg"
     },
@@ -143,7 +143,7 @@
       "name": "No Search Results",
       "nameZh": "未找到结果",
       "category": "search",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/no-results.svg",
       "dark": "dark/no-results.svg"
     },
@@ -152,7 +152,7 @@
       "name": "No Filter Matches",
       "nameZh": "筛选无匹配",
       "category": "search",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/empty-filter.svg",
       "dark": "dark/empty-filter.svg"
     },
@@ -161,7 +161,7 @@
       "name": "Lost Direction",
       "nameZh": "迷失方向",
       "category": "search",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/lost-compass.svg",
       "dark": "dark/lost-compass.svg"
     },
@@ -170,7 +170,7 @@
       "name": "Global Search",
       "nameZh": "全局搜索",
       "category": "search",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/global-search.svg",
       "dark": "dark/global-search.svg"
     },
@@ -179,7 +179,7 @@
       "name": "Command Palette",
       "nameZh": "命令面板",
       "category": "search",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/command-palette.svg",
       "dark": "dark/command-palette.svg"
     },
@@ -188,7 +188,7 @@
       "name": "Explore Map",
       "nameZh": "探索地图",
       "category": "search",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/explore-map.svg",
       "dark": "dark/explore-map.svg"
     },
@@ -197,7 +197,7 @@
       "name": "Conflicting Filters",
       "nameZh": "筛选条件冲突",
       "category": "search",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/broken-filter.svg",
       "dark": "dark/broken-filter.svg"
     },
@@ -206,7 +206,7 @@
       "name": "Saved Searches",
       "nameZh": "已保存搜索",
       "category": "search",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/saved-searches.svg",
       "dark": "dark/saved-searches.svg"
     },
@@ -215,7 +215,7 @@
       "name": "Radar Scan",
       "nameZh": "雷达扫描",
       "category": "search",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/radar-scan.svg",
       "dark": "dark/radar-scan.svg"
     },
@@ -224,7 +224,7 @@
       "name": "Nothing Trending Yet",
       "nameZh": "暂无热门趋势",
       "category": "search",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/trending-empty.svg",
       "dark": "dark/trending-empty.svg"
     },
@@ -233,7 +233,7 @@
       "name": "AI Thinking",
       "nameZh": "AI 思考中",
       "category": "ai",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/ai-thinking.svg",
       "dark": "dark/ai-thinking.svg"
     },
@@ -242,7 +242,7 @@
       "name": "Prompt Composer",
       "nameZh": "提示词编写",
       "category": "ai",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/prompt-composer.svg",
       "dark": "dark/prompt-composer.svg"
     },
@@ -251,7 +251,7 @@
       "name": "Agent Workflow",
       "nameZh": "智能体工作流",
       "category": "ai",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/agent-workflow.svg",
       "dark": "dark/agent-workflow.svg"
     },
@@ -260,7 +260,7 @@
       "name": "Context Window",
       "nameZh": "上下文窗口",
       "category": "ai",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/context-window.svg",
       "dark": "dark/context-window.svg"
     },
@@ -269,7 +269,7 @@
       "name": "Knowledge Base",
       "nameZh": "知识库",
       "category": "ai",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/knowledge-base.svg",
       "dark": "dark/knowledge-base.svg"
     },
@@ -278,7 +278,7 @@
       "name": "AI Code Generation",
       "nameZh": "AI 代码生成",
       "category": "ai",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/code-generation.svg",
       "dark": "dark/code-generation.svg"
     },
@@ -287,7 +287,7 @@
       "name": "Voice Assistant",
       "nameZh": "语音助手",
       "category": "ai",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/voice-assistant.svg",
       "dark": "dark/voice-assistant.svg"
     },
@@ -296,7 +296,7 @@
       "name": "Vision Scan",
       "nameZh": "视觉识别",
       "category": "ai",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/vision-scan.svg",
       "dark": "dark/vision-scan.svg"
     },
@@ -305,7 +305,7 @@
       "name": "Model Training",
       "nameZh": "模型训练",
       "category": "ai",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/model-training.svg",
       "dark": "dark/model-training.svg"
     },
@@ -314,7 +314,7 @@
       "name": "Memory Graph",
       "nameZh": "记忆图谱",
       "category": "ai",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/memory-graph.svg",
       "dark": "dark/memory-graph.svg"
     },
@@ -323,7 +323,7 @@
       "name": "Tool Calling",
       "nameZh": "工具调用",
       "category": "ai",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/tool-calling.svg",
       "dark": "dark/tool-calling.svg"
     },
@@ -332,7 +332,7 @@
       "name": "AI Safety Guard",
       "nameZh": "AI 安全护栏",
       "category": "ai",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/safety-guard.svg",
       "dark": "dark/safety-guard.svg"
     },
@@ -341,7 +341,7 @@
       "name": "AI Translation",
       "nameZh": "AI 多语言翻译",
       "category": "ai",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/ai-translation.svg",
       "dark": "dark/ai-translation.svg"
     },
@@ -350,7 +350,7 @@
       "name": "Page Not Found (404)",
       "nameZh": "页面未找到 404",
       "category": "errors",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/error-404.svg",
       "dark": "dark/error-404.svg"
     },
@@ -359,7 +359,7 @@
       "name": "Server Error (500)",
       "nameZh": "服务器错误 500",
       "category": "errors",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/error-500.svg",
       "dark": "dark/error-500.svg"
     },
@@ -368,7 +368,7 @@
       "name": "Offline Network",
       "nameZh": "网络已断开",
       "category": "errors",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/offline-network.svg",
       "dark": "dark/offline-network.svg"
     },
@@ -377,7 +377,7 @@
       "name": "Under Maintenance",
       "nameZh": "系统维护中",
       "category": "errors",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/maintenance-mode.svg",
       "dark": "dark/maintenance-mode.svg"
     },
@@ -386,7 +386,7 @@
       "name": "Request Timeout",
       "nameZh": "请求超时",
       "category": "errors",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/request-timeout.svg",
       "dark": "dark/request-timeout.svg"
     },
@@ -395,7 +395,7 @@
       "name": "Access Denied (403)",
       "nameZh": "无权访问 403",
       "category": "errors",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/access-denied.svg",
       "dark": "dark/access-denied.svg"
     },
@@ -404,7 +404,7 @@
       "name": "Rate Limited (429)",
       "nameZh": "请求频率受限",
       "category": "errors",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/rate-limited.svg",
       "dark": "dark/rate-limited.svg"
     },
@@ -413,7 +413,7 @@
       "name": "Broken Link",
       "nameZh": "链接已失效",
       "category": "errors",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/broken-link.svg",
       "dark": "dark/broken-link.svg"
     },
@@ -422,7 +422,7 @@
       "name": "Sync Conflict",
       "nameZh": "同步冲突",
       "category": "errors",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/sync-conflict.svg",
       "dark": "dark/sync-conflict.svg"
     },
@@ -431,7 +431,7 @@
       "name": "Deprecated Feature",
       "nameZh": "功能已废弃",
       "category": "errors",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/deprecated-notice.svg",
       "dark": "dark/deprecated-notice.svg"
     },
@@ -440,7 +440,7 @@
       "name": "Task Complete",
       "nameZh": "任务已完成",
       "category": "success",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/task-complete.svg",
       "dark": "dark/task-complete.svg"
     },
@@ -449,7 +449,7 @@
       "name": "Rocket Launch",
       "nameZh": "项目发布上线",
       "category": "success",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/rocket-launch.svg",
       "dark": "dark/rocket-launch.svg"
     },
@@ -458,7 +458,7 @@
       "name": "Milestone Trophy",
       "nameZh": "里程碑达成",
       "category": "success",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/milestone-trophy.svg",
       "dark": "dark/milestone-trophy.svg"
     },
@@ -467,7 +467,7 @@
       "name": "Payment Successful",
       "nameZh": "支付成功",
       "category": "success",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/payment-success.svg",
       "dark": "dark/payment-success.svg"
     },
@@ -476,7 +476,7 @@
       "name": "Account Verified",
       "nameZh": "账号已认证",
       "category": "success",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/account-verified.svg",
       "dark": "dark/account-verified.svg"
     },
@@ -485,7 +485,7 @@
       "name": "Deployment Live",
       "nameZh": "部署已生效",
       "category": "success",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/deploy-live.svg",
       "dark": "dark/deploy-live.svg"
     },
@@ -494,7 +494,7 @@
       "name": "Inbox Zero",
       "nameZh": "收件箱清零",
       "category": "success",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/inbox-zero.svg",
       "dark": "dark/inbox-zero.svg"
     },
@@ -503,7 +503,7 @@
       "name": "Streak Achieved",
       "nameZh": "连续打卡达成",
       "category": "success",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/streak-flame.svg",
       "dark": "dark/streak-flame.svg"
     },
@@ -512,7 +512,7 @@
       "name": "Celebration",
       "nameZh": "庆祝时刻",
       "category": "success",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/celebration-burst.svg",
       "dark": "dark/celebration-burst.svg"
     },
@@ -521,7 +521,7 @@
       "name": "Export Ready",
       "nameZh": "导出已就绪",
       "category": "success",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/export-ready.svg",
       "dark": "dark/export-ready.svg"
     },
@@ -530,7 +530,7 @@
       "name": "Onboarding Welcome",
       "nameZh": "新手引导欢迎",
       "category": "success",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/onboarding-welcome.svg",
       "dark": "dark/onboarding-welcome.svg"
     },
@@ -539,7 +539,7 @@
       "name": "Sign In Key",
       "nameZh": "密钥登录",
       "category": "security",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/login-key.svg",
       "dark": "dark/login-key.svg"
     },
@@ -548,7 +548,7 @@
       "name": "Two-Factor Auth",
       "nameZh": "两步验证",
       "category": "security",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/two-factor-shield.svg",
       "dark": "dark/two-factor-shield.svg"
     },
@@ -557,7 +557,7 @@
       "name": "Passkey & Biometrics",
       "nameZh": "通行密钥认证",
       "category": "security",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/passkey-bio.svg",
       "dark": "dark/passkey-bio.svg"
     },
@@ -566,7 +566,7 @@
       "name": "Locked Vault",
       "nameZh": "加密保险库",
       "category": "security",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/locked-vault.svg",
       "dark": "dark/locked-vault.svg"
     },
@@ -575,7 +575,7 @@
       "name": "API Token",
       "nameZh": "API 密钥",
       "category": "security",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/api-token.svg",
       "dark": "dark/api-token.svg"
     },
@@ -584,7 +584,7 @@
       "name": "Encrypted Cloud",
       "nameZh": "云端加密",
       "category": "security",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/encrypted-cloud.svg",
       "dark": "dark/encrypted-cloud.svg"
     },
@@ -593,7 +593,7 @@
       "name": "Audit Log",
       "nameZh": "审计日志",
       "category": "security",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/audit-log.svg",
       "dark": "dark/audit-log.svg"
     },
@@ -602,7 +602,7 @@
       "name": "Privacy Mode",
       "nameZh": "隐私保护",
       "category": "security",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/privacy-mask.svg",
       "dark": "dark/privacy-mask.svg"
     },
@@ -611,7 +611,7 @@
       "name": "Session Expired",
       "nameZh": "会话已过期",
       "category": "security",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/session-expired.svg",
       "dark": "dark/session-expired.svg"
     },
@@ -620,7 +620,7 @@
       "name": "SSO Connected",
       "nameZh": "单点登录连接",
       "category": "security",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/sso-handshake.svg",
       "dark": "dark/sso-handshake.svg"
     },
@@ -629,7 +629,7 @@
       "name": "Cookie Preferences",
       "nameZh": "Cookie 偏好设置",
       "category": "security",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/cookie-preferences.svg",
       "dark": "dark/cookie-preferences.svg"
     },
@@ -638,7 +638,7 @@
       "name": "Drag & Drop Upload",
       "nameZh": "拖拽上传文件",
       "category": "files",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/drag-drop-upload.svg",
       "dark": "dark/drag-drop-upload.svg"
     },
@@ -647,7 +647,7 @@
       "name": "Cloud Sync",
       "nameZh": "云端同步",
       "category": "files",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/cloud-sync.svg",
       "dark": "dark/cloud-sync.svg"
     },
@@ -656,7 +656,7 @@
       "name": "Document Draft",
       "nameZh": "草稿文档",
       "category": "files",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/document-draft.svg",
       "dark": "dark/document-draft.svg"
     },
@@ -665,7 +665,7 @@
       "name": "PDF Export",
       "nameZh": "导出 PDF",
       "category": "files",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/pdf-export.svg",
       "dark": "dark/pdf-export.svg"
     },
@@ -674,7 +674,7 @@
       "name": "Image Gallery",
       "nameZh": "图片画廊",
       "category": "files",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/image-gallery.svg",
       "dark": "dark/image-gallery.svg"
     },
@@ -683,7 +683,7 @@
       "name": "Video Render",
       "nameZh": "视频渲染",
       "category": "files",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/video-render.svg",
       "dark": "dark/video-render.svg"
     },
@@ -692,7 +692,7 @@
       "name": "Archive Bundle",
       "nameZh": "压缩归档包",
       "category": "files",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/archive-zip.svg",
       "dark": "dark/archive-zip.svg"
     },
@@ -701,7 +701,7 @@
       "name": "Version Diff",
       "nameZh": "版本对比",
       "category": "files",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/version-diff.svg",
       "dark": "dark/version-diff.svg"
     },
@@ -710,7 +710,7 @@
       "name": "Markdown Notes",
       "nameZh": "Markdown 笔记",
       "category": "files",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/markdown-notes.svg",
       "dark": "dark/markdown-notes.svg"
     },
@@ -719,7 +719,7 @@
       "name": "Audio Waveform",
       "nameZh": "音频波形",
       "category": "files",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/audio-waveform.svg",
       "dark": "dark/audio-waveform.svg"
     },
@@ -728,7 +728,7 @@
       "name": "Invite Teammates",
       "nameZh": "邀请团队成员",
       "category": "team",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/invite-team.svg",
       "dark": "dark/invite-team.svg"
     },
@@ -737,7 +737,7 @@
       "name": "Shared Workspace",
       "nameZh": "多人协作空间",
       "category": "team",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/shared-workspace.svg",
       "dark": "dark/shared-workspace.svg"
     },
@@ -746,7 +746,7 @@
       "name": "Live Comments",
       "nameZh": "实时批注",
       "category": "team",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/live-comments.svg",
       "dark": "dark/live-comments.svg"
     },
@@ -755,7 +755,7 @@
       "name": "Code Review",
       "nameZh": "代码评审",
       "category": "team",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/code-review.svg",
       "dark": "dark/code-review.svg"
     },
@@ -764,7 +764,7 @@
       "name": "Design Handoff",
       "nameZh": "设计研发交付",
       "category": "team",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/handoff-relay.svg",
       "dark": "dark/handoff-relay.svg"
     },
@@ -773,7 +773,7 @@
       "name": "Video Meeting",
       "nameZh": "视频会议",
       "category": "team",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/video-meeting.svg",
       "dark": "dark/video-meeting.svg"
     },
@@ -782,7 +782,7 @@
       "name": "Roles & Permissions",
       "nameZh": "角色与权限",
       "category": "team",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/role-permissions.svg",
       "dark": "dark/role-permissions.svg"
     },
@@ -791,7 +791,7 @@
       "name": "Org Hierarchy",
       "nameZh": "组织架构",
       "category": "team",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/org-chart.svg",
       "dark": "dark/org-chart.svg"
     },
@@ -800,7 +800,7 @@
       "name": "Mentions (@)",
       "nameZh": "提及与 @我",
       "category": "team",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/mention-bell.svg",
       "dark": "dark/mention-bell.svg"
     },
@@ -809,7 +809,7 @@
       "name": "Feedback & Upvotes",
       "nameZh": "需求反馈板",
       "category": "team",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/feedback-board.svg",
       "dark": "dark/feedback-board.svg"
     },
@@ -818,7 +818,7 @@
       "name": "Referral Gift",
       "nameZh": "邀请有礼",
       "category": "team",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/referral-gift.svg",
       "dark": "dark/referral-gift.svg"
     },
@@ -827,7 +827,7 @@
       "name": "Revenue Growth",
       "nameZh": "营收增长图表",
       "category": "analytics",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/revenue-chart.svg",
       "dark": "dark/revenue-chart.svg"
     },
@@ -836,7 +836,7 @@
       "name": "Usage Meter",
       "nameZh": "用量仪表盘",
       "category": "analytics",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/usage-meter.svg",
       "dark": "dark/usage-meter.svg"
     },
@@ -845,7 +845,7 @@
       "name": "Upgrade to Pro",
       "nameZh": "升级专业版",
       "category": "analytics",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/upgrade-crown.svg",
       "dark": "dark/upgrade-crown.svg"
     },
@@ -854,7 +854,7 @@
       "name": "Invoice & Receipt",
       "nameZh": "账单与发票",
       "category": "analytics",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/invoice-receipt.svg",
       "dark": "dark/invoice-receipt.svg"
     },
@@ -863,7 +863,7 @@
       "name": "Plan Comparison",
       "nameZh": "套餐对比",
       "category": "analytics",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/plan-compare.svg",
       "dark": "dark/plan-compare.svg"
     },
@@ -872,7 +872,7 @@
       "name": "Conversion Funnel",
       "nameZh": "转化漏斗",
       "category": "analytics",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/funnel-drop.svg",
       "dark": "dark/funnel-drop.svg"
     },
@@ -881,7 +881,7 @@
       "name": "Live Telemetry",
       "nameZh": "实时监控指标",
       "category": "analytics",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/live-metrics.svg",
       "dark": "dark/live-metrics.svg"
     },
@@ -890,7 +890,7 @@
       "name": "Quota Near Limit",
       "nameZh": "配额即将用尽",
       "category": "analytics",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/quota-warning.svg",
       "dark": "dark/quota-warning.svg"
     },
@@ -899,7 +899,7 @@
       "name": "Webhooks & Events",
       "nameZh": "Webhook 事件推送",
       "category": "developer",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/webhook-plug.svg",
       "dark": "dark/webhook-plug.svg"
     },
@@ -908,7 +908,7 @@
       "name": "Terminal & CLI",
       "nameZh": "命令行工具 CLI",
       "category": "developer",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/terminal-cli.svg",
       "dark": "dark/terminal-cli.svg"
     },
@@ -917,7 +917,7 @@
       "name": "Git Branching",
       "nameZh": "Git 分支合并",
       "category": "developer",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/git-branch.svg",
       "dark": "dark/git-branch.svg"
     },
@@ -926,7 +926,7 @@
       "name": "REST & GraphQL API",
       "nameZh": "API 接口服务",
       "category": "developer",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/api-endpoints.svg",
       "dark": "dark/api-endpoints.svg"
     },
@@ -935,7 +935,7 @@
       "name": "Database Cluster",
       "nameZh": "数据库集群",
       "category": "developer",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/database-cluster.svg",
       "dark": "dark/database-cluster.svg"
     },
@@ -944,7 +944,7 @@
       "name": "CI/CD Pipeline",
       "nameZh": "持续集成流水线",
       "category": "developer",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/ci-pipeline.svg",
       "dark": "dark/ci-pipeline.svg"
     },
@@ -953,7 +953,7 @@
       "name": "Extensions & Plugins",
       "nameZh": "插件与扩展市场",
       "category": "developer",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/plugin-store.svg",
       "dark": "dark/plugin-store.svg"
     },
@@ -962,7 +962,7 @@
       "name": "SDK & Package",
       "nameZh": "SDK 开源包",
       "category": "developer",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/sdk-package.svg",
       "dark": "dark/sdk-package.svg"
     },
@@ -971,7 +971,7 @@
       "name": "Theme Switcher",
       "nameZh": "深浅主题切换",
       "category": "developer",
-      "variant": "layered",
+      "variant": "saas-lofi-duotone",
       "light": "light/theme-switcher.svg",
       "dark": "dark/theme-switcher.svg"
     }

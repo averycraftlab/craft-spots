@@ -1,8 +1,8 @@
 {
   "name": "craft-spots",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
-  "description": "An agent skill that draws animated UI spot illustrations in 4 switchable studio styles (Layered, Duotone, Glass, Editorial) — 108 spots × 4 styles = 432 ready-to-use spots for React, Vue, Svelte, Web Components & SVG.",
+  "description": "An agent skill that draws animated UI spot illustrations in 6 SVG-native big-tech styles (SaaS Lo-Fi Duotone, Notion Ink, Linear Micro-UI, Isometric Vector, Anthropic Warm, Monochrome Glass) — 108 spots × 6 styles = 648 ready-to-use spots for React, Vue, Svelte, Web Components & SVG.",
   "license": "MIT",
   "author": "Avery Craft Lab",
   "repository": {
@@ -34,8 +34,9 @@
     "build": "node scripts/build-packages.mjs",
     "export": "node scripts/export.mjs",
     "check": "node scripts/check.mjs",
+    "check:all": "node scripts/check.mjs --all-variants",
     "assets": "node scripts/build-assets.mjs",
-    "verify:all": "npm run build && npm run export && npm test && npm run check"
+    "verify:all": "npm run build && npm run export && npm test && npm run check:all"
   },
   "devDependencies": {
     "playwright-core": "^1.52.0",

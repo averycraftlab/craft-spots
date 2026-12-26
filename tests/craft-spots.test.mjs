@@ -197,10 +197,32 @@ test("public docs avoid internal review notes and stale library counts", () => {
   assert.match(example, /cdn\.jsdelivr\.net\/gh\/averycraftlab\/craft-spots@main\/packages\/core\/web-component\.js/);
   assert.match(readme, /craft-spots-saas-lofi-duotone\.zip/);
   assert.match(readme, /--accent "#22C55E"/);
+  assert.match(readme, /spots\/empty-inbox\.html/);
+  assert.match(gallery, /spots\/" \+ sharedSpot \+ "\.html"/);
+  assert.match(gallery, /Open page/);
   for (const v of EXPECTED_VARIANTS) {
     const zipPath = path.join(ROOT, "docs/downloads", `craft-spots-${v}.zip`);
     assert.ok(fs.existsSync(zipPath), `missing style pack ${v}`);
     assert.ok(fs.statSync(zipPath).size > 10000, `style pack ${v} is too small`);
+  }
+});
+
+test("each spot has a shareable page with copy-paste metadata", () => {
+  const sitemap = fs.readFileSync(path.join(ROOT, "docs/sitemap.xml"), "utf8");
+  assert.ok(fs.existsSync(path.join(ROOT, "docs/spots/index.html")));
+  for (const spot of spots) {
+    const pagePath = path.join(ROOT, "docs/spots", `${spot.id}.html`);
+    assert.ok(fs.existsSync(pagePath), `missing spot page ${spot.id}`);
+    const html = fs.readFileSync(pagePath, "utf8");
+    assert.match(html, new RegExp(`data-spot="${spot.id}"`));
+    assert.match(html, /og:image/);
+    assert.match(html, /Copy SVG/);
+    assert.match(html, /Copy snippet/);
+    assert.match(html, /spot-page\.js/);
+    assert.ok(sitemap.includes(`/spots/${spot.id}.html`), `sitemap missing ${spot.id}`);
+    const og = path.join(ROOT, "docs/spots/og", `${spot.id}.png`);
+    assert.ok(fs.existsSync(og), `missing OG image ${spot.id}`);
+    assert.ok(fs.statSync(og).size > 5000, `OG image ${spot.id} is too small`);
   }
 });
 

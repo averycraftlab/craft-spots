@@ -17,7 +17,7 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Build multi-framework packages & static SVGs
-        run: npm run build && npm run export && npm run pack:styles
+        run: npm run build && npm run export && npm run pack:styles && npm run pages
       - name: Run unit tests
         run: npm test
       - name: Run headless-Chrome quantitative visual QA (108 spots × 6 styles = 648)

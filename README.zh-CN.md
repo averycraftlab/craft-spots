@@ -17,11 +17,7 @@
 
 </div>
 
----
-
-空收件箱、404、首次进入页都需要一张场景插画。免费素材风格旧，付费素材跨页打架，让模型直接画 SVG 又几乎每次都换一种画风。
-
-craft-spots 先提供一套能立刻贴进空状态的成品库；缺图时，再用固定引擎和视觉自检 Skill 按同一套规则补画。
+在 **[averycraftlab.github.io/craft-spots](https://averycraftlab.github.io/craft-spots/)** 里可以搜索、换色、复制 SVG、下载当前画风。零构建空状态示例在 **[example.html](https://averycraftlab.github.io/craft-spots/example.html)**。
 
 ## 在应用里使用
 
@@ -49,12 +45,32 @@ export function InboxEmpty() {
 没有构建步骤时，可以导出单张 SVG，或使用 Web Component：
 
 ```bash
-npx -y github:averycraftlab/craft-spots svg empty-inbox --variant notion-ink --theme light --out empty-inbox.svg
+npx -y github:averycraftlab/craft-spots svg empty-inbox --variant notion-ink --theme light --accent "#E11D48" --out empty-inbox.svg
 ```
 
-在 **[averycraftlab.github.io/craft-spots](https://averycraftlab.github.io/craft-spots/)** 里可以搜索、换色、切换 6 套画风，并在空状态预览框里查看效果、复制分享链接。
+```html
+<script type="module" src="https://cdn.jsdelivr.net/gh/averycraftlab/craft-spots@main/packages/core/web-component.js"></script>
+<craft-spot name="empty-inbox" variant="notion-ink" accent="#2563EB" theme="auto" trigger="hover"></craft-spot>
+```
 
-静态 SVG 覆盖全部 6 套画风的浅色 / 深色版本，路径形如 `packages/static/notion-ink/light/empty-inbox.svg`。
+空收件箱、404、首次进入页都需要一张场景插画。免费素材风格旧，付费素材跨页打架，让模型直接画 SVG 又几乎每次都换一种画风。craft-spots 先提供一套能立刻贴进空状态的成品库；缺图时，再用固定引擎和视觉自检 Skill 按同一套规则补画。
+
+### 下载与换色
+
+在 [在线画廊](https://averycraftlab.github.io/craft-spots/) 里复制或下载换色后的 SVG，或直接下载整套画风包（108 张 × 浅色 / 深色）：
+
+- [现代低保真双色](https://averycraftlab.github.io/craft-spots/downloads/craft-spots-saas-lofi-duotone.zip)
+- [极简单色钢笔](https://averycraftlab.github.io/craft-spots/downloads/craft-spots-notion-ink.zip)
+- [精密暗色微 UI](https://averycraftlab.github.io/craft-spots/downloads/craft-spots-linear-micro-ui.zip)
+- [建筑感等距矢量](https://averycraftlab.github.io/craft-spots/downloads/craft-spots-isometric-vector.zip)
+- [暖纸人文编辑](https://averycraftlab.github.io/craft-spots/downloads/craft-spots-anthropic-warm.zip)
+- [克制单色磨砂玻璃](https://averycraftlab.github.io/craft-spots/downloads/craft-spots-monochrome-glass.zip)
+
+同样的文件也在 [`packages/static/`](packages/static/)。单张导出时加上 `--accent` 即可换成品牌色：
+
+```bash
+npx -y github:averycraftlab/craft-spots svg empty-inbox --variant linear-micro-ui --theme dark --accent "#22C55E" --out empty-inbox.svg
+```
 
 ---
 

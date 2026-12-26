@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%232563EB%27/%3E%3Cpath d=%27M16 7l2.2 6.8L25 16l-6.8 2.2L16 25l-2.2-6.8L7 16l6.8-2.2Z%27 fill=%27%23FFF%27/%3E%3C/svg%3E" />
+  <title>craft-spots empty-state example</title>
+  <meta name="description" content="Zero-build empty-state example for craft-spots. Switch style, recolor, copy a snippet, and download the SVG." />
+  <style>
+    :root { --bg: #f8fafc; --card: #fff; --text: #0f172a; --muted: #64748b; --line: #e2e8f0; --accent: #2563eb; --code: #0f172a; --code-bg: #f1f5f9; }
+    body.dark { --bg: #0b1220; --card: #111827; --text: #f8fafc; --muted: #94a3b8; --line: #1f2937; --code: #e2e8f0; --code-bg: #0f172a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, ui-sans-serif, system-ui, sans-serif; background: var(--bg); color: var(--text); }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; border-bottom: 1px solid var(--line); background: var(--card); }
+    a { color: inherit; }
+    main { max-width: 1080px; margin: 0 auto; padding: 28px 20px 48px; }
+    h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: -0.03em; }
+    p.lead { margin: 0 0 22px; color: var(--muted); }
+    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; align-items: center; }
+    button { border: 1px solid var(--line); background: var(--card); color: var(--text); border-radius: 8px; padding: 7px 10px; cursor: pointer; }
+    button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+    .panel { background: var(--card); border: 1px solid var(--line); border-radius: 16px; min-height: 360px; display: flex; flex-direction: column; }
+    .bar { padding: 12px 14px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+    .bar-actions { display: flex; gap: 6px; }
+    .bar-actions button { padding: 4px 8px; font-size: 12px; }
+    .empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 18px; gap: 8px; }
+    .empty h2 { margin: 0; font-size: 18px; }
+    .empty p { margin: 0; max-width: 240px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .cta { margin-top: 6px; background: var(--accent); color: #fff; border-color: var(--accent); }
+    .snippet-wrap { margin-top: 22px; }
+    .snippet-wrap h2 { margin: 0 0 8px; font-size: 16px; }
+    .snippet-wrap p { margin: 0 0 10px; color: var(--muted); font-size: 13px; }
+    pre { margin: 0; padding: 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--code-bg); color: var(--code); overflow: auto; font-size: 12.5px; line-height: 1.5; white-space: pre; }
+    .snippet-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>craft-spots example</strong>
+    <a href="./index.html">Back to gallery</a>
+  </header>
+  <main>
+    <h1>Empty states with one spot each</h1>
+    <p class="lead">Zero-build example. Switch style or accent, copy the snippet, or download the SVG. Packages are not on npm yet.</p>
+    <div class="toolbar" id="styles"></div>
+    <div class="grid" id="panels"></div>
+    <section class="snippet-wrap">
+      <h2>Copy into a page with no bundler</h2>
+      <p>This snippet tracks the current style and accent. The same values work in React after <code>npm install github:averycraftlab/craft-spots</code>.</p>
+      <pre id="snippet"></pre>
+      <div class="snippet-actions">
+        <button type="button" id="copySnippet">Copy web component snippet</button>
+        <button type="button" id="copyReact">Copy React snippet</button>
+      </div>
+    </section>
+  </main>
+  <script src="./spots-bundle.js"></script>
+  <script>
+    const CS = window.CraftSpots;
+    const scenes = [
+      { id: "empty-inbox", title: "Inbox", heading: "No messages yet", body: "When a teammate writes in, the thread will land here.", cta: "Compose message" },
+      { id: "error-404", title: "Page", heading: "Page not found", body: "The link may be broken, or the page may have moved.", cta: "Go home" },
+      { id: "no-results", title: "Search", heading: "No results", body: "Try a shorter query, or clear filters to see everything.", cta: "Clear filters" },
+    ];
+    const state = { variant: CS.DEFAULT_VARIANT, accent: "#2563EB" };
+    const styles = document.getElementById("styles");
+    const panels = document.getElementById("panels");
+    const snippetEl = document.getElementById("snippet");
+
+    function themeFor(variant) {
+      return CS.getStyleMeta(variant).surface === "dark" ? "dark" : "light";
+    }
+
+    function currentSvg(id) {
+      return CS.renderSpot(CS.getSpot(id), {
+        accent: state.accent,
+        theme: themeFor(state.variant),
+        variant: state.variant,
+        trigger: "hover",
+        width: 240,
+        height: 180,
+      });
+    }
+
+    function webSnippet() {
+      const theme = themeFor(state.variant);
+      return [
+        '<script type="module" src="https://cdn.jsdelivr.net/gh/averycraftlab/craft-spots@main/packages/core/web-component.js"><\/script>',
+        '<craft-spot name="empty-inbox" variant="' + state.variant + '" accent="' + state.accent + '" theme="' + theme + '" trigger="hover"></craft-spot>',
+      ].join("\n");
+    }
+
+    function reactSnippet() {
+      return CS.buildSnippet(CS.getSpot("empty-inbox"), "react", {
+        accent: state.accent,
+        theme: "auto",
+        variant: state.variant,
+        trigger: "hover",
+      });
+    }
+
+    async function copyText(btn, text) {
+      await navigator.clipboard.writeText(text);
+      const orig = btn.textContent;
+      btn.textContent = "Copied";
+      setTimeout(() => { btn.textContent = orig; }, 1200);
+    }
+
+    function downloadSvg(id) {
+      const blob = new Blob([currentSvg(id)], { type: "image/svg+xml;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = id + "-" + state.variant + ".svg";
+      a.click();
+    }
+
+    function render() {
+      const dark = themeFor(state.variant) === "dark";
+      document.body.classList.toggle("dark", dark);
+      document.documentElement.style.setProperty("--accent", state.accent);
+      styles.innerHTML = CS.STYLES.map((s) =>
+        '<button type="button" data-v="' + s.id + '" class="' + (s.id === state.variant ? "active" : "") + '">' + s.name + "</button>"
+      ).join("") + '<input id="accent" type="color" value="' + state.accent + '" title="Accent" />';
+      styles.querySelectorAll("button").forEach((btn) => {
+        btn.onclick = () => { state.variant = btn.dataset.v; render(); };
+      });
+      styles.querySelector("#accent").oninput = (e) => { state.accent = e.target.value; render(); };
+
+      panels.innerHTML = scenes.map((scene) => {
+        const spot = CS.getSpot(scene.id);
+        const theme = themeFor(state.variant);
+        const svg = CS.renderSpot(spot, {
+          accent: state.accent,
+          theme,
+          variant: state.variant,
+          trigger: "hover",
+          width: 220,
+          height: 165,
+          scopeId: "ex-" + scene.id + "-" + state.variant,
+        });
+        return '<section class="panel"><div class="bar"><span>' + scene.title + " · " + state.variant + '</span><span class="bar-actions">' +
+          '<button type="button" data-copy="' + scene.id + '">Copy SVG</button>' +
+          '<button type="button" data-dl="' + scene.id + '">SVG</button></span></div><div class="empty">' +
+          svg + "<h2>" + scene.heading + "</h2><p>" + scene.body + '</p><button class="cta" type="button">' + scene.cta + "</button></div></section>";
+      }).join("");
+
+      panels.querySelectorAll("[data-copy]").forEach((btn) => {
+        btn.onclick = () => copyText(btn, currentSvg(btn.dataset.copy));
+      });
+      panels.querySelectorAll("[data-dl]").forEach((btn) => {
+        btn.onclick = () => downloadSvg(btn.dataset.dl);
+      });
+      snippetEl.textContent = webSnippet();
+    }
+
+    document.getElementById("copySnippet").onclick = (e) => copyText(e.currentTarget, webSnippet());
+    document.getElementById("copyReact").onclick = (e) => copyText(e.currentTarget, reactSnippet());
+    render();
+  </script>
+</body>
+</html>

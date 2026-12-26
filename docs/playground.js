@@ -174,6 +174,9 @@
       const selected = CS.getSpot(state.spotId);
       if (selected) matches.unshift(selected);
     }
+    const meta = CS.getStyleMeta(state.variant);
+    const darkThumb = state.variant === "linear-micro-ui" || state.variant === "monochrome-glass";
+    const thumbStyle = darkThumb ? ' style="background:' + meta.bgDark + '"' : "";
     $("spotResults").innerHTML = matches.map((spot) => {
       const svg = CS.renderSpot(spot, {
         accent: state.accent,
@@ -184,7 +187,7 @@
         height: 42,
         scopeId: "pick-" + spot.id + "-" + state.variant,
       });
-      return '<button type="button" role="option" aria-label="' + escapeHtml(spot.name) + '" aria-selected="' + (spot.id === state.spotId ? "true" : "false") + '" class="' + (spot.id === state.spotId ? "active" : "") + '" data-id="' + spot.id + '"><span class="spot-thumb" aria-hidden="true">' + svg + '</span><span class="spot-label"><strong>' + escapeHtml(spot.name) + '</strong><span>' + escapeHtml(spot.id) + "</span></span></button>";
+      return '<button type="button" role="option" aria-label="' + escapeHtml(spot.name) + '" aria-selected="' + (spot.id === state.spotId ? "true" : "false") + '" class="' + (spot.id === state.spotId ? "active" : "") + '" data-id="' + spot.id + '"><span class="spot-thumb" aria-hidden="true"' + thumbStyle + ">" + svg + '</span><span class="spot-label"><strong>' + escapeHtml(spot.name) + '</strong><span>' + escapeHtml(spot.id) + "</span></span></button>";
     }).join("") || "<p class='note'>No matching spots.</p>";
     $("spotResults").querySelectorAll("button").forEach((btn) => {
       btn.onclick = () => selectSpot(btn.dataset.id);

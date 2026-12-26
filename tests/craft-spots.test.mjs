@@ -220,6 +220,8 @@ test("public docs avoid internal review notes and stale library counts", () => {
 test("each spot has a shareable page with copy-paste metadata", () => {
   const sitemap = fs.readFileSync(path.join(ROOT, "docs/sitemap.xml"), "utf8");
   assert.ok(fs.existsSync(path.join(ROOT, "docs/spots/index.html")));
+  const pageJs = fs.readFileSync(path.join(ROOT, "docs/spot-page.js"), "utf8");
+  assert.match(pageJs, /descriptionZh/);
   for (const spot of spots) {
     const pagePath = path.join(ROOT, "docs/spots", `${spot.id}.html`);
     assert.ok(fs.existsSync(pagePath), `missing spot page ${spot.id}`);
@@ -252,6 +254,9 @@ test("empty-state playground can place any spot and copy a runnable HTML page", 
   assert.match(js, /searchSpots/);
   assert.match(js, /getEmptyCopy/);
   assert.match(js, /spot-thumb/);
+  assert.match(js, /linear-micro-ui/);
+  assert.match(js, /monochrome-glass/);
+  assert.match(js, /bgDark/);
   assert.match(js, /ArrowDown/);
   assert.doesNotMatch(js, /body: spot\.description/);
   assert.ok(fs.existsSync(path.join(ROOT, "docs/playground.css")));

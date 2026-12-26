@@ -82,7 +82,7 @@
     $("spotTitle").textContent = state.lang === "zh" ? (spot.nameZh || spot.name) : spot.name;
     if ($("spotEmptyTitle")) $("spotEmptyTitle").textContent = copy.title || spot.name;
     if ($("spotEmptyBody")) $("spotEmptyBody").textContent = copy.body || "";
-    $("spotLead").textContent = spot.description;
+    $("spotLead").textContent = state.lang === "zh" && spot.descriptionZh ? spot.descriptionZh : spot.description;
     $("spotMotion").textContent = spot.motionSummary || "";
     if ($("langBtn")) $("langBtn").textContent = state.lang === "zh" ? "EN" : "中文";
     document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";

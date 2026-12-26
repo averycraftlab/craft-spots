@@ -79,6 +79,14 @@
     $("spotLead").textContent = spot.description;
     $("spotMotion").textContent = spot.motionSummary || "";
     $("spotId").textContent = spot.id + " · " + state.variant;
+    if ($("tryPlaygroundBtn")) {
+      const params = new URLSearchParams();
+      params.set("spot", spot.id);
+      if (state.variant !== CS.DEFAULT_VARIANT) params.set("variant", state.variant);
+      if (state.accent.toLowerCase() !== "#2563eb") params.set("accent", state.accent);
+      if (state.theme === "dark") params.set("theme", "dark");
+      $("tryPlaygroundBtn").href = "../playground.html?" + params.toString();
+    }
     $("styles").innerHTML = CS.STYLES.map((s) =>
       '<button type="button" class="style-btn' + (s.id === state.variant ? " active" : "") + '" data-v="' + s.id + '">' + s.name + "</button>"
     ).join("");
@@ -120,6 +128,15 @@
       });
       return '<a href="./' + s.id + ".html" + relatedQuery + '" style="background:' + relatedBg + ";color:" + relatedFg + '"><div>' + svgRel + "</div><span>" + s.name + "</span></a>";
     }).join("");
+  }
+
+  const nav = document.querySelector(".nav");
+  if (nav && !$("tryPlaygroundBtn")) {
+    const tryLink = document.createElement("a");
+    tryLink.className = "btn";
+    tryLink.id = "tryPlaygroundBtn";
+    tryLink.textContent = "Try in empty state";
+    nav.insertBefore(tryLink, nav.lastElementChild);
   }
 
   readUrl();

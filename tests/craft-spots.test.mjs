@@ -160,7 +160,7 @@ test("gallery snippets for every framework tab are copy-paste valid", () => {
 });
 
 test("public docs avoid internal review notes and stale library counts", () => {
-  const files = ["README.md", "README.zh-CN.md", "SKILL.md", "PROMPT.md", "docs/index.html", "package.json"];
+  const files = ["README.md", "README.zh-CN.md", "SKILL.md", "PROMPT.md", "docs/index.html", "docs/playground.html", "docs/playground.js", "package.json"];
   const banned = [
     /Wei approved/i,
     /2026-12-25/,
@@ -200,6 +200,8 @@ test("public docs avoid internal review notes and stale library counts", () => {
   assert.match(readme, /spots\/empty-inbox\.html/);
   assert.match(gallery, /spots\/" \+ sharedSpot \+ "\.html"/);
   assert.match(gallery, /Open page/);
+  assert.match(gallery, /playground\.html/);
+  assert.match(readme, /playground\.html/);
   for (const v of EXPECTED_VARIANTS) {
     const zipPath = path.join(ROOT, "docs/downloads", `craft-spots-${v}.zip`);
     assert.ok(fs.existsSync(zipPath), `missing style pack ${v}`);
@@ -224,6 +226,20 @@ test("each spot has a shareable page with copy-paste metadata", () => {
     assert.ok(fs.existsSync(og), `missing OG image ${spot.id}`);
     assert.ok(fs.statSync(og).size > 5000, `OG image ${spot.id} is too small`);
   }
+});
+
+test("empty-state playground can place any spot and copy a runnable HTML page", () => {
+  const html = fs.readFileSync(path.join(ROOT, "docs/playground.html"), "utf8");
+  const js = fs.readFileSync(path.join(ROOT, "docs/playground.js"), "utf8");
+  assert.match(html, /playground\.js/);
+  assert.match(html, /Copy HTML page/);
+  assert.match(html, /Search 108 spots/);
+  assert.match(js, /cdn\.jsdelivr\.net\/gh\/averycraftlab\/craft-spots@main\/packages\/core\/web-component\.js/);
+  assert.match(js, /craft-spot/);
+  assert.match(js, /searchSpots/);
+  assert.ok(fs.existsSync(path.join(ROOT, "docs/playground.css")));
+  const sitemap = fs.readFileSync(path.join(ROOT, "docs/sitemap.xml"), "utf8");
+  assert.match(sitemap, /playground\.html/);
 });
 
 test("package exports and CLI can render a spot from GitHub-install paths", async () => {

@@ -556,6 +556,7 @@
       <p id="heroSub">Empty states, errors, onboarding, and feature spots in 6 SVG-native styles. Recolor, copy, or download.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#gallery" id="ctaBrowse">Browse 108 Spots</a>
+        <a class="btn" href="./playground.html" id="ctaPlayground">Try in an empty state</a>
         <a class="btn" href="./example.html" id="ctaExample">Open empty-state example</a>
         <a class="btn" href="#install-skill" id="ctaSkill">Add to Claude Code / Codex / Cursor</a>
       </div>
@@ -716,6 +717,7 @@ import { EmptyInbox } from "craft-spots/react";
           title: "Consistent animated UI spot illustrations — plus the Agent Skill that draws more.",
           sub: "Empty states, errors, onboarding, and feature spots in 6 SVG-native styles. Recolor, copy, or download.",
           browse: "Browse 108 Spots",
+          playgroundCta: "Try in an empty state",
           exampleCta: "Open empty-state example",
           skillCta: "Add to Claude Code / Codex / Cursor",
           downloadPack: "Download this style",
@@ -740,6 +742,7 @@ import { EmptyInbox } from "craft-spots/react";
           title: "风格严丝合缝的动态 UI 场景插画库 — 附带视觉自检 Agent Skill",
           sub: "空状态、报错、引导和功能插画，6 套纯 SVG 画风。可换色、复制或下载。",
           browse: "浏览全部 108 张插画",
+          playgroundCta: "放进空状态里试试",
           exampleCta: "打开空状态示例",
           skillCta: "接入 Claude Code / Codex / Cursor",
           downloadPack: "下载当前画风",
@@ -1044,6 +1047,7 @@ import { EmptyInbox } from "craft-spots/react";
         $("heroTitle").textContent = t.title;
         $("heroSub").textContent = t.sub;
         $("ctaBrowse").textContent = t.browse;
+        $("ctaPlayground").textContent = t.playgroundCta;
         $("ctaExample").textContent = t.exampleCta;
         $("ctaSkill").textContent = t.skillCta;
         $("downloadPackBtn").textContent = t.downloadPack;

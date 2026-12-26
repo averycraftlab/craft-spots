@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Empty-state playground — craft-spots</title>
+  <meta name="description" content="Place any of the 108 craft-spots illustrations into a product empty state, then copy a complete HTML page that runs." />
+  <link rel="canonical" href="https://averycraftlab.github.io/craft-spots/playground.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%232563EB%27/%3E%3Cpath d=%27M16 7l2.2 6.8L25 16l-6.8 2.2L16 25l-2.2-6.8L7 16l6.8-2.2Z%27 fill=%27%23FFF%27/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./playground.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./index.html">craft-spots</a>
+      <nav class="nav">
+        <a class="btn" href="./index.html">All 108 spots</a>
+        <a class="btn" href="./example.html">Empty-state example</a>
+        <a class="btn btn-primary" href="https://github.com/averycraftlab/craft-spots">GitHub</a>
+      </nav>
+    </header>
+    <section class="intro">
+      <h1>Try any spot in an empty state</h1>
+      <p>Pick one of the 108 illustrations, edit the title and action, then copy a complete HTML page that runs with no bundler.</p>
+    </section>
+    <section class="layout">
+      <div class="preview-col">
+        <div class="app-frame" id="appFrame">
+          <div class="app-bar"><span></span><span></span><span></span><strong id="frameTitle">Inbox</strong></div>
+          <div class="empty" id="emptyPreview">
+            <div id="spotHost"></div>
+            <h2 id="previewHeading">Empty Inbox</h2>
+            <p id="previewBody">An open inbox tray with a floating paper plane, signaling nothing left to triage.</p>
+            <button type="button" id="previewCta">Continue</button>
+          </div>
+        </div>
+      </div>
+      <div class="controls-col">
+        <label class="field">
+          <span>Find a spot</span>
+          <input id="searchInput" type="search" placeholder="Search 108 spots" autocomplete="off" />
+        </label>
+        <div class="spot-results" id="spotResults"></div>
+        <p class="kicker" id="spotMeta">empty-inbox · saas-lofi-duotone</p>
+        <div class="row" id="styles"></div>
+        <div class="row" id="swatches"></div>
+        <div class="row" id="motionBar">
+          <button type="button" class="chip active" data-motion="hover">Hover</button>
+          <button type="button" class="chip" data-motion="always">Always on</button>
+          <button type="button" class="chip" data-motion="none">Static</button>
+          <button type="button" class="btn" id="themeBtn">Dark surface</button>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" id="copyHtmlBtn" type="button">Copy HTML page</button>
+          <button class="btn" id="copyReactBtn" type="button">Copy React empty state</button>
+          <button class="btn" id="downloadSvgBtn" type="button">Download SVG</button>
+          <button class="btn" id="copyLinkBtn" type="button">Copy playground link</button>
+        </div>
+        <label class="field"><span>Title</span><input id="headingInput" type="text" /></label>
+        <label class="field"><span>Body</span><textarea id="bodyInput" rows="3"></textarea></label>
+        <label class="field"><span>Button</span><input id="ctaInput" type="text" /></label>
+        <pre id="htmlSnippet"></pre>
+        <p class="note">The HTML page loads the web component from jsDelivr. Packages are not on npm yet. React apps can install with <code>npm install github:averycraftlab/craft-spots</code>.</p>
+      </div>
+    </section>
+  </div>
+  <script src="./spots-bundle.js"></script>
+  <script src="./playground.js"></script>
+</body>
+</html>

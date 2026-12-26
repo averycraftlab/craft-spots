@@ -18,6 +18,7 @@ import {
   deriveTokens,
   buildSnippet,
   assertSnippetValid,
+  getEmptyCopy,
 } from "../src/index.js";
 import { checkDistinctness } from "../scripts/measure.js";
 
@@ -234,12 +235,37 @@ test("empty-state playground can place any spot and copy a runnable HTML page", 
   assert.match(html, /playground\.js/);
   assert.match(html, /Copy HTML page/);
   assert.match(html, /Search 108 spots/);
+  assert.match(html, /No messages yet/);
   assert.match(js, /cdn\.jsdelivr\.net\/gh\/averycraftlab\/craft-spots@main\/packages\/core\/web-component\.js/);
   assert.match(js, /craft-spot/);
   assert.match(js, /searchSpots/);
+  assert.match(js, /getEmptyCopy/);
+  assert.doesNotMatch(js, /body: spot\.description/);
   assert.ok(fs.existsSync(path.join(ROOT, "docs/playground.css")));
   const sitemap = fs.readFileSync(path.join(ROOT, "docs/sitemap.xml"), "utf8");
   assert.match(sitemap, /playground\.html/);
+});
+
+test("every spot ships product empty-state copy distinct from the drawing description", () => {
+  assert.equal(spots.length, 108);
+  for (const spot of spots) {
+    const copy = getEmptyCopy(spot);
+    const copyZh = getEmptyCopy(spot, "zh");
+    assert.ok(copy, `${spot.id} is missing empty-state copy`);
+    assert.ok(copy.title && copy.body && copy.cta, `${spot.id} empty-state copy is incomplete`);
+    assert.ok(copyZh.title && copyZh.body && copyZh.cta, `${spot.id} Chinese empty-state copy is incomplete`);
+    assert.notEqual(copy.body, spot.description, `${spot.id} empty-state body still describes the drawing`);
+    assert.notEqual(copy.title, spot.description, `${spot.id} empty-state title still describes the drawing`);
+  }
+  const rateLimited = getEmptyCopy("rate-limited");
+  assert.equal(rateLimited.title, "Too many requests");
+  assert.match(rateLimited.body, /rate limit/i);
+  assert.equal(rateLimited.cta, "Try again");
+  const gallery = fs.readFileSync(path.join(ROOT, "docs/index.html"), "utf8");
+  assert.match(gallery, /getEmptyCopy/);
+  const bundle = fs.readFileSync(path.join(ROOT, "docs/spots-bundle.js"), "utf8");
+  assert.match(bundle, /"emptyCopy":/);
+  assert.match(bundle, /Too many requests/);
 });
 
 test("package exports and CLI can render a spot from GitHub-install paths", async () => {

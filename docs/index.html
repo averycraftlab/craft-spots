@@ -967,8 +967,9 @@ import { EmptyInbox } from "craft-spots/react";
         $("modalIdBadge").textContent = spot.id + " · " + state.variant;
         $("openPageBtn").href = spotPageUrl(spot.id);
         $("modalMotionText").textContent = "Motion: " + spot.motionSummary;
-        $("modalContextTitle").textContent = state.lang === "zh" ? spot.nameZh : spot.name;
-        $("modalContextBody").textContent = spot.description;
+        const modalCopy = CS.getEmptyCopy(spot, state.lang) || {};
+        $("modalContextTitle").textContent = modalCopy.title || (state.lang === "zh" ? spot.nameZh : spot.name);
+        $("modalContextBody").textContent = modalCopy.body || spot.description;
 
         const meta = CS.getStyleMeta(state.variant);
         const effTheme = getEffectiveTheme(state.variant, state.modalTheme);
@@ -1127,9 +1128,11 @@ import { EmptyInbox } from "craft-spots/react";
           height: 210,
           scopeId: "cs-hero-" + spot.id + "-" + state.variant,
         });
+        const heroCopy = CS.getEmptyCopy(spot, state.lang) || {};
         $("heroAppTitle").textContent = state.lang === "zh" ? spot.nameZh : spot.name;
-        $("heroAppHeading").textContent = state.lang === "zh" ? spot.nameZh : spot.name;
-        $("heroAppBody").textContent = spot.description;
+        $("heroAppHeading").textContent = heroCopy.title || (state.lang === "zh" ? spot.nameZh : spot.name);
+        $("heroAppBody").textContent = heroCopy.body || spot.description;
+        if ($("heroAppCta")) $("heroAppCta").textContent = heroCopy.cta || $("heroAppCta").textContent;
         $("heroAppEmpty").style.background = getStageBg(state.variant, state.theme);
         $("heroInstallSnippet").textContent = CS.buildSnippet(spot, "react", {
           accent: state.accent,

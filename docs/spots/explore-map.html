@@ -22,6 +22,7 @@
       <nav class="nav">
         <a class="btn" href="../index.html">All 108 spots</a>
         <a class="btn" href="../example.html">Empty-state example</a>
+        <button class="btn" id="langBtn" type="button">中文</button>
         <a class="btn btn-primary" href="https://github.com/averycraftlab/craft-spots">GitHub</a>
       </nav>
     </header>
@@ -30,7 +31,9 @@
       <div>
         <p class="kicker" id="spotId">explore-map · saas-lofi-duotone</p>
         <h1 id="spotTitle">Explore Map</h1>
-        <p class="lead" id="spotLead">A folded tri-panel map with a dashed route and floating location pin.</p>
+        <p class="lead" id="spotEmptyTitle">Nothing nearby yet</p>
+        <p class="empty-body" id="spotEmptyBody">Move the map or search a place to see what is around you.</p>
+        <p class="catalog" id="spotLead">A folded tri-panel map with a dashed route and floating location pin.</p>
         <p class="note" id="spotMotion">Location pin gently floats above the route destination.</p>
         <p class="note">Search &amp; Discovery</p>
         <div class="row" id="styles"></div>

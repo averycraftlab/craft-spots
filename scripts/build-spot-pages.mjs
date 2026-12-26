@@ -66,6 +66,7 @@ function pageHtml(spot) {
       <nav class="nav">
         <a class="btn" href="../index.html">All 108 spots</a>
         <a class="btn" href="../example.html">Empty-state example</a>
+        <button class="btn" id="langBtn" type="button">中文</button>
         <a class="btn btn-primary" href="https://github.com/averycraftlab/craft-spots">GitHub</a>
       </nav>
     </header>
@@ -74,7 +75,9 @@ function pageHtml(spot) {
       <div>
         <p class="kicker" id="spotId">${escapeHtml(spot.id)} · ${DEFAULT_VARIANT}</p>
         <h1 id="spotTitle">${escapeHtml(spot.name)}</h1>
-        <p class="lead" id="spotLead">${escapeHtml(spot.description)}</p>
+        <p class="lead" id="spotEmptyTitle">${escapeHtml((spot.emptyCopy && spot.emptyCopy.title) || spot.name)}</p>
+        <p class="empty-body" id="spotEmptyBody">${escapeHtml((spot.emptyCopy && spot.emptyCopy.body) || "")}</p>
+        <p class="catalog" id="spotLead">${escapeHtml(spot.description)}</p>
         <p class="note" id="spotMotion">${escapeHtml(spot.motionSummary || "")}</p>
         <p class="note">${escapeHtml(categoryName(spot.category))}</p>
         <div class="row" id="styles"></div>
@@ -196,5 +199,9 @@ for (const spot of spots) {
 }
 fs.writeFileSync(path.join(SPOTS_DIR, "index.html"), indexHtml());
 fs.writeFileSync(path.join(DOCS, "sitemap.xml"), sitemapXml());
-await writeOgImages();
-console.log(`Wrote ${spots.length} spot pages, OG images, and sitemap.xml`);
+if (!process.argv.includes("--html-only")) {
+  await writeOgImages();
+  console.log(`Wrote ${spots.length} spot pages, OG images, and sitemap.xml`);
+} else {
+  console.log(`Wrote ${spots.length} spot pages and sitemap.xml`);
+}

@@ -22,6 +22,7 @@
       <nav class="nav">
         <a class="btn" href="../index.html">All 108 spots</a>
         <a class="btn" href="../example.html">Empty-state example</a>
+        <button class="btn" id="langBtn" type="button">中文</button>
         <a class="btn btn-primary" href="https://github.com/averycraftlab/craft-spots">GitHub</a>
       </nav>
     </header>
@@ -30,7 +31,9 @@
       <div>
         <p class="kicker" id="spotId">model-training · saas-lofi-duotone</p>
         <h1 id="spotTitle">Model Training</h1>
-        <p class="lead" id="spotLead">A 3-layer neural network diagram with glowing forward-pass synapses.</p>
+        <p class="lead" id="spotEmptyTitle">Training has not started</p>
+        <p class="empty-body" id="spotEmptyBody">Choose a dataset and start a run to see progress here.</p>
+        <p class="catalog" id="spotLead">A 3-layer neural network diagram with glowing forward-pass synapses.</p>
         <p class="note" id="spotMotion">Hidden layer neurons pulse as signals travel across dashed edges.</p>
         <p class="note">AI &amp; Agents</p>
         <div class="row" id="styles"></div>

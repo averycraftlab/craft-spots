@@ -22,6 +22,7 @@
       <nav class="nav">
         <a class="btn" href="../index.html">All 108 spots</a>
         <a class="btn" href="../example.html">Empty-state example</a>
+        <button class="btn" id="langBtn" type="button">中文</button>
         <a class="btn btn-primary" href="https://github.com/averycraftlab/craft-spots">GitHub</a>
       </nav>
     </header>
@@ -30,7 +31,9 @@
       <div>
         <p class="kicker" id="spotId">radar-scan · saas-lofi-duotone</p>
         <h1 id="spotTitle">Radar Scan</h1>
-        <p class="lead" id="spotLead">Concentric radar rings with a rotating sweep beam and pulsing ping dot.</p>
+        <p class="lead" id="spotEmptyTitle">Still scanning</p>
+        <p class="empty-body" id="spotEmptyBody">Results will appear here as soon as the scan finishes.</p>
+        <p class="catalog" id="spotLead">Concentric radar rings with a rotating sweep beam and pulsing ping dot.</p>
         <p class="note" id="spotMotion">Radar sweep arm rotates smoothly while target dot pulses.</p>
         <p class="note">Search &amp; Discovery</p>
         <div class="row" id="styles"></div>

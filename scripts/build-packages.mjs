@@ -10,7 +10,7 @@ import { spots, CATEGORIES, PALETTES, STYLES, DEFAULT_VARIANT, renderSpot } from
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
-const VERSION = "0.3.0";
+const VERSION = "0.4.0";
 
 function toPascal(id) {
   return id

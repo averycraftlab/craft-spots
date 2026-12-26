@@ -1,0 +1,979 @@
+{
+  "accent": "#2563EB",
+  "variant": "anthropic-warm",
+  "count": 108,
+  "spots": [
+    {
+      "id": "empty-inbox",
+      "name": "Empty Inbox",
+      "nameZh": "收件箱为空",
+      "category": "empty",
+      "variant": "anthropic-warm",
+      "light": "light/empty-inbox.svg",
+      "dark": "dark/empty-inbox.svg"
+    },
+    {
+      "id": "no-messages",
+      "name": "No Messages",
+      "nameZh": "暂无消息",
+      "category": "empty",
+      "variant": "anthropic-warm",
+      "light": "light/no-messages.svg",
+      "dark": "dark/no-messages.svg"
+    },
+    {
+      "id": "empty-folder",
+      "name": "Empty Folder",
+      "nameZh": "空文件夹",
+      "category": "empty",
+      "variant": "anthropic-warm",
+      "light": "light/empty-folder.svg",
+      "dark": "dark/empty-folder.svg"
+    },
+    {
+      "id": "no-projects",
+      "name": "No Projects",
+      "nameZh": "暂无项目",
+      "category": "empty",
+      "variant": "anthropic-warm",
+      "light": "light/no-projects.svg",
+      "dark": "dark/no-projects.svg"
+    },
+    {
+      "id": "empty-cart",
+      "name": "Empty Cart",
+      "nameZh": "购物车为空",
+      "category": "empty",
+      "variant": "anthropic-warm",
+      "light": "light/empty-cart.svg",
+      "dark": "dark/empty-cart.svg"
+    },
+    {
+      "id": "no-notifications",
+      "name": "No Notifications",
+      "nameZh": "暂无通知",
+      "category": "empty",
+      "variant": "anthropic-warm",
+      "light": "light/no-notifications.svg",
+      "dark": "dark/no-notifications.svg"
+    },
+    {
+      "id": "empty-calendar",
+      "name": "Empty Calendar",
+      "nameZh": "日程为空",
+      "category": "empty",
+      "variant": "anthropic-warm",
+      "light": "light/empty-calendar.svg",
+      "dark": "dark/empty-calendar.svg"
+    },
+    {
+      "id": "no-bookmarks",
+      "name": "No Bookmarks",
+      "nameZh": "暂无收藏",
+      "category": "empty",
+      "variant": "anthropic-warm",
+      "light": "light/no-bookmarks.svg",
+      "dark": "dark/no-bookmarks.svg"
+    },
+    {
+      "id": "empty-activity",
+      "name": "Empty Activity",
+      "nameZh": "暂无动态",
+      "category": "empty",
+      "variant": "anthropic-warm",
+      "light": "light/empty-activity.svg",
+      "dark": "dark/empty-activity.svg"
+    },
+    {
+      "id": "no-comments",
+      "name": "No Comments",
+      "nameZh": "暂无评论",
+      "category": "empty",
+      "variant": "anthropic-warm",
+      "light": "light/no-comments.svg",
+      "dark": "dark/no-comments.svg"
+    },
+    {
+      "id": "empty-table",
+      "name": "Empty Table",
+      "nameZh": "表格无数据",
+      "category": "empty",
+      "variant": "anthropic-warm",
+      "light": "light/empty-table.svg",
+      "dark": "dark/empty-table.svg"
+    },
+    {
+      "id": "no-uploads",
+      "name": "No Uploads",
+      "nameZh": "暂无上传",
+      "category": "empty",
+      "variant": "anthropic-warm",
+      "light": "light/no-uploads.svg",
+      "dark": "dark/no-uploads.svg"
+    },
+    {
+      "id": "empty-workspace",
+      "name": "Empty Workspace",
+      "nameZh": "空白工作区",
+      "category": "empty",
+      "variant": "anthropic-warm",
+      "light": "light/empty-workspace.svg",
+      "dark": "dark/empty-workspace.svg"
+    },
+    {
+      "id": "no-tags",
+      "name": "No Tags",
+      "nameZh": "暂无标签",
+      "category": "empty",
+      "variant": "anthropic-warm",
+      "light": "light/no-tags.svg",
+      "dark": "dark/no-tags.svg"
+    },
+    {
+      "id": "empty-trash",
+      "name": "Trash Empty",
+      "nameZh": "回收站已清空",
+      "category": "empty",
+      "variant": "anthropic-warm",
+      "light": "light/empty-trash.svg",
+      "dark": "dark/empty-trash.svg"
+    },
+    {
+      "id": "no-results",
+      "name": "No Search Results",
+      "nameZh": "未找到结果",
+      "category": "search",
+      "variant": "anthropic-warm",
+      "light": "light/no-results.svg",
+      "dark": "dark/no-results.svg"
+    },
+    {
+      "id": "empty-filter",
+      "name": "No Filter Matches",
+      "nameZh": "筛选无匹配",
+      "category": "search",
+      "variant": "anthropic-warm",
+      "light": "light/empty-filter.svg",
+      "dark": "dark/empty-filter.svg"
+    },
+    {
+      "id": "lost-compass",
+      "name": "Lost Direction",
+      "nameZh": "迷失方向",
+      "category": "search",
+      "variant": "anthropic-warm",
+      "light": "light/lost-compass.svg",
+      "dark": "dark/lost-compass.svg"
+    },
+    {
+      "id": "global-search",
+      "name": "Global Search",
+      "nameZh": "全局搜索",
+      "category": "search",
+      "variant": "anthropic-warm",
+      "light": "light/global-search.svg",
+      "dark": "dark/global-search.svg"
+    },
+    {
+      "id": "command-palette",
+      "name": "Command Palette",
+      "nameZh": "命令面板",
+      "category": "search",
+      "variant": "anthropic-warm",
+      "light": "light/command-palette.svg",
+      "dark": "dark/command-palette.svg"
+    },
+    {
+      "id": "explore-map",
+      "name": "Explore Map",
+      "nameZh": "探索地图",
+      "category": "search",
+      "variant": "anthropic-warm",
+      "light": "light/explore-map.svg",
+      "dark": "dark/explore-map.svg"
+    },
+    {
+      "id": "broken-filter",
+      "name": "Conflicting Filters",
+      "nameZh": "筛选条件冲突",
+      "category": "search",
+      "variant": "anthropic-warm",
+      "light": "light/broken-filter.svg",
+      "dark": "dark/broken-filter.svg"
+    },
+    {
+      "id": "saved-searches",
+      "name": "Saved Searches",
+      "nameZh": "已保存搜索",
+      "category": "search",
+      "variant": "anthropic-warm",
+      "light": "light/saved-searches.svg",
+      "dark": "dark/saved-searches.svg"
+    },
+    {
+      "id": "radar-scan",
+      "name": "Radar Scan",
+      "nameZh": "雷达扫描",
+      "category": "search",
+      "variant": "anthropic-warm",
+      "light": "light/radar-scan.svg",
+      "dark": "dark/radar-scan.svg"
+    },
+    {
+      "id": "trending-empty",
+      "name": "Nothing Trending Yet",
+      "nameZh": "暂无热门趋势",
+      "category": "search",
+      "variant": "anthropic-warm",
+      "light": "light/trending-empty.svg",
+      "dark": "dark/trending-empty.svg"
+    },
+    {
+      "id": "ai-thinking",
+      "name": "AI Thinking",
+      "nameZh": "AI 思考中",
+      "category": "ai",
+      "variant": "anthropic-warm",
+      "light": "light/ai-thinking.svg",
+      "dark": "dark/ai-thinking.svg"
+    },
+    {
+      "id": "prompt-composer",
+      "name": "Prompt Composer",
+      "nameZh": "提示词编写",
+      "category": "ai",
+      "variant": "anthropic-warm",
+      "light": "light/prompt-composer.svg",
+      "dark": "dark/prompt-composer.svg"
+    },
+    {
+      "id": "agent-workflow",
+      "name": "Agent Workflow",
+      "nameZh": "智能体工作流",
+      "category": "ai",
+      "variant": "anthropic-warm",
+      "light": "light/agent-workflow.svg",
+      "dark": "dark/agent-workflow.svg"
+    },
+    {
+      "id": "context-window",
+      "name": "Context Window",
+      "nameZh": "上下文窗口",
+      "category": "ai",
+      "variant": "anthropic-warm",
+      "light": "light/context-window.svg",
+      "dark": "dark/context-window.svg"
+    },
+    {
+      "id": "knowledge-base",
+      "name": "Knowledge Base",
+      "nameZh": "知识库",
+      "category": "ai",
+      "variant": "anthropic-warm",
+      "light": "light/knowledge-base.svg",
+      "dark": "dark/knowledge-base.svg"
+    },
+    {
+      "id": "code-generation",
+      "name": "AI Code Generation",
+      "nameZh": "AI 代码生成",
+      "category": "ai",
+      "variant": "anthropic-warm",
+      "light": "light/code-generation.svg",
+      "dark": "dark/code-generation.svg"
+    },
+    {
+      "id": "voice-assistant",
+      "name": "Voice Assistant",
+      "nameZh": "语音助手",
+      "category": "ai",
+      "variant": "anthropic-warm",
+      "light": "light/voice-assistant.svg",
+      "dark": "dark/voice-assistant.svg"
+    },
+    {
+      "id": "vision-scan",
+      "name": "Vision Scan",
+      "nameZh": "视觉识别",
+      "category": "ai",
+      "variant": "anthropic-warm",
+      "light": "light/vision-scan.svg",
+      "dark": "dark/vision-scan.svg"
+    },
+    {
+      "id": "model-training",
+      "name": "Model Training",
+      "nameZh": "模型训练",
+      "category": "ai",
+      "variant": "anthropic-warm",
+      "light": "light/model-training.svg",
+      "dark": "dark/model-training.svg"
+    },
+    {
+      "id": "memory-graph",
+      "name": "Memory Graph",
+      "nameZh": "记忆图谱",
+      "category": "ai",
+      "variant": "anthropic-warm",
+      "light": "light/memory-graph.svg",
+      "dark": "dark/memory-graph.svg"
+    },
+    {
+      "id": "tool-calling",
+      "name": "Tool Calling",
+      "nameZh": "工具调用",
+      "category": "ai",
+      "variant": "anthropic-warm",
+      "light": "light/tool-calling.svg",
+      "dark": "dark/tool-calling.svg"
+    },
+    {
+      "id": "safety-guard",
+      "name": "AI Safety Guard",
+      "nameZh": "AI 安全护栏",
+      "category": "ai",
+      "variant": "anthropic-warm",
+      "light": "light/safety-guard.svg",
+      "dark": "dark/safety-guard.svg"
+    },
+    {
+      "id": "ai-translation",
+      "name": "AI Translation",
+      "nameZh": "AI 多语言翻译",
+      "category": "ai",
+      "variant": "anthropic-warm",
+      "light": "light/ai-translation.svg",
+      "dark": "dark/ai-translation.svg"
+    },
+    {
+      "id": "error-404",
+      "name": "Page Not Found (404)",
+      "nameZh": "页面未找到 404",
+      "category": "errors",
+      "variant": "anthropic-warm",
+      "light": "light/error-404.svg",
+      "dark": "dark/error-404.svg"
+    },
+    {
+      "id": "error-500",
+      "name": "Server Error (500)",
+      "nameZh": "服务器错误 500",
+      "category": "errors",
+      "variant": "anthropic-warm",
+      "light": "light/error-500.svg",
+      "dark": "dark/error-500.svg"
+    },
+    {
+      "id": "offline-network",
+      "name": "Offline Network",
+      "nameZh": "网络已断开",
+      "category": "errors",
+      "variant": "anthropic-warm",
+      "light": "light/offline-network.svg",
+      "dark": "dark/offline-network.svg"
+    },
+    {
+      "id": "maintenance-mode",
+      "name": "Under Maintenance",
+      "nameZh": "系统维护中",
+      "category": "errors",
+      "variant": "anthropic-warm",
+      "light": "light/maintenance-mode.svg",
+      "dark": "dark/maintenance-mode.svg"
+    },
+    {
+      "id": "request-timeout",
+      "name": "Request Timeout",
+      "nameZh": "请求超时",
+      "category": "errors",
+      "variant": "anthropic-warm",
+      "light": "light/request-timeout.svg",
+      "dark": "dark/request-timeout.svg"
+    },
+    {
+      "id": "access-denied",
+      "name": "Access Denied (403)",
+      "nameZh": "无权访问 403",
+      "category": "errors",
+      "variant": "anthropic-warm",
+      "light": "light/access-denied.svg",
+      "dark": "dark/access-denied.svg"
+    },
+    {
+      "id": "rate-limited",
+      "name": "Rate Limited (429)",
+      "nameZh": "请求频率受限",
+      "category": "errors",
+      "variant": "anthropic-warm",
+      "light": "light/rate-limited.svg",
+      "dark": "dark/rate-limited.svg"
+    },
+    {
+      "id": "broken-link",
+      "name": "Broken Link",
+      "nameZh": "链接已失效",
+      "category": "errors",
+      "variant": "anthropic-warm",
+      "light": "light/broken-link.svg",
+      "dark": "dark/broken-link.svg"
+    },
+    {
+      "id": "sync-conflict",
+      "name": "Sync Conflict",
+      "nameZh": "同步冲突",
+      "category": "errors",
+      "variant": "anthropic-warm",
+      "light": "light/sync-conflict.svg",
+      "dark": "dark/sync-conflict.svg"
+    },
+    {
+      "id": "deprecated-notice",
+      "name": "Deprecated Feature",
+      "nameZh": "功能已废弃",
+      "category": "errors",
+      "variant": "anthropic-warm",
+      "light": "light/deprecated-notice.svg",
+      "dark": "dark/deprecated-notice.svg"
+    },
+    {
+      "id": "task-complete",
+      "name": "Task Complete",
+      "nameZh": "任务已完成",
+      "category": "success",
+      "variant": "anthropic-warm",
+      "light": "light/task-complete.svg",
+      "dark": "dark/task-complete.svg"
+    },
+    {
+      "id": "rocket-launch",
+      "name": "Rocket Launch",
+      "nameZh": "项目发布上线",
+      "category": "success",
+      "variant": "anthropic-warm",
+      "light": "light/rocket-launch.svg",
+      "dark": "dark/rocket-launch.svg"
+    },
+    {
+      "id": "milestone-trophy",
+      "name": "Milestone Trophy",
+      "nameZh": "里程碑达成",
+      "category": "success",
+      "variant": "anthropic-warm",
+      "light": "light/milestone-trophy.svg",
+      "dark": "dark/milestone-trophy.svg"
+    },
+    {
+      "id": "payment-success",
+      "name": "Payment Successful",
+      "nameZh": "支付成功",
+      "category": "success",
+      "variant": "anthropic-warm",
+      "light": "light/payment-success.svg",
+      "dark": "dark/payment-success.svg"
+    },
+    {
+      "id": "account-verified",
+      "name": "Account Verified",
+      "nameZh": "账号已认证",
+      "category": "success",
+      "variant": "anthropic-warm",
+      "light": "light/account-verified.svg",
+      "dark": "dark/account-verified.svg"
+    },
+    {
+      "id": "deploy-live",
+      "name": "Deployment Live",
+      "nameZh": "部署已生效",
+      "category": "success",
+      "variant": "anthropic-warm",
+      "light": "light/deploy-live.svg",
+      "dark": "dark/deploy-live.svg"
+    },
+    {
+      "id": "inbox-zero",
+      "name": "Inbox Zero",
+      "nameZh": "收件箱清零",
+      "category": "success",
+      "variant": "anthropic-warm",
+      "light": "light/inbox-zero.svg",
+      "dark": "dark/inbox-zero.svg"
+    },
+    {
+      "id": "streak-flame",
+      "name": "Streak Achieved",
+      "nameZh": "连续打卡达成",
+      "category": "success",
+      "variant": "anthropic-warm",
+      "light": "light/streak-flame.svg",
+      "dark": "dark/streak-flame.svg"
+    },
+    {
+      "id": "celebration-burst",
+      "name": "Celebration",
+      "nameZh": "庆祝时刻",
+      "category": "success",
+      "variant": "anthropic-warm",
+      "light": "light/celebration-burst.svg",
+      "dark": "dark/celebration-burst.svg"
+    },
+    {
+      "id": "export-ready",
+      "name": "Export Ready",
+      "nameZh": "导出已就绪",
+      "category": "success",
+      "variant": "anthropic-warm",
+      "light": "light/export-ready.svg",
+      "dark": "dark/export-ready.svg"
+    },
+    {
+      "id": "onboarding-welcome",
+      "name": "Onboarding Welcome",
+      "nameZh": "新手引导欢迎",
+      "category": "success",
+      "variant": "anthropic-warm",
+      "light": "light/onboarding-welcome.svg",
+      "dark": "dark/onboarding-welcome.svg"
+    },
+    {
+      "id": "login-key",
+      "name": "Sign In Key",
+      "nameZh": "密钥登录",
+      "category": "security",
+      "variant": "anthropic-warm",
+      "light": "light/login-key.svg",
+      "dark": "dark/login-key.svg"
+    },
+    {
+      "id": "two-factor-shield",
+      "name": "Two-Factor Auth",
+      "nameZh": "两步验证",
+      "category": "security",
+      "variant": "anthropic-warm",
+      "light": "light/two-factor-shield.svg",
+      "dark": "dark/two-factor-shield.svg"
+    },
+    {
+      "id": "passkey-bio",
+      "name": "Passkey & Biometrics",
+      "nameZh": "通行密钥认证",
+      "category": "security",
+      "variant": "anthropic-warm",
+      "light": "light/passkey-bio.svg",
+      "dark": "dark/passkey-bio.svg"
+    },
+    {
+      "id": "locked-vault",
+      "name": "Locked Vault",
+      "nameZh": "加密保险库",
+      "category": "security",
+      "variant": "anthropic-warm",
+      "light": "light/locked-vault.svg",
+      "dark": "dark/locked-vault.svg"
+    },
+    {
+      "id": "api-token",
+      "name": "API Token",
+      "nameZh": "API 密钥",
+      "category": "security",
+      "variant": "anthropic-warm",
+      "light": "light/api-token.svg",
+      "dark": "dark/api-token.svg"
+    },
+    {
+      "id": "encrypted-cloud",
+      "name": "Encrypted Cloud",
+      "nameZh": "云端加密",
+      "category": "security",
+      "variant": "anthropic-warm",
+      "light": "light/encrypted-cloud.svg",
+      "dark": "dark/encrypted-cloud.svg"
+    },
+    {
+      "id": "audit-log",
+      "name": "Audit Log",
+      "nameZh": "审计日志",
+      "category": "security",
+      "variant": "anthropic-warm",
+      "light": "light/audit-log.svg",
+      "dark": "dark/audit-log.svg"
+    },
+    {
+      "id": "privacy-mask",
+      "name": "Privacy Mode",
+      "nameZh": "隐私保护",
+      "category": "security",
+      "variant": "anthropic-warm",
+      "light": "light/privacy-mask.svg",
+      "dark": "dark/privacy-mask.svg"
+    },
+    {
+      "id": "session-expired",
+      "name": "Session Expired",
+      "nameZh": "会话已过期",
+      "category": "security",
+      "variant": "anthropic-warm",
+      "light": "light/session-expired.svg",
+      "dark": "dark/session-expired.svg"
+    },
+    {
+      "id": "sso-handshake",
+      "name": "SSO Connected",
+      "nameZh": "单点登录连接",
+      "category": "security",
+      "variant": "anthropic-warm",
+      "light": "light/sso-handshake.svg",
+      "dark": "dark/sso-handshake.svg"
+    },
+    {
+      "id": "cookie-preferences",
+      "name": "Cookie Preferences",
+      "nameZh": "Cookie 偏好设置",
+      "category": "security",
+      "variant": "anthropic-warm",
+      "light": "light/cookie-preferences.svg",
+      "dark": "dark/cookie-preferences.svg"
+    },
+    {
+      "id": "drag-drop-upload",
+      "name": "Drag & Drop Upload",
+      "nameZh": "拖拽上传文件",
+      "category": "files",
+      "variant": "anthropic-warm",
+      "light": "light/drag-drop-upload.svg",
+      "dark": "dark/drag-drop-upload.svg"
+    },
+    {
+      "id": "cloud-sync",
+      "name": "Cloud Sync",
+      "nameZh": "云端同步",
+      "category": "files",
+      "variant": "anthropic-warm",
+      "light": "light/cloud-sync.svg",
+      "dark": "dark/cloud-sync.svg"
+    },
+    {
+      "id": "document-draft",
+      "name": "Document Draft",
+      "nameZh": "草稿文档",
+      "category": "files",
+      "variant": "anthropic-warm",
+      "light": "light/document-draft.svg",
+      "dark": "dark/document-draft.svg"
+    },
+    {
+      "id": "pdf-export",
+      "name": "PDF Export",
+      "nameZh": "导出 PDF",
+      "category": "files",
+      "variant": "anthropic-warm",
+      "light": "light/pdf-export.svg",
+      "dark": "dark/pdf-export.svg"
+    },
+    {
+      "id": "image-gallery",
+      "name": "Image Gallery",
+      "nameZh": "图片画廊",
+      "category": "files",
+      "variant": "anthropic-warm",
+      "light": "light/image-gallery.svg",
+      "dark": "dark/image-gallery.svg"
+    },
+    {
+      "id": "video-render",
+      "name": "Video Render",
+      "nameZh": "视频渲染",
+      "category": "files",
+      "variant": "anthropic-warm",
+      "light": "light/video-render.svg",
+      "dark": "dark/video-render.svg"
+    },
+    {
+      "id": "archive-zip",
+      "name": "Archive Bundle",
+      "nameZh": "压缩归档包",
+      "category": "files",
+      "variant": "anthropic-warm",
+      "light": "light/archive-zip.svg",
+      "dark": "dark/archive-zip.svg"
+    },
+    {
+      "id": "version-diff",
+      "name": "Version Diff",
+      "nameZh": "版本对比",
+      "category": "files",
+      "variant": "anthropic-warm",
+      "light": "light/version-diff.svg",
+      "dark": "dark/version-diff.svg"
+    },
+    {
+      "id": "markdown-notes",
+      "name": "Markdown Notes",
+      "nameZh": "Markdown 笔记",
+      "category": "files",
+      "variant": "anthropic-warm",
+      "light": "light/markdown-notes.svg",
+      "dark": "dark/markdown-notes.svg"
+    },
+    {
+      "id": "audio-waveform",
+      "name": "Audio Waveform",
+      "nameZh": "音频波形",
+      "category": "files",
+      "variant": "anthropic-warm",
+      "light": "light/audio-waveform.svg",
+      "dark": "dark/audio-waveform.svg"
+    },
+    {
+      "id": "invite-team",
+      "name": "Invite Teammates",
+      "nameZh": "邀请团队成员",
+      "category": "team",
+      "variant": "anthropic-warm",
+      "light": "light/invite-team.svg",
+      "dark": "dark/invite-team.svg"
+    },
+    {
+      "id": "shared-workspace",
+      "name": "Shared Workspace",
+      "nameZh": "多人协作空间",
+      "category": "team",
+      "variant": "anthropic-warm",
+      "light": "light/shared-workspace.svg",
+      "dark": "dark/shared-workspace.svg"
+    },
+    {
+      "id": "live-comments",
+      "name": "Live Comments",
+      "nameZh": "实时批注",
+      "category": "team",
+      "variant": "anthropic-warm",
+      "light": "light/live-comments.svg",
+      "dark": "dark/live-comments.svg"
+    },
+    {
+      "id": "code-review",
+      "name": "Code Review",
+      "nameZh": "代码评审",
+      "category": "team",
+      "variant": "anthropic-warm",
+      "light": "light/code-review.svg",
+      "dark": "dark/code-review.svg"
+    },
+    {
+      "id": "handoff-relay",
+      "name": "Design Handoff",
+      "nameZh": "设计研发交付",
+      "category": "team",
+      "variant": "anthropic-warm",
+      "light": "light/handoff-relay.svg",
+      "dark": "dark/handoff-relay.svg"
+    },
+    {
+      "id": "video-meeting",
+      "name": "Video Meeting",
+      "nameZh": "视频会议",
+      "category": "team",
+      "variant": "anthropic-warm",
+      "light": "light/video-meeting.svg",
+      "dark": "dark/video-meeting.svg"
+    },
+    {
+      "id": "role-permissions",
+      "name": "Roles & Permissions",
+      "nameZh": "角色与权限",
+      "category": "team",
+      "variant": "anthropic-warm",
+      "light": "light/role-permissions.svg",
+      "dark": "dark/role-permissions.svg"
+    },
+    {
+      "id": "org-chart",
+      "name": "Org Hierarchy",
+      "nameZh": "组织架构",
+      "category": "team",
+      "variant": "anthropic-warm",
+      "light": "light/org-chart.svg",
+      "dark": "dark/org-chart.svg"
+    },
+    {
+      "id": "mention-bell",
+      "name": "Mentions (@)",
+      "nameZh": "提及与 @我",
+      "category": "team",
+      "variant": "anthropic-warm",
+      "light": "light/mention-bell.svg",
+      "dark": "dark/mention-bell.svg"
+    },
+    {
+      "id": "feedback-board",
+      "name": "Feedback & Upvotes",
+      "nameZh": "需求反馈板",
+      "category": "team",
+      "variant": "anthropic-warm",
+      "light": "light/feedback-board.svg",
+      "dark": "dark/feedback-board.svg"
+    },
+    {
+      "id": "referral-gift",
+      "name": "Referral Gift",
+      "nameZh": "邀请有礼",
+      "category": "team",
+      "variant": "anthropic-warm",
+      "light": "light/referral-gift.svg",
+      "dark": "dark/referral-gift.svg"
+    },
+    {
+      "id": "revenue-chart",
+      "name": "Revenue Growth",
+      "nameZh": "营收增长图表",
+      "category": "analytics",
+      "variant": "anthropic-warm",
+      "light": "light/revenue-chart.svg",
+      "dark": "dark/revenue-chart.svg"
+    },
+    {
+      "id": "usage-meter",
+      "name": "Usage Meter",
+      "nameZh": "用量仪表盘",
+      "category": "analytics",
+      "variant": "anthropic-warm",
+      "light": "light/usage-meter.svg",
+      "dark": "dark/usage-meter.svg"
+    },
+    {
+      "id": "upgrade-crown",
+      "name": "Upgrade to Pro",
+      "nameZh": "升级专业版",
+      "category": "analytics",
+      "variant": "anthropic-warm",
+      "light": "light/upgrade-crown.svg",
+      "dark": "dark/upgrade-crown.svg"
+    },
+    {
+      "id": "invoice-receipt",
+      "name": "Invoice & Receipt",
+      "nameZh": "账单与发票",
+      "category": "analytics",
+      "variant": "anthropic-warm",
+      "light": "light/invoice-receipt.svg",
+      "dark": "dark/invoice-receipt.svg"
+    },
+    {
+      "id": "plan-compare",
+      "name": "Plan Comparison",
+      "nameZh": "套餐对比",
+      "category": "analytics",
+      "variant": "anthropic-warm",
+      "light": "light/plan-compare.svg",
+      "dark": "dark/plan-compare.svg"
+    },
+    {
+      "id": "funnel-drop",
+      "name": "Conversion Funnel",
+      "nameZh": "转化漏斗",
+      "category": "analytics",
+      "variant": "anthropic-warm",
+      "light": "light/funnel-drop.svg",
+      "dark": "dark/funnel-drop.svg"
+    },
+    {
+      "id": "live-metrics",
+      "name": "Live Telemetry",
+      "nameZh": "实时监控指标",
+      "category": "analytics",
+      "variant": "anthropic-warm",
+      "light": "light/live-metrics.svg",
+      "dark": "dark/live-metrics.svg"
+    },
+    {
+      "id": "quota-warning",
+      "name": "Quota Near Limit",
+      "nameZh": "配额即将用尽",
+      "category": "analytics",
+      "variant": "anthropic-warm",
+      "light": "light/quota-warning.svg",
+      "dark": "dark/quota-warning.svg"
+    },
+    {
+      "id": "webhook-plug",
+      "name": "Webhooks & Events",
+      "nameZh": "Webhook 事件推送",
+      "category": "developer",
+      "variant": "anthropic-warm",
+      "light": "light/webhook-plug.svg",
+      "dark": "dark/webhook-plug.svg"
+    },
+    {
+      "id": "terminal-cli",
+      "name": "Terminal & CLI",
+      "nameZh": "命令行工具 CLI",
+      "category": "developer",
+      "variant": "anthropic-warm",
+      "light": "light/terminal-cli.svg",
+      "dark": "dark/terminal-cli.svg"
+    },
+    {
+      "id": "git-branch",
+      "name": "Git Branching",
+      "nameZh": "Git 分支合并",
+      "category": "developer",
+      "variant": "anthropic-warm",
+      "light": "light/git-branch.svg",
+      "dark": "dark/git-branch.svg"
+    },
+    {
+      "id": "api-endpoints",
+      "name": "REST & GraphQL API",
+      "nameZh": "API 接口服务",
+      "category": "developer",
+      "variant": "anthropic-warm",
+      "light": "light/api-endpoints.svg",
+      "dark": "dark/api-endpoints.svg"
+    },
+    {
+      "id": "database-cluster",
+      "name": "Database Cluster",
+      "nameZh": "数据库集群",
+      "category": "developer",
+      "variant": "anthropic-warm",
+      "light": "light/database-cluster.svg",
+      "dark": "dark/database-cluster.svg"
+    },
+    {
+      "id": "ci-pipeline",
+      "name": "CI/CD Pipeline",
+      "nameZh": "持续集成流水线",
+      "category": "developer",
+      "variant": "anthropic-warm",
+      "light": "light/ci-pipeline.svg",
+      "dark": "dark/ci-pipeline.svg"
+    },
+    {
+      "id": "plugin-store",
+      "name": "Extensions & Plugins",
+      "nameZh": "插件与扩展市场",
+      "category": "developer",
+      "variant": "anthropic-warm",
+      "light": "light/plugin-store.svg",
+      "dark": "dark/plugin-store.svg"
+    },
+    {
+      "id": "sdk-package",
+      "name": "SDK & Package",
+      "nameZh": "SDK 开源包",
+      "category": "developer",
+      "variant": "anthropic-warm",
+      "light": "light/sdk-package.svg",
+      "dark": "dark/sdk-package.svg"
+    },
+    {
+      "id": "theme-switcher",
+      "name": "Theme Switcher",
+      "nameZh": "深浅主题切换",
+      "category": "developer",
+      "variant": "anthropic-warm",
+      "light": "light/theme-switcher.svg",
+      "dark": "dark/theme-switcher.svg"
+    }
+  ]
+}

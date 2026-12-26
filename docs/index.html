@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>craft-spots — 108 Animated UI Spot Illustrations × 6 Big-Tech Styles &amp; Agent Skill</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%232563EB%27/%3E%3Cpath d=%27M16 7l2.2 6.8L25 16l-6.8 2.2L16 25l-2.2-6.8L7 16l6.8-2.2Z%27 fill=%27%23FFF%27/%3E%3C/svg%3E" />
-  <meta name="description" content="An agent skill that draws animated UI spot illustrations in one consistent style — plus 102 open-source empty states & feature spots for React, Vue, Svelte, Web Components & SVG." />
+  <meta name="description" content="108 animated UI spot illustrations in 6 SVG-native styles, ready for empty states in React, Vue, Svelte, Web Components, and SVG — plus an Agent Skill that draws more." />
   <style>
     :root {
       --bg: #ffffff;
@@ -130,6 +130,66 @@
       line-height: 1.55;
     }
     .hero-cta { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .install-bar {
+      margin: 22px auto 0;
+      max-width: 720px;
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .install-bar code {
+      flex: 1 1 320px;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      font-size: 12.5px;
+      overflow-x: auto;
+    }
+    .use-preview {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 16px;
+      margin: 8px 0 36px;
+    }
+    @media (max-width: 800px) { .use-preview { grid-template-columns: 1fr; } }
+    .app-frame {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--surface);
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+    }
+    .app-frame-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .app-dot { width: 8px; height: 8px; border-radius: 99px; background: var(--border); }
+    .app-empty {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px 20px 24px;
+      gap: 8px;
+    }
+    .app-empty h3 { margin: 4px 0 0; font-size: 18px; letter-spacing: -0.02em; }
+    .app-empty p { margin: 0; max-width: 280px; color: var(--text-muted); font-size: 13px; line-height: 1.5; }
+    .app-empty .btn { margin-top: 6px; }
+    .use-copy h2 { margin: 0 0 8px; font-size: 20px; letter-spacing: -0.02em; }
+    .use-copy p { margin: 0 0 12px; color: var(--text-muted); font-size: 14px; line-height: 1.55; }
 
     /* Sticky Controls */
     .controls-wrap {
@@ -353,11 +413,24 @@
     }
     .style-strip {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 10px;
       margin-bottom: 16px;
     }
     @media (max-width: 600px) { .style-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .context-preview {
+      width: 100%;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 16px 14px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-align: center;
+    }
+    .context-preview h3 { margin: 0; font-size: 16px; }
+    .context-preview p { margin: 0; font-size: 12.5px; opacity: 0.75; max-width: 320px; }
     .style-thumb {
       border: 1px solid var(--border);
       border-radius: 11px;
@@ -444,7 +517,32 @@
       <p id="heroSub">Empty states, AI agents, errors, onboarding &amp; feature spots with single-accent light/dark adaptation, semantic micro-motion, and headless-Chrome quantitative visual QA.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#gallery" id="ctaBrowse">Browse 108 Spots</a>
+        <a class="btn" href="#use" id="ctaUse">Use in your app</a>
         <a class="btn" href="#install-skill" id="ctaSkill">Add to Claude Code / Codex / Cursor</a>
+      </div>
+      <div class="install-bar">
+        <code id="installCmd">npm install github:averycraftlab/craft-spots</code>
+        <button class="btn" id="copyInstallBtn" type="button">Copy install</button>
+      </div>
+    </section>
+    <section class="use-preview" id="use">
+      <div class="app-frame" id="heroAppFrame">
+        <div class="app-frame-bar"><span class="app-dot"></span><span class="app-dot"></span><span class="app-dot"></span><span id="heroAppTitle">Inbox</span></div>
+        <div class="app-empty" id="heroAppEmpty">
+          <div id="heroAppSpot"></div>
+          <h3 id="heroAppHeading">No messages yet</h3>
+          <p id="heroAppBody">When a teammate writes in, the thread will land here. Start the first conversation.</p>
+          <button class="btn btn-primary" type="button" id="heroAppCta">Compose message</button>
+        </div>
+      </div>
+      <div class="use-copy">
+        <h2 id="useTitle">Drop a spot into a real empty state</h2>
+        <p id="useDesc">Pick a style, recolor it to your brand, then paste the snippet. Packages are not on npm yet — install from GitHub, or copy the SVG. Deep links keep the current spot, style, and accent so you can share a specific illustration.</p>
+        <pre class="code-box" id="heroInstallSnippet">npm install github:averycraftlab/craft-spots
+
+import { EmptyInbox } from "craft-spots/react";
+
+&lt;EmptyInbox accent="#2563EB" variant="saas-lofi-duotone" theme="auto" /&gt;</pre>
       </div>
     </section>
   </div>
@@ -514,6 +612,10 @@
           <button class="btn" id="modalThemeToggle" type="button">Switch Dark</button>
         </div>
         <div id="modalSvgHost"></div>
+        <div class="context-preview" id="modalContext">
+          <h3 id="modalContextTitle">No messages yet</h3>
+          <p id="modalContextBody">This is how the spot reads inside an empty product surface, with a title, one sentence, and a primary action.</p>
+        </div>
         <div style="font-size:12px;opacity:.75" id="modalMotionText"></div>
       </div>
       <div class="style-strip" id="modalStyleStrip"></div>
@@ -531,6 +633,7 @@
           <button class="btn btn-primary" id="copyCodeBtn" type="button">Copy Snippet</button>
           <button class="btn" id="downloadSvgBtn" type="button">Download SVG</button>
           <button class="btn" id="downloadPngBtn" type="button">Download 2× PNG</button>
+          <button class="btn" id="copyLinkBtn" type="button">Copy share link</button>
         </div>
         <span class="spot-id" id="modalIdBadge"></span>
       </div>
@@ -570,6 +673,11 @@
           sub: "Empty states, AI agents, errors, onboarding & feature spots in 6 SVG-native big-tech styles (Atlassian, Notion, Linear, Stripe, Anthropic, Apple VisionOS) with headless-Chrome quantitative visual QA.",
           browse: "Browse 108 Spots",
           skillCta: "Add to Claude Code / Codex / Cursor",
+          useCta: "Use in your app",
+          copyInstall: "Copy install",
+          copyLink: "Copy share link",
+          useTitle: "Drop a spot into a real empty state",
+          useDesc: "Pick a style, recolor it to your brand, then paste the snippet. Packages are not on npm yet — install from GitHub, or copy the SVG. Deep links keep the current spot, style, and accent so you can share a specific illustration.",
           searchPh: "Search 108 spots (e.g. empty, AI, 404, 收件箱)...",
           allCat: "All",
           hint: "Click any card to compare all 6 styles & copy React / Vue / Svelte / SVG / Agent Prompt",
@@ -584,6 +692,11 @@
           sub: "覆盖空状态、AI 智能体、搜索、报错、团队协作与开发者工具；原生支持 6 套国际大厂纯 SVG 画风与无头 Chrome 量化自检。",
           browse: "浏览全部 108 张插画",
           skillCta: "接入 Claude Code / Codex / Cursor",
+          useCta: "接入到你的应用",
+          copyInstall: "复制安装命令",
+          copyLink: "复制分享链接",
+          useTitle: "把插画放进真实的空状态里",
+          useDesc: "选画风、换成品牌色，再粘贴代码。目前尚未发布到 npm，请从 GitHub 安装，或直接复制 SVG。链接会记住当前插画、画风和主色，方便发给同事。",
           searchPh: "搜索 108 张插画（如 空状态、AI、404、webhook）...",
           allCat: "全部",
           hint: "点击任意卡片，对比全部 6 套大厂画风并一键复制代码或 Agent 提示词",
@@ -633,6 +746,8 @@
             applyRootAccent();
             renderSwatches();
             renderGrid();
+            renderHeroPreview();
+            writeUrl();
             if (state.activeSpot) renderModal();
           };
           bar.appendChild(btn);
@@ -646,6 +761,8 @@
           state.accent = e.target.value;
           applyRootAccent();
           renderGrid();
+          renderHeroPreview();
+          writeUrl();
           if (state.activeSpot) renderModal();
         };
         bar.appendChild(picker);
@@ -679,6 +796,7 @@
             state.category = b.dataset.cat;
             renderCategories();
             renderGrid();
+            writeUrl();
           };
         });
       }
@@ -724,6 +842,8 @@
             state.activeSpot = CS.getSpot(el.dataset.id);
             state.modalTheme = getEffectiveTheme(state.variant, state.theme);
             renderModal();
+            renderHeroPreview();
+            writeUrl();
             $("modalBackdrop").classList.add("open");
           };
         });
@@ -739,7 +859,8 @@
         switch (tab) {
           case "react":
             return [
-              'import { ' + comp + ' } from "@craft-spots/react";',
+              "// npm install github:averycraftlab/craft-spots",
+              'import { ' + comp + ' } from "craft-spots/react";',
               "",
               "export function EmptyState() {",
               '  return <' + comp + ' accent="' + accent + '" variant="' + variant + '" theme="' + theme + '" trigger="' + trigger + '" />;',
@@ -748,7 +869,8 @@
           case "vue":
             return [
               "<script setup>",
-              'import { CraftSpot } from "@craft-spots/vue";',
+              "// npm install github:averycraftlab/craft-spots",
+              'import { CraftSpot } from "craft-spots/vue";',
               endScript,
               "",
               "<template>",
@@ -758,7 +880,8 @@
           case "svelte":
             return [
               "<script>",
-              '  import { CraftSpot } from "@craft-spots/svelte";',
+              "  // npm install github:averycraftlab/craft-spots",
+              '  import { CraftSpot } from "craft-spots/svelte";',
               endScript,
               "",
               '<CraftSpot name="' + spot.id + '" accent="' + accent + '" variant="' + variant + '" theme="' + theme + '" trigger="' + trigger + '" />',
@@ -785,6 +908,8 @@
         $("modalDesc").textContent = spot.description;
         $("modalIdBadge").textContent = spot.id + " · " + state.variant;
         $("modalMotionText").textContent = "Motion: " + spot.motionSummary;
+        $("modalContextTitle").textContent = state.lang === "zh" ? spot.nameZh : spot.name;
+        $("modalContextBody").textContent = spot.description;
 
         const meta = CS.getStyleMeta(state.variant);
         const effTheme = getEffectiveTheme(state.variant, state.modalTheme);
@@ -840,6 +965,8 @@
             state.modalTheme = getEffectiveTheme(state.variant, state.modalTheme);
             $("styleBar").querySelectorAll("button").forEach((b) => b.classList.toggle("active", b.dataset.style === state.variant));
             renderGrid();
+            renderHeroPreview();
+            writeUrl();
             renderModal();
           };
         });
@@ -860,6 +987,11 @@
         $("heroSub").textContent = t.sub;
         $("ctaBrowse").textContent = t.browse;
         $("ctaSkill").textContent = t.skillCta;
+        $("ctaUse").textContent = t.useCta;
+        $("copyInstallBtn").textContent = t.copyInstall;
+        $("copyLinkBtn").textContent = t.copyLink;
+        $("useTitle").textContent = t.useTitle;
+        $("useDesc").textContent = t.useDesc;
         $("searchInput").placeholder = t.searchPh;
         $("hintLabel").textContent = t.hint;
         $("skillTitle").textContent = t.skillTitle;
@@ -869,11 +1001,76 @@
         syncStyleBarLabels();
         renderCategories();
         renderGrid();
+        renderHeroPreview();
+      }
+
+      function writeUrl() {
+        const params = new URLSearchParams();
+        if (state.activeSpot) params.set("spot", state.activeSpot.id);
+        if (state.variant && state.variant !== (CS.DEFAULT_VARIANT || "saas-lofi-duotone")) params.set("variant", state.variant);
+        if (state.accent && state.accent.toLowerCase() !== "#2563eb") params.set("accent", state.accent);
+        if (state.theme === "dark") params.set("theme", "dark");
+        if (state.query) params.set("q", state.query);
+        if (state.category && state.category !== "all") params.set("category", state.category);
+        const next = params.toString();
+        const url = next ? location.pathname + "?" + next : location.pathname;
+        history.replaceState(null, "", url);
+      }
+
+      function readUrl() {
+        const params = new URLSearchParams(location.search);
+        const variant = params.get("variant");
+        if (variant) state.variant = CS.normalizeVariant(variant);
+        const accent = params.get("accent");
+        if (accent) state.accent = accent.startsWith("#") ? accent : "#" + accent;
+        if (params.get("theme") === "dark") {
+          state.theme = "dark";
+          document.documentElement.setAttribute("data-theme", "dark");
+          $("themeBtn").textContent = "Light";
+        }
+        if (params.get("q")) {
+          state.query = params.get("q");
+          $("searchInput").value = state.query;
+        }
+        if (params.get("category")) state.category = params.get("category");
+        $("styleBar").querySelectorAll("button").forEach((b) => b.classList.toggle("active", b.dataset.style === state.variant));
+        const spotId = params.get("spot");
+        if (spotId && CS.getSpot(spotId)) {
+          state.activeSpot = CS.getSpot(spotId);
+          state.modalTheme = getEffectiveTheme(state.variant, state.theme);
+        }
+      }
+
+      function renderHeroPreview() {
+        const spot = state.activeSpot || CS.getSpot("empty-inbox");
+        if (!spot) return;
+        const effTheme = getEffectiveTheme(state.variant, state.theme);
+        $("heroAppSpot").innerHTML = CS.renderSpot(spot, {
+          accent: state.accent,
+          theme: effTheme,
+          variant: state.variant,
+          trigger: "always",
+          width: 200,
+          height: 150,
+          scopeId: "cs-hero-" + spot.id + "-" + state.variant,
+        });
+        $("heroAppTitle").textContent = state.lang === "zh" ? spot.nameZh : spot.name;
+        $("heroAppHeading").textContent = state.lang === "zh" ? spot.nameZh : spot.name;
+        $("heroAppBody").textContent = spot.description;
+        $("heroAppEmpty").style.background = getStageBg(state.variant, state.theme);
+        $("heroInstallSnippet").textContent = [
+          "npm install github:averycraftlab/craft-spots",
+          "",
+          'import { ' + toPascal(spot.id) + ' } from "craft-spots/react";',
+          "",
+          "<" + toPascal(spot.id) + ' accent="' + state.accent + '" variant="' + state.variant + '" theme="auto" />',
+        ].join("\n");
       }
 
       $("searchInput").oninput = (e) => {
         state.query = e.target.value;
         renderGrid();
+        writeUrl();
       };
 
       $("styleBar").querySelectorAll("button").forEach((btn) => {
@@ -881,6 +1078,8 @@
           state.variant = btn.dataset.style;
           $("styleBar").querySelectorAll("button").forEach((b) => b.classList.toggle("active", b === btn));
           renderGrid();
+          renderHeroPreview();
+          writeUrl();
           if (state.activeSpot) {
             state.modalTheme = getEffectiveTheme(state.variant, state.modalTheme);
             renderModal();
@@ -893,6 +1092,7 @@
           state.motion = btn.dataset.motion;
           $("motionBar").querySelectorAll("button").forEach((b) => b.classList.toggle("active", b === btn));
           renderGrid();
+          renderHeroPreview();
         };
       });
 
@@ -901,6 +1101,8 @@
         document.documentElement.setAttribute("data-theme", state.theme);
         $("themeBtn").textContent = state.theme === "light" ? "Dark" : "Light";
         renderGrid();
+        renderHeroPreview();
+        writeUrl();
       };
 
       $("langBtn").onclick = () => {
@@ -908,10 +1110,23 @@
         applyLanguage();
       };
 
-      $("closeModalBtn").onclick = () => $("modalBackdrop").classList.remove("open");
+      function closeModal() {
+        $("modalBackdrop").classList.remove("open");
+        state.activeSpot = null;
+        writeUrl();
+        renderHeroPreview();
+      }
+      $("closeModalBtn").onclick = closeModal;
       $("modalBackdrop").onclick = (e) => {
-        if (e.target === $("modalBackdrop")) $("modalBackdrop").classList.remove("open");
+        if (e.target === $("modalBackdrop")) closeModal();
       };
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && $("modalBackdrop").classList.contains("open")) closeModal();
+        if ((e.key === "/" || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k")) && document.activeElement !== $("searchInput")) {
+          e.preventDefault();
+          $("searchInput").focus();
+        }
+      });
 
       $("modalThemeToggle").onclick = () => {
         state.modalTheme = state.modalTheme === "light" ? "dark" : "light";
@@ -938,6 +1153,21 @@
         const orig = $("copySkillBtn").textContent;
         $("copySkillBtn").textContent = "Copied ✓";
         setTimeout(() => ($("copySkillBtn").textContent = orig), 1400);
+      };
+
+      $("copyInstallBtn").onclick = async () => {
+        await navigator.clipboard.writeText($("installCmd").textContent);
+        const orig = $("copyInstallBtn").textContent;
+        $("copyInstallBtn").textContent = "Copied ✓";
+        setTimeout(() => ($("copyInstallBtn").textContent = orig), 1400);
+      };
+
+      $("copyLinkBtn").onclick = async () => {
+        writeUrl();
+        await navigator.clipboard.writeText(location.href);
+        const orig = $("copyLinkBtn").textContent;
+        $("copyLinkBtn").textContent = "Copied ✓";
+        setTimeout(() => ($("copyLinkBtn").textContent = orig), 1400);
       };
 
       $("downloadSvgBtn").onclick = () => {
@@ -989,10 +1219,16 @@
         img.src = url;
       };
 
+      readUrl();
       applyRootAccent();
       renderSwatches();
       renderCategories();
       renderGrid();
+      renderHeroPreview();
+      if (state.activeSpot) {
+        renderModal();
+        $("modalBackdrop").classList.add("open");
+      }
     })();
   </script>
 </body>

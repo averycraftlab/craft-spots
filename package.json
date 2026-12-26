@@ -1,8 +1,8 @@
 {
   "name": "craft-spots",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "type": "module",
-  "description": "An agent skill that draws animated UI spot illustrations in 6 SVG-native big-tech styles (SaaS Lo-Fi Duotone, Notion Ink, Linear Micro-UI, Isometric Vector, Anthropic Warm, Monochrome Glass) — 108 spots × 6 styles = 648 ready-to-use spots for React, Vue, Svelte, Web Components & SVG.",
+  "description": "Animated UI spot illustrations in 6 SVG-native styles — 108 spots × 6 styles = 648 ready-to-use empty states for React, Vue, Svelte, Web Components, SVG, and an Agent Skill that draws more.",
   "license": "MIT",
   "author": "Avery Craft Lab",
   "repository": {
@@ -24,15 +24,35 @@
     "web-components",
     "dark-mode"
   ],
+  "bin": {
+    "craft-spots": "./bin/craft-spots.mjs"
+  },
+  "main": "./src/index.js",
   "exports": {
     ".": "./src/index.js",
     "./engine": "./src/engine.js",
-    "./primitives": "./src/primitives.js"
+    "./primitives": "./src/primitives.js",
+    "./core": "./packages/core/index.js",
+    "./react": "./packages/react/index.js",
+    "./vue": "./packages/vue/index.js",
+    "./svelte": "./packages/svelte/index.js",
+    "./web-component": "./packages/core/web-component.js",
+    "./static/*": "./packages/static/*"
   },
+  "files": [
+    "bin",
+    "src",
+    "packages",
+    "scripts",
+    "SKILL.md",
+    "PROMPT.md",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "test": "node --test tests/*.test.mjs",
     "build": "node scripts/build-packages.mjs",
-    "export": "node scripts/export.mjs",
+    "export": "node scripts/export.mjs --all-variants",
     "check": "node scripts/check.mjs",
     "check:all": "node scripts/check.mjs --all-variants",
     "assets": "node scripts/build-assets.mjs",
@@ -41,5 +61,15 @@
   "devDependencies": {
     "playwright-core": "^1.52.0",
     "pngjs": "^7.0.0"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "vue": ">=3.0.0",
+    "svelte": ">=5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": { "optional": true },
+    "vue": { "optional": true },
+    "svelte": { "optional": true }
   }
 }

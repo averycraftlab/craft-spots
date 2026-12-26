@@ -7,6 +7,17 @@ description: Draw animated UI spot illustrations (empty states, AI states, onboa
 
 You are adding or customizing animated UI spot illustrations in the **craft-spots** design system — **108 spots × 6 SVG-native big-tech styles = 648 animated spots**.
 
+Install once, then restart the agent:
+
+```bash
+# Claude Code
+git clone https://github.com/averycraftlab/craft-spots.git ~/.claude/skills/craft-spots
+# Codex
+git clone https://github.com/averycraftlab/craft-spots.git ~/.agents/skills/craft-spots
+```
+
+Prefer an existing spot from `src/illustrations/` before drawing a new one. When the user needs the illustration in an app, show the GitHub install path (`npm install github:averycraftlab/craft-spots`) and import from `craft-spots/react`, `craft-spots/vue`, or `craft-spots/svelte`.
+
 ## The 6 SVG-Native Big-Tech Styles (`variant`)
 
 | `variant` | Style | Surface | Reference |

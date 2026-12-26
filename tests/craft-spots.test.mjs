@@ -69,6 +69,9 @@ test("deriveTokens adapts dark-mode accent luminance and exposes surface metadat
   assert.equal(getStyleMeta("monochrome-glass").surface, "dark");
   assert.equal(getStyleMeta("notion-ink").surface, "light");
   assert.equal(normalizeVariant("unknown-variant"), DEFAULT_VARIANT);
+  const linearLight = deriveTokens("#2563EB", "linear-micro-ui");
+  assert.equal(linearLight.light["--cs-ink"], linearLight.dark["--cs-ink"]);
+  assert.equal(linearLight.light["--cs-ink"], "#E8EEF7");
 });
 
 test("searchSpots filters by English, Chinese, and category", () => {
@@ -87,6 +90,10 @@ test("built packages and static exports exist and match library count", () => {
   assert.equal(manifest.variant, DEFAULT_VARIANT);
   assert.ok(fs.existsSync(path.join(ROOT, "packages/static/light/ai-thinking.svg")));
   assert.ok(fs.existsSync(path.join(ROOT, "packages/static/dark/ai-thinking.svg")));
+  for (const v of EXPECTED_VARIANTS) {
+    assert.ok(fs.existsSync(path.join(ROOT, "packages/static", v, "light/ai-thinking.svg")), `missing static ${v} light export`);
+    assert.ok(fs.existsSync(path.join(ROOT, "packages/static", v, "dark/ai-thinking.svg")), `missing static ${v} dark export`);
+  }
   assert.ok(fs.existsSync(path.join(ROOT, "docs/spots-bundle.js")));
 });
 
@@ -119,4 +126,27 @@ test("all 6 SVG-native big-tech style variants render distinct valid SVGs across
     outputs.add(svgDark);
   }
   assert.equal(outputs.size, 12, "Expected 12 distinct outputs across 6 variants x 2 themes");
+  const linearLight = renderSpotById("ai-thinking", { accent: "#2563EB", theme: "light", variant: "linear-micro-ui", trigger: "none" });
+  const linearDark = renderSpotById("ai-thinking", { accent: "#2563EB", theme: "dark", variant: "linear-micro-ui", trigger: "none" });
+  assert.match(linearLight, /--cs-ink:#E8EEF7/);
+  assert.match(linearDark, /--cs-ink:#E8EEF7/);
+});
+
+test("package exports and CLI can render a spot from GitHub-install paths", async () => {
+  const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
+  assert.equal(pkg.bin["craft-spots"], "./bin/craft-spots.mjs");
+  assert.equal(pkg.exports["./react"], "./packages/react/index.js");
+  assert.ok(fs.existsSync(path.join(ROOT, "packages/react/index.js")));
+  const { EmptyInbox } = await import("../packages/react/index.js").catch(() => ({ EmptyInbox: null }));
+  // React is an optional peer; the module may fail to load without react installed.
+  if (EmptyInbox) assert.equal(typeof EmptyInbox, "function");
+
+  const { spawnSync } = await import("node:child_process");
+  const listed = spawnSync(process.execPath, [path.join(ROOT, "bin/craft-spots.mjs"), "search", "inbox"], { encoding: "utf8" });
+  assert.equal(listed.status, 0, listed.stderr);
+  assert.match(listed.stdout, /empty-inbox/);
+  const svg = spawnSync(process.execPath, [path.join(ROOT, "bin/craft-spots.mjs"), "svg", "empty-inbox", "--variant", "notion-ink", "--theme", "light"], { encoding: "utf8" });
+  assert.equal(svg.status, 0, svg.stderr);
+  assert.match(svg.stdout, /data-variant="notion-ink"/);
+  assert.match(svg.stdout, /<svg /);
 });

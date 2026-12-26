@@ -587,7 +587,7 @@ import { EmptyInbox } from "craft-spots/react";
       <h3 id="skillTitle">Teach your AI agent to draw matching illustrations</h3>
       <p id="skillDesc">Paste this prompt into Claude Code, Codex, or Cursor to install the craft-spots skill — complete with our deterministic engine, strict design grammar, and headless-Chrome quantitative visual self-check.</p>
       <img src="./skill-blind.png" alt="Skill blind-test consistency proof: 3 reference spots vs 6 newly drawn spots" style="width:100%;border-radius:12px;border:1px solid var(--border);margin:0 0 16px;display:block" />
-      <pre class="code-box" id="skillPromptBox">Install the craft-spots agent skill from https://github.com/averycraftlab/craft-spots (SKILL.md + PROMPT.md + scripts/check.mjs). Whenever I ask for an empty state, onboarding, or feature spot illustration, follow PROMPT.md, compose it with src/primitives.js, and verify it with node scripts/check.mjs until 100% pass.</pre>
+      <pre class="code-box" id="skillPromptBox">npx skills add averycraftlab/craft-spots</pre>
       <button class="btn btn-primary" id="copySkillBtn" type="button">Copy Install Prompt</button>
     </section>
   </main>

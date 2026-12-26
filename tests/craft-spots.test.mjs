@@ -178,6 +178,13 @@ test("public docs avoid internal review notes and stale library counts", () => {
   const readme = fs.readFileSync(path.join(ROOT, "README.md"), "utf8");
   assert.match(readme, /npx skills add averycraftlab\/craft-spots/);
   assert.match(readme, /108 illustrations/);
+  const gallery = fs.readFileSync(path.join(ROOT, "docs/index.html"), "utf8");
+  assert.match(gallery, /npx skills add averycraftlab\/craft-spots/);
+  assert.match(gallery, /Copy Install Command/);
+  assert.match(gallery, /复制安装命令/);
+  assert.equal(/Copy Install Prompt/.test(gallery), false);
+  assert.equal(/Paste this prompt into Claude Code/.test(gallery), false);
+  assert.equal(/复制安装提示词/.test(gallery), false);
 });
 
 test("package exports and CLI can render a spot from GitHub-install paths", async () => {

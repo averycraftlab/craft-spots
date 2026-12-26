@@ -585,10 +585,10 @@ import { EmptyInbox } from "craft-spots/react";
 
     <section class="skill-banner" id="install-skill">
       <h3 id="skillTitle">Teach your AI agent to draw matching illustrations</h3>
-      <p id="skillDesc">Paste this prompt into Claude Code, Codex, or Cursor to install the craft-spots skill — complete with our deterministic engine, strict design grammar, and headless-Chrome quantitative visual self-check.</p>
+      <p id="skillDesc">Run this command in your project to install the craft-spots skill for Claude Code, Codex, Cursor, and other agents. It copies the engine, design grammar, and headless-Chrome visual self-check. Restart the agent after install.</p>
       <img src="./skill-blind.png" alt="Skill blind-test consistency proof: 3 reference spots vs 6 newly drawn spots" style="width:100%;border-radius:12px;border:1px solid var(--border);margin:0 0 16px;display:block" />
       <pre class="code-box" id="skillPromptBox">npx skills add averycraftlab/craft-spots</pre>
-      <button class="btn btn-primary" id="copySkillBtn" type="button">Copy Install Prompt</button>
+      <button class="btn btn-primary" id="copySkillBtn" type="button">Copy Install Command</button>
     </section>
   </main>
 
@@ -683,8 +683,8 @@ import { EmptyInbox } from "craft-spots/react";
           allCat: "All",
           hint: "Click any card to compare all 6 styles & copy React / Vue / Svelte / SVG / Agent Prompt",
           skillTitle: "Teach your AI agent to draw matching illustrations",
-          skillDesc: "Paste this prompt into Claude Code, Codex, or Cursor to install the craft-spots skill — complete with our 6-style deterministic SVG engine, strict design grammar, and headless-Chrome quantitative visual self-check.",
-          copySkill: "Copy Install Prompt",
+          skillDesc: "Run this command in your project to install the craft-spots skill for Claude Code, Codex, Cursor, and other agents. It copies the engine, design grammar, and headless-Chrome visual self-check. Restart the agent after install.",
+          copySkill: "Copy Install Command",
           showing: (n) => "Showing " + n + " illustrations (" + state.variant + ")",
         },
         zh: {
@@ -702,8 +702,8 @@ import { EmptyInbox } from "craft-spots/react";
           allCat: "全部",
           hint: "点击任意卡片，对比全部 6 套大厂画风并一键复制代码或 Agent 提示词",
           skillTitle: "让你的 AI 编程助手照着同一画风继续画",
-          skillDesc: "把下面这段话直接发给 Claude Code、Codex 或 Cursor，即可自动加载 craft-spots Skill：6 风格固定渲染引擎 + 硬规则画风 + 无头 Chrome 量化自检。",
-          copySkill: "复制安装提示词",
+          skillDesc: "在项目里运行下面这条命令，即可为 Claude Code、Codex、Cursor 等智能体安装 craft-spots Skill。它会复制渲染引擎、画风规则和无头 Chrome 视觉自检。安装后请重启智能体。",
+          copySkill: "复制安装命令",
           showing: (n) => "共显示 " + n + " 张插画（当前画风：" + state.variant + "）",
         },
       };

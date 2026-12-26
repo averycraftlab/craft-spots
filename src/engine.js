@@ -1,5 +1,5 @@
 /**
- * craft-spots — Deterministic Multi-Style SVG Rendering & Motion Engine (v0.3.0)
+ * craft-spots — Deterministic Multi-Style SVG Rendering & Motion Engine (v0.4.0)
  * 6 Switchable SVG-Native Big-Tech Styles:
  *   1. "saas-lofi-duotone" (default) — Atlassian / B2B low-fi UI duotone
  *   2. "notion-ink"                  — Notion / Dropbox monochrome editorial ink
@@ -297,27 +297,22 @@ export function deriveTokens(accentHex = "#2563EB", variantInput = DEFAULT_VARIA
       "--cs-accent-deep": rgbToHex(linDeep),
       "--cs-accent": `url(#${scope}-lin-acc)`,
       "--cs-accent-strong": rgbToHex(linLight),
-      "--cs-accent-soft": rgba(linAccent, 0.16),
-      "--cs-accent-mid": rgba(linAccent, 0.34),
-      "--cs-accent-faint": rgba(linAccent, 0.08),
-      "--cs-ink": "rgba(226, 232, 240, 0.80)",
-      "--cs-ink-muted": "rgba(148, 163, 184, 0.58)",
+      "--cs-accent-soft": rgba(linAccent, 0.22),
+      "--cs-accent-mid": rgba(linAccent, 0.40),
+      "--cs-accent-faint": rgba(linAccent, 0.10),
+      "--cs-ink": "#F4F7FC",
+      "--cs-ink-muted": "#C5D0E0",
       "--cs-surface": `url(#${scope}-lin-surf)`,
-      "--cs-surface-2": "#1A1E30",
-      "--cs-surface-3": "#3B4260",
-      "--cs-surf-top": "#2A3048",
-      "--cs-surf-bot": "#1B2033",
+      "--cs-surface-2": "#343C5C",
+      "--cs-surface-3": "#5A6488",
+      "--cs-surf-top": "#4C567C",
+      "--cs-surf-bot": "#343C5A",
       "--cs-white": "#FFFFFF",
-      "--cs-shadow": "rgba(0, 0, 0, 0.62)",
+      "--cs-shadow": "rgba(0, 0, 0, 0.55)",
     };
     return {
-      // Dark-surface schematic keeps crisp high-contrast dark cards even on light containers
-      light: {
-        ...linearDarkTokens,
-        "--cs-ink": "#3B425E",
-        "--cs-ink-muted": "#64748B",
-        "--cs-shadow": "rgba(10, 11, 16, 0.22)",
-      },
+      // Native dark style: keep lifted cards and light ink on both page themes.
+      light: linearDarkTokens,
       dark: linearDarkTokens,
     };
   }
@@ -432,10 +427,10 @@ export function deriveTokens(accentHex = "#2563EB", variantInput = DEFAULT_VARIA
       "--cs-accent-mid": "rgba(255, 255, 255, 0.22)",
       "--cs-accent-faint": "rgba(255, 255, 255, 0.03)",
       "--cs-ink": `url(#${scope}-mg-rim)`,
-      "--cs-ink-muted": "rgba(255, 255, 255, 0.34)",
+      "--cs-ink-muted": "rgba(255, 255, 255, 0.78)",
       "--cs-surface": `url(#${scope}-mg-fill)`,
-      "--cs-surface-2": "rgba(255, 255, 255, 0.08)",
-      "--cs-surface-3": "rgba(255, 255, 255, 0.20)",
+      "--cs-surface-2": "rgba(255, 255, 255, 0.18)",
+      "--cs-surface-3": "rgba(255, 255, 255, 0.36)",
       "--cs-white": "#0E1016",
       "--cs-shadow": "rgba(0, 0, 0, 0.56)",
     },
@@ -473,7 +468,7 @@ function buildDefs(scope, variant) {
       `<stop offset="100%" stop-color="var(--cs-accent-raw)" stop-opacity="0"/>`,
       `</radialGradient>`,
       `<pattern id="${scope}-lin-grid" width="20" height="20" patternUnits="userSpaceOnUse">`,
-      `<path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.075)" stroke-width="0.75"/>`,
+      `<path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="0.75"/>`,
       `</pattern>`,
       `<filter id="${scope}-lin-elev" x="-16%" y="-16%" width="132%" height="136%">`,
       `<feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#000000" flood-opacity="0.45"/>`,
@@ -491,19 +486,19 @@ function buildDefs(scope, variant) {
   } else if (variant === "monochrome-glass") {
     defs.push(
       `<radialGradient id="${scope}-mg-aura" cx="50%" cy="48%" r="48%">`,
-      `<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.14"/>`,
-      `<stop offset="65%" stop-color="#FFFFFF" stop-opacity="0.04"/>`,
+      `<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/>`,
+      `<stop offset="65%" stop-color="#FFFFFF" stop-opacity="0.10"/>`,
       `<stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>`,
       `</radialGradient>`,
       `<linearGradient id="${scope}-mg-fill" gradientUnits="userSpaceOnUse" x1="40" y1="24" x2="200" y2="156">`,
-      `<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.25"/>`,
-      `<stop offset="48%" stop-color="#FFFFFF" stop-opacity="0.10"/>`,
-      `<stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.15"/>`,
+      `<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.50"/>`,
+      `<stop offset="48%" stop-color="#FFFFFF" stop-opacity="0.28"/>`,
+      `<stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.36"/>`,
       `</linearGradient>`,
       `<linearGradient id="${scope}-mg-rim" gradientUnits="userSpaceOnUse" x1="40" y1="24" x2="200" y2="156">`,
-      `<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.82"/>`,
-      `<stop offset="42%" stop-color="#FFFFFF" stop-opacity="0.30"/>`,
-      `<stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.14"/>`,
+      `<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>`,
+      `<stop offset="42%" stop-color="#FFFFFF" stop-opacity="0.86"/>`,
+      `<stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.74"/>`,
       `</linearGradient>`,
       `<linearGradient id="${scope}-mg-acc" gradientUnits="userSpaceOnUse" x1="40" y1="24" x2="200" y2="156">`,
       `<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.94"/>`,
@@ -547,11 +542,11 @@ function buildVariantCss(scope, variant) {
   if (variant === "linear-micro-ui") {
     return [
       `#${scope} .cs-fg{filter:url(#${scope}-lin-elev)}`,
-      `#${scope} .cs-fg [stroke-width="2"]{stroke-width:1.35}`,
-      `#${scope} .cs-fg [stroke-width="2.2"]{stroke-width:1.25}`,
-      `#${scope} .cs-fg [stroke-width="1.8"]{stroke-width:1.1}`,
-      `#${scope} .cs-fg [stroke-width="1.5"]{stroke-width:1.0}`,
-      `#${scope} .cs-backdrop{opacity:.24}`,
+      `#${scope} .cs-fg [stroke-width="2"]{stroke-width:1.8}`,
+      `#${scope} .cs-fg [stroke-width="2.2"]{stroke-width:1.7}`,
+      `#${scope} .cs-fg [stroke-width="1.8"]{stroke-width:1.55}`,
+      `#${scope} .cs-fg [stroke-width="1.5"]{stroke-width:1.4}`,
+      `#${scope} .cs-backdrop{opacity:.46}`,
     ].join("");
   }
   if (variant === "isometric-vector") {
@@ -572,10 +567,10 @@ function buildVariantCss(scope, variant) {
   // monochrome-glass
   return [
     `#${scope} .cs-fg{filter:url(#${scope}-mg-elev)}`,
-    `#${scope} .cs-fg [stroke-width="2"]{stroke-width:1.15}`,
-    `#${scope} .cs-fg [stroke-width="2.2"]{stroke-width:1.25}`,
-    `#${scope} .cs-fg [stroke-width="1.8"]{stroke-width:1.05}`,
-    `#${scope} .cs-backdrop{opacity:.38}`,
+    `#${scope} .cs-fg [stroke-width="2"]{stroke-width:1.75}`,
+    `#${scope} .cs-fg [stroke-width="2.2"]{stroke-width:1.85}`,
+    `#${scope} .cs-fg [stroke-width="1.8"]{stroke-width:1.55}`,
+    `#${scope} .cs-backdrop{opacity:.64}`,
   ].join("");
 }
 

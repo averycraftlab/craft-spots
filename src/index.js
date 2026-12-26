@@ -87,3 +87,5 @@ export {
   WIDTH,
   HEIGHT,
 };
+
+export { buildSnippet, assertSnippetValid, toPascal as snippetPascal } from "./snippets.js";

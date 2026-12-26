@@ -62,7 +62,7 @@ if (allVariants) {
     total += exportVariant(st.id, path.join(STATIC_DIR, st.id));
   }
   exportVariant(DEFAULT_VARIANT, STATIC_DIR);
-  console.log(`Exported ${total} spots across all ${STYLES.length} variants (light + dark) to packages/static/`);
+  console.log(`Exported ${total} spots × light/dark across all ${STYLES.length} variants to packages/static/<variant>/, plus default ${DEFAULT_VARIANT} copies in packages/static/{light,dark}/`);
 } else {
   const n = exportVariant(variant, STATIC_DIR);
   console.log(`Exported ${n} light + ${n} dark (${variant}) standalone SVGs to packages/static/`);

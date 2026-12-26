@@ -646,7 +646,10 @@ import { EmptyInbox } from "craft-spots/react";
           <h2 id="modalTitle">Spot Name</h2>
           <p id="modalDesc">Description</p>
         </div>
-        <button class="btn" id="closeModalBtn" type="button">✕</button>
+        <div style="display:flex;gap:8px;align-items:center">
+          <a class="btn" id="openPageBtn" href="./spots/empty-inbox.html">Open page</a>
+          <button class="btn" id="closeModalBtn" type="button">✕</button>
+        </div>
       </div>
       <div class="modal-preview preview-light" id="modalPreview">
         <div class="modal-preview-tools">
@@ -721,6 +724,7 @@ import { EmptyInbox } from "craft-spots/react";
           useCta: "Use in your app",
           copyInstall: "Copy install",
           copyLink: "Copy share link",
+          openPage: "Open page",
           useTitle: "Drop a spot into a real empty state",
           useDesc: "Pick a style, recolor it to your brand, then paste the snippet. Packages are not on npm yet — install from GitHub, or copy the SVG. Deep links keep the current spot, style, and accent so you can share a specific illustration.",
           searchPh: "Search 108 spots",
@@ -744,6 +748,7 @@ import { EmptyInbox } from "craft-spots/react";
           useCta: "接入到你的应用",
           copyInstall: "复制安装命令",
           copyLink: "复制分享链接",
+          openPage: "打开页面",
           useTitle: "把插画放进真实的空状态里",
           useDesc: "选画风、换成品牌色，再粘贴代码。目前尚未发布到 npm，请从 GitHub 安装，或直接复制 SVG。链接会记住当前插画、画风和主色，方便发给同事。",
           searchPh: "搜索 108 张插画",
@@ -957,6 +962,7 @@ import { EmptyInbox } from "craft-spots/react";
         $("modalTitle").textContent = state.lang === "zh" ? spot.nameZh + " · " + spot.name : spot.name;
         $("modalDesc").textContent = spot.description;
         $("modalIdBadge").textContent = spot.id + " · " + state.variant;
+        $("openPageBtn").href = spotPageUrl(spot.id);
         $("modalMotionText").textContent = "Motion: " + spot.motionSummary;
         $("modalContextTitle").textContent = state.lang === "zh" ? spot.nameZh : spot.name;
         $("modalContextBody").textContent = spot.description;
@@ -1043,6 +1049,7 @@ import { EmptyInbox } from "craft-spots/react";
         $("downloadPackBtn").textContent = t.downloadPack;
         $("copyInstallBtn").textContent = t.copyInstall;
         $("copyLinkBtn").textContent = t.copyLink;
+        $("openPageBtn").textContent = t.openPage;
         $("useTitle").textContent = t.useTitle;
         $("useDesc").textContent = t.useDesc;
         $("searchInput").placeholder = t.searchPh;
@@ -1055,6 +1062,15 @@ import { EmptyInbox } from "craft-spots/react";
         renderCategories();
         renderGrid();
         renderHeroPreview();
+      }
+
+      function spotPageUrl(id) {
+        const params = new URLSearchParams();
+        if (state.variant && state.variant !== (CS.DEFAULT_VARIANT || "saas-lofi-duotone")) params.set("variant", state.variant);
+        if (state.accent && state.accent.toLowerCase() !== "#2563eb") params.set("accent", state.accent);
+        if (state.theme === "dark") params.set("theme", "dark");
+        const q = params.toString();
+        return new URL("spots/" + id + ".html" + (q ? "?" + q : ""), location.href).href;
       }
 
       function writeUrl() {
@@ -1216,8 +1232,8 @@ import { EmptyInbox } from "craft-spots/react";
       };
 
       $("copyLinkBtn").onclick = async () => {
-        writeUrl();
-        await navigator.clipboard.writeText(location.href);
+        const href = state.activeSpot ? spotPageUrl(state.activeSpot.id) : location.href;
+        await navigator.clipboard.writeText(href);
         const orig = $("copyLinkBtn").textContent;
         $("copyLinkBtn").textContent = "Copied ✓";
         setTimeout(() => ($("copyLinkBtn").textContent = orig), 1400);
@@ -1271,6 +1287,15 @@ import { EmptyInbox } from "craft-spots/react";
         };
         img.src = url;
       };
+
+      const incoming = new URLSearchParams(location.search);
+      const sharedSpot = incoming.get("spot");
+      if (sharedSpot && CS.getSpot(sharedSpot)) {
+        incoming.delete("spot");
+        const q = incoming.toString();
+        location.replace("spots/" + sharedSpot + ".html" + (q ? "?" + q : ""));
+        return;
+      }
 
       readUrl();
       applyRootAccent();

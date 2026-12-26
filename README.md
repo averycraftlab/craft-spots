@@ -17,7 +17,7 @@
 
 </div>
 
-Browse, recolor, copy SVG, and download a style pack at **[averycraftlab.github.io/craft-spots](https://averycraftlab.github.io/craft-spots/)**. A zero-build empty-state page is at **[averycraftlab.github.io/craft-spots/example.html](https://averycraftlab.github.io/craft-spots/example.html)**.
+Browse, recolor, copy SVG, and download a style pack at **[averycraftlab.github.io/craft-spots](https://averycraftlab.github.io/craft-spots/)**. Each illustration also has its own page, for example **[empty-inbox](https://averycraftlab.github.io/craft-spots/spots/empty-inbox.html)**. A zero-build empty-state page is at **[example.html](https://averycraftlab.github.io/craft-spots/example.html)**.
 
 ## Use a spot in your app
 

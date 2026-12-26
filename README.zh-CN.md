@@ -17,7 +17,7 @@
 
 </div>
 
-在 **[averycraftlab.github.io/craft-spots](https://averycraftlab.github.io/craft-spots/)** 里可以搜索、换色、复制 SVG、下载当前画风。零构建空状态示例在 **[example.html](https://averycraftlab.github.io/craft-spots/example.html)**。
+在 **[averycraftlab.github.io/craft-spots](https://averycraftlab.github.io/craft-spots/)** 里可以搜索、换色、复制 SVG、下载当前画风。每张插画也有独立页面，例如 **[empty-inbox](https://averycraftlab.github.io/craft-spots/spots/empty-inbox.html)**。零构建空状态示例在 **[example.html](https://averycraftlab.github.io/craft-spots/example.html)**。
 
 ## 在应用里使用
 

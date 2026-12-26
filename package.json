@@ -54,6 +54,7 @@
     "build": "node scripts/build-packages.mjs",
     "export": "node scripts/export.mjs --all-variants",
     "pack:styles": "node scripts/pack-styles.mjs",
+    "pages": "node scripts/build-spot-pages.mjs",
     "check": "node scripts/check.mjs",
     "check:all": "node scripts/check.mjs --all-variants",
     "assets": "node scripts/build-assets.mjs",

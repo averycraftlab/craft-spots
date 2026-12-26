@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Live Comments — craft-spots</title>
+  <meta name="description" content="Stacked threaded comment cards with crisp avatar pins. Animated UI spot illustration in 6 SVG-native styles. Recolor, copy, and download." />
+  <link rel="canonical" href="https://averycraftlab.github.io/craft-spots/spots/live-comments.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%232563EB%27/%3E%3Cpath d=%27M16 7l2.2 6.8L25 16l-6.8 2.2L16 25l-2.2-6.8L7 16l6.8-2.2Z%27 fill=%27%23FFF%27/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Live Comments — craft-spots" />
+  <meta property="og:description" content="Stacked threaded comment cards with crisp avatar pins. Animated UI spot illustration in 6 SVG-native styles. Recolor, copy, and download." />
+  <meta property="og:url" content="https://averycraftlab.github.io/craft-spots/spots/live-comments.html" />
+  <meta property="og:image" content="https://averycraftlab.github.io/craft-spots/spots/og/live-comments.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="../spot-page.css" />
+</head>
+<body data-spot="live-comments">
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../index.html">craft-spots</a>
+      <nav class="nav">
+        <a class="btn" href="../index.html">All 108 spots</a>
+        <a class="btn" href="../example.html">Empty-state example</a>
+        <a class="btn btn-primary" href="https://github.com/averycraftlab/craft-spots">GitHub</a>
+      </nav>
+    </header>
+    <section class="hero">
+      <div class="stage" id="stage"></div>
+      <div>
+        <p class="kicker" id="spotId">live-comments · saas-lofi-duotone</p>
+        <h1 id="spotTitle">Live Comments</h1>
+        <p class="lead" id="spotLead">Stacked threaded comment cards with crisp avatar pins.</p>
+        <p class="note" id="spotMotion">Top reply card floats softly above the thread.</p>
+        <p class="note">Team &amp; Collaboration</p>
+        <div class="row" id="styles"></div>
+        <div class="row" id="swatches"></div>
+        <div class="row" id="motionBar">
+          <button type="button" class="chip active" data-motion="hover">Hover</button>
+          <button type="button" class="chip" data-motion="always">Always on</button>
+          <button type="button" class="chip" data-motion="none">Static</button>
+          <button type="button" class="btn" id="themeBtn">Dark surface</button>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" id="copySvgBtn" type="button">Copy SVG</button>
+          <button class="btn" id="downloadSvgBtn" type="button">Download SVG</button>
+          <button class="btn" id="downloadPngBtn" type="button">Download PNG</button>
+          <button class="btn" id="copyLinkBtn" type="button">Copy page link</button>
+        </div>
+        <div class="tabs">
+          <button class="tab active" data-tab="react" type="button">React</button>
+          <button class="tab" data-tab="vue" type="button">Vue</button>
+          <button class="tab" data-tab="svelte" type="button">Svelte</button>
+          <button class="tab" data-tab="wc" type="button">Web Component</button>
+          <button class="tab" data-tab="svg" type="button">Raw SVG</button>
+        </div>
+        <pre id="snippet"></pre>
+        <div class="actions">
+          <button class="btn btn-primary" id="copySnippetBtn" type="button">Copy snippet</button>
+        </div>
+        <p class="note">Packages are not on npm yet. Install with <code>npm install github:averycraftlab/craft-spots</code>, or paste the web component snippet.</p>
+      </div>
+    </section>
+    <section class="related">
+      <h2>More in this category</h2>
+      <div class="related-grid" id="related"></div>
+    </section>
+  </div>
+  <script src="../spots-bundle.js"></script>
+  <script src="../spot-page.js"></script>
+</body>
+</html>

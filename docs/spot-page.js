@@ -1,0 +1,158 @@
+(function () {
+  const CS = window.CraftSpots;
+  const spotId = document.body.dataset.spot;
+  const spot = CS.getSpot(spotId);
+  if (!spot) {
+    document.body.innerHTML = "<main class='wrap'><p>Unknown illustration.</p><p><a href='../index.html'>Back to gallery</a></p></main>";
+    return;
+  }
+
+  const state = {
+    variant: CS.DEFAULT_VARIANT,
+    accent: "#2563EB",
+    theme: "light",
+    motion: "hover",
+    tab: "react",
+  };
+
+  const $ = (id) => document.getElementById(id);
+
+  function themeFor(variant, theme) {
+    return CS.getStyleMeta(variant).surface === "dark" ? "dark" : theme;
+  }
+
+  function currentSvg(width, height, trigger) {
+    return CS.renderSpot(spot, {
+      accent: state.accent,
+      theme: themeFor(state.variant, state.theme),
+      variant: state.variant,
+      trigger: trigger || state.motion,
+      width: width || 320,
+      height: height || 240,
+      scopeId: "page-" + spot.id + "-" + state.variant,
+    });
+  }
+
+  function pageUrl() {
+    const params = new URLSearchParams();
+    if (state.variant !== CS.DEFAULT_VARIANT) params.set("variant", state.variant);
+    if (state.accent.toLowerCase() !== "#2563eb") params.set("accent", state.accent);
+    if (state.theme === "dark") params.set("theme", "dark");
+    const q = params.toString();
+    return location.origin + location.pathname + (q ? "?" + q : "");
+  }
+
+  function writeUrl() {
+    const next = pageUrl().replace(location.origin, "");
+    history.replaceState(null, "", next);
+  }
+
+  function readUrl() {
+    const params = new URLSearchParams(location.search);
+    if (params.get("variant")) state.variant = CS.normalizeVariant(params.get("variant"));
+    const accent = params.get("accent");
+    if (accent) state.accent = accent.startsWith("#") ? accent : "#" + accent;
+    if (params.get("theme") === "dark") state.theme = "dark";
+  }
+
+  async function copyText(btn, text) {
+    await navigator.clipboard.writeText(text);
+    const orig = btn.textContent;
+    btn.textContent = "Copied";
+    setTimeout(() => { btn.textContent = orig; }, 1200);
+  }
+
+  function downloadBlob(name, blob) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    a.click();
+  }
+
+  function render() {
+    const meta = CS.getStyleMeta(state.variant);
+    const effTheme = themeFor(state.variant, state.theme);
+    document.documentElement.style.setProperty("--accent", state.accent);
+    $("stage").style.background = effTheme === "dark" ? meta.bgDark : meta.bgLight;
+    $("stage").innerHTML = currentSvg(360, 270, "always");
+    $("spotTitle").textContent = spot.name;
+    $("spotLead").textContent = spot.description;
+    $("spotMotion").textContent = spot.motionSummary || "";
+    $("spotId").textContent = spot.id + " · " + state.variant;
+    $("styles").innerHTML = CS.STYLES.map((s) =>
+      '<button type="button" class="style-btn' + (s.id === state.variant ? " active" : "") + '" data-v="' + s.id + '">' + s.name + "</button>"
+    ).join("");
+    $("styles").querySelectorAll("button").forEach((btn) => {
+      btn.onclick = () => { state.variant = btn.dataset.v; writeUrl(); render(); };
+    });
+    $("swatches").innerHTML = Object.values(CS.PALETTES).map((p) =>
+      '<button type="button" class="swatch' + (p.hex.toLowerCase() === state.accent.toLowerCase() ? " active" : "") + '" data-hex="' + p.hex + '" style="background:' + p.hex + '" title="' + p.name + '"></button>'
+    ).join("") + '<input id="accentPicker" type="color" value="' + state.accent + '" title="Accent" />';
+    $("swatches").querySelectorAll("[data-hex]").forEach((btn) => {
+      btn.onclick = () => { state.accent = btn.dataset.hex; writeUrl(); render(); };
+    });
+    $("accentPicker").oninput = (e) => { state.accent = e.target.value; writeUrl(); render(); };
+    $("themeBtn").textContent = state.theme === "dark" ? "Light surface" : "Dark surface";
+    $("motionBar").querySelectorAll("button").forEach((btn) => btn.classList.toggle("active", btn.dataset.motion === state.motion));
+    const svg = currentSvg(240, 180, state.motion);
+    $("snippet").textContent = state.tab === "svg" ? svg : CS.buildSnippet(spot, state.tab, {
+      accent: state.accent,
+      theme: "auto",
+      variant: state.variant,
+      trigger: state.motion,
+      svg,
+    });
+    document.querySelectorAll(".tab").forEach((btn) => btn.classList.toggle("active", btn.dataset.tab === state.tab));
+
+    const related = CS.spots.filter((s) => s.category === spot.category && s.id !== spot.id).slice(0, 6);
+    const relatedQuery = location.search || "";
+    const relatedBg = themeFor(state.variant, state.theme) === "dark" ? meta.bgDark : meta.bgLight;
+    const relatedFg = themeFor(state.variant, state.theme) === "dark" ? "#F8FAFC" : "#18181B";
+    $("related").innerHTML = related.map((s) => {
+      const svgRel = CS.renderSpot(s, {
+        accent: state.accent,
+        theme: themeFor(state.variant, state.theme),
+        variant: state.variant,
+        trigger: "hover",
+        width: 240,
+        height: 180,
+        scopeId: "rel-" + s.id,
+      });
+      return '<a href="./' + s.id + ".html" + relatedQuery + '" style="background:' + relatedBg + ";color:" + relatedFg + '"><div>' + svgRel + "</div><span>" + s.name + "</span></a>";
+    }).join("");
+  }
+
+  readUrl();
+  $("themeBtn").onclick = () => { state.theme = state.theme === "dark" ? "light" : "dark"; writeUrl(); render(); };
+  $("motionBar").querySelectorAll("button").forEach((btn) => {
+    btn.onclick = () => { state.motion = btn.dataset.motion; render(); };
+  });
+  document.querySelectorAll(".tab").forEach((btn) => {
+    btn.onclick = () => { state.tab = btn.dataset.tab; render(); };
+  });
+  $("copySvgBtn").onclick = (e) => copyText(e.currentTarget, currentSvg(240, 180, state.motion));
+  $("copySnippetBtn").onclick = (e) => copyText(e.currentTarget, $("snippet").textContent);
+  $("copyLinkBtn").onclick = (e) => copyText(e.currentTarget, pageUrl());
+  $("downloadSvgBtn").onclick = () => {
+    downloadBlob(spot.id + "-" + state.variant + ".svg", new Blob([currentSvg(240, 180, state.motion)], { type: "image/svg+xml;charset=utf-8" }));
+  };
+  $("downloadPngBtn").onclick = () => {
+    const svg = currentSvg(480, 360, "none");
+    const img = new Image();
+    const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml;charset=utf-8" }));
+    img.onload = () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = 480;
+      canvas.height = 360;
+      const ctx = canvas.getContext("2d");
+      const meta = CS.getStyleMeta(state.variant);
+      ctx.fillStyle = themeFor(state.variant, state.theme) === "dark" ? meta.bgDark : meta.bgLight;
+      ctx.fillRect(0, 0, 480, 360);
+      ctx.drawImage(img, 0, 0, 480, 360);
+      URL.revokeObjectURL(url);
+      canvas.toBlob((blob) => downloadBlob(spot.id + "-" + state.variant + "@2x.png", blob));
+    };
+    img.src = url;
+  };
+  render();
+})();

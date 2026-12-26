@@ -17,11 +17,7 @@
 
 </div>
 
----
-
-SaaS and AI apps keep hitting the same wall: empty inboxes, 404s, and first-run screens need a spot illustration, free packs look dated, paid packs clash from page to page, and asking a model to draw raw SVG invents a new art style every time.
-
-craft-spots ships a ready library you can paste into an empty state today, plus a deterministic engine and visual self-check skill when you need a matching illustration that is not in the set.
+Browse, recolor, copy SVG, and download a style pack at **[averycraftlab.github.io/craft-spots](https://averycraftlab.github.io/craft-spots/)**. A zero-build empty-state page is at **[averycraftlab.github.io/craft-spots/example.html](https://averycraftlab.github.io/craft-spots/example.html)**.
 
 ## Use a spot in your app
 
@@ -49,7 +45,7 @@ export function InboxEmpty() {
 No bundler? Export one SVG, or load the web component:
 
 ```bash
-npx -y github:averycraftlab/craft-spots svg empty-inbox --variant notion-ink --theme light --out empty-inbox.svg
+npx -y github:averycraftlab/craft-spots svg empty-inbox --variant notion-ink --theme light --accent "#E11D48" --out empty-inbox.svg
 ```
 
 ```html
@@ -57,7 +53,7 @@ npx -y github:averycraftlab/craft-spots svg empty-inbox --variant notion-ink --t
 <craft-spot name="empty-inbox" variant="notion-ink" accent="#2563EB" theme="auto" trigger="hover"></craft-spot>
 ```
 
-Browse, recolor, switch styles, preview the spot inside an empty-state frame, and copy a share link at **[averycraftlab.github.io/craft-spots](https://averycraftlab.github.io/craft-spots/)**.
+SaaS and AI apps keep hitting the same wall: empty inboxes, 404s, and first-run screens need a spot illustration, free packs look dated, paid packs clash from page to page, and asking a model to draw raw SVG invents a new art style every time. craft-spots ships a ready library you can paste into an empty state today, plus a deterministic engine and visual self-check skill when you need a matching illustration that is not in the set.
 
 ### Vue 3
 
@@ -89,19 +85,21 @@ npx -y github:averycraftlab/craft-spots search 收件箱
 npx -y github:averycraftlab/craft-spots svg error-404 --variant linear-micro-ui --theme dark
 ```
 
-### Static SVGs
+### Download and recolor
 
-All 108 illustrations ship as static SVG in light and dark for every style:
+Copy or download a recolored SVG from the [gallery](https://averycraftlab.github.io/craft-spots/), or grab a full style pack (108 spots × light and dark):
 
-```text
-packages/static/saas-lofi-duotone/light/empty-inbox.svg
-packages/static/notion-ink/dark/empty-inbox.svg
-```
+- [SaaS Lo-Fi Duotone](https://averycraftlab.github.io/craft-spots/downloads/craft-spots-saas-lofi-duotone.zip)
+- [Notion Ink](https://averycraftlab.github.io/craft-spots/downloads/craft-spots-notion-ink.zip)
+- [Linear Micro-UI](https://averycraftlab.github.io/craft-spots/downloads/craft-spots-linear-micro-ui.zip)
+- [Isometric Vector](https://averycraftlab.github.io/craft-spots/downloads/craft-spots-isometric-vector.zip)
+- [Anthropic Warm](https://averycraftlab.github.io/craft-spots/downloads/craft-spots-anthropic-warm.zip)
+- [Monochrome Glass](https://averycraftlab.github.io/craft-spots/downloads/craft-spots-monochrome-glass.zip)
 
-Re-export with your brand color:
+The same files also live in [`packages/static/`](packages/static/). Pass `--accent` to recolor a single export:
 
 ```bash
-node scripts/export.mjs --all-variants --accent "#2563EB"
+npx -y github:averycraftlab/craft-spots svg empty-inbox --variant linear-micro-ui --theme dark --accent "#22C55E" --out empty-inbox.svg
 ```
 
 ---

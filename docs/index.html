@@ -51,7 +51,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 18px 0;
+      padding: 12px 0;
       border-bottom: 1px solid var(--border);
     }
     .brand {
@@ -99,7 +99,7 @@
 
     /* Hero */
     .hero {
-      padding: 46px 0 32px;
+      padding: 10px 0 8px;
       text-align: center;
     }
     .hero-badge {
@@ -112,26 +112,26 @@
       color: var(--accent);
       font-size: 12px;
       font-weight: 600;
-      margin-bottom: 16px;
+      margin-bottom: 8px;
     }
     .hero h1 {
-      margin: 0 auto 12px;
+      margin: 0 auto 8px;
       max-width: 780px;
-      font-size: clamp(28px, 4.2vw, 46px);
+      font-size: clamp(22px, 3vw, 30px);
       line-height: 1.1;
       letter-spacing: -0.03em;
       font-weight: 800;
     }
     .hero p {
-      margin: 0 auto 24px;
+      margin: 0 auto 10px;
       max-width: 640px;
       color: var(--text-muted);
-      font-size: 16px;
-      line-height: 1.55;
+      font-size: 14px;
+      line-height: 1.45;
     }
     .hero-cta { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
     .install-bar {
-      margin: 22px auto 0;
+      margin: 8px auto 0;
       max-width: 720px;
       display: flex;
       gap: 8px;
@@ -202,7 +202,7 @@
       -webkit-backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
-      padding: 12px 0;
+      padding: 8px 0;
     }
     .controls-row {
       display: flex;
@@ -281,7 +281,7 @@
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding: 16px 0 8px;
+      padding: 10px 0 6px;
       scrollbar-width: none;
     }
     .categories::-webkit-scrollbar { display: none; }
@@ -308,9 +308,21 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 8px 0 16px;
+      gap: 12px;
+      padding: 4px 0 10px;
       font-size: 13px;
       color: var(--text-muted);
+    }
+    @media (max-width: 720px) {
+      .results-meta { flex-direction: column; align-items: flex-start; }
+      .spot-actions { opacity: 1; }
+      .hero-badge, .hero p, #ctaExample, #ctaSkill, #hintLabel { display: none; }
+      .hero h1 { font-size: 22px; }
+      .topbar { padding: 10px 0; }
+      .nav-actions .btn { padding: 6px 10px; }
+      .install-bar { flex-wrap: nowrap; }
+      .install-bar code { flex: 1 1 auto; font-size: 11px; padding: 8px 10px; }
+      .hero-cta { margin-bottom: 0; }
     }
 
     /* Grid */
@@ -340,7 +352,8 @@
       box-shadow: var(--shadow);
     }
     .spot-stage {
-      aspect-ratio: 4 / 3;
+      position: relative;
+      height: 200px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -348,6 +361,31 @@
       background: var(--bg-subtle);
     }
     .spot-stage svg { width: 100%; height: 100%; max-width: 240px; max-height: 180px; }
+    .spot-actions {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      display: flex;
+      gap: 6px;
+      opacity: 0;
+      transition: opacity 0.14s ease;
+    }
+    .spot-card { position: relative; }
+    .spot-card:hover .spot-actions,
+    .spot-card:focus-within .spot-actions { opacity: 1; }
+    @media (hover: none), (pointer: coarse) {
+      .spot-actions { opacity: 1; }
+    }
+    .spot-actions button {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
     .spot-meta {
       padding: 11px 14px;
       border-top: 1px solid var(--border);
@@ -515,10 +553,10 @@
     <section class="hero">
       <div class="hero-badge" id="heroBadge">✦ 108 Spots × 6 Big-Tech Styles = 648 Animated Illustrations · MIT</div>
       <h1 id="heroTitle">Consistent animated UI spot illustrations — plus the Agent Skill that draws more.</h1>
-      <p id="heroSub">Empty states, AI agents, errors, onboarding &amp; feature spots with single-accent light/dark adaptation, semantic micro-motion, and headless-Chrome quantitative visual QA.</p>
+      <p id="heroSub">Empty states, errors, onboarding, and feature spots in 6 SVG-native styles. Recolor, copy, or download.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#gallery" id="ctaBrowse">Browse 108 Spots</a>
-        <a class="btn" href="#use" id="ctaUse">Use in your app</a>
+        <a class="btn" href="./example.html" id="ctaExample">Open empty-state example</a>
         <a class="btn" href="#install-skill" id="ctaSkill">Add to Claude Code / Codex / Cursor</a>
       </div>
       <div class="install-bar">
@@ -526,6 +564,44 @@
         <button class="btn" id="copyInstallBtn" type="button">Copy install</button>
       </div>
     </section>
+  </div>
+
+  <div class="controls-wrap" id="gallery">
+    <div class="container">
+      <div class="controls-row">
+        <div class="search-box">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="searchInput" type="search" placeholder="Search 108 spots" />
+        </div>
+        <div class="control-group">
+          <div class="segmented" id="styleBar" title="Illustration Style" style="flex-wrap:wrap">
+            <button type="button" data-style="saas-lofi-duotone" class="active">SaaS Lo-Fi</button>
+            <button type="button" data-style="notion-ink">Notion Ink</button>
+            <button type="button" data-style="linear-micro-ui">Linear Dark</button>
+            <button type="button" data-style="isometric-vector">Isometric</button>
+            <button type="button" data-style="anthropic-warm">Anthropic Warm</button>
+            <button type="button" data-style="monochrome-glass">Mono Glass</button>
+          </div>
+          <div class="swatches" id="swatchBar" title="Brand Accent Color"></div>
+          <div class="segmented" id="motionBar">
+            <button type="button" data-motion="hover" class="active">Hover</button>
+            <button type="button" data-motion="always">Always On</button>
+            <button type="button" data-motion="none">Static</button>
+          </div>
+          <a class="btn" id="downloadPackBtn" href="./downloads/craft-spots-saas-lofi-duotone.zip" download>Download this style</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <div class="categories" id="categoryBar"></div>
+    <div class="results-meta">
+      <span id="countLabel">Showing 108 illustrations</span>
+      <span id="hintLabel">Copy or download the SVG from a card. Click to compare styles and copy framework snippets.</span>
+    </div>
+    <div class="grid" id="spotGrid"></div>
+
     <section class="use-preview" id="use">
       <div class="app-frame" id="heroAppFrame">
         <div class="app-frame-bar"><span class="app-dot"></span><span class="app-dot"></span><span class="app-dot"></span><span id="heroAppTitle">Inbox</span></div>
@@ -546,42 +622,6 @@ import { EmptyInbox } from "craft-spots/react";
 &lt;EmptyInbox accent="#2563EB" variant="saas-lofi-duotone" theme="auto" /&gt;</pre>
       </div>
     </section>
-  </div>
-
-  <div class="controls-wrap" id="gallery">
-    <div class="container">
-      <div class="controls-row">
-        <div class="search-box">
-          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input id="searchInput" type="search" placeholder="Search 108 spots (e.g. empty, AI, 404, 收件箱)..." />
-        </div>
-        <div class="control-group">
-          <div class="segmented" id="styleBar" title="Illustration Style" style="flex-wrap:wrap">
-            <button type="button" data-style="saas-lofi-duotone" class="active">SaaS Lo-Fi</button>
-            <button type="button" data-style="notion-ink">Notion Ink</button>
-            <button type="button" data-style="linear-micro-ui">Linear Dark</button>
-            <button type="button" data-style="isometric-vector">Isometric</button>
-            <button type="button" data-style="anthropic-warm">Anthropic Warm</button>
-            <button type="button" data-style="monochrome-glass">Mono Glass</button>
-          </div>
-          <div class="swatches" id="swatchBar" title="Brand Accent Color"></div>
-          <div class="segmented" id="motionBar">
-            <button type="button" data-motion="hover" class="active">Hover</button>
-            <button type="button" data-motion="always">Always On</button>
-            <button type="button" data-motion="none">Static</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <main class="container">
-    <div class="categories" id="categoryBar"></div>
-    <div class="results-meta">
-      <span id="countLabel">Showing 108 illustrations</span>
-      <span id="hintLabel">Click any card to copy React / Vue / Svelte / SVG / Agent Prompt</span>
-    </div>
-    <div class="grid" id="spotGrid"></div>
 
     <section class="skill-banner" id="install-skill">
       <h3 id="skillTitle">Teach your AI agent to draw matching illustrations</h3>
@@ -671,17 +711,21 @@ import { EmptyInbox } from "craft-spots/react";
         en: {
           badge: "✦ 108 Spots × 6 Big-Tech Styles = 648 Animated Illustrations · MIT",
           title: "Consistent animated UI spot illustrations — plus the Agent Skill that draws more.",
-          sub: "Empty states, AI agents, errors, onboarding & feature spots in 6 SVG-native big-tech styles (Atlassian, Notion, Linear, Stripe, Anthropic, Apple VisionOS) with headless-Chrome quantitative visual QA.",
+          sub: "Empty states, errors, onboarding, and feature spots in 6 SVG-native styles. Recolor, copy, or download.",
           browse: "Browse 108 Spots",
+          exampleCta: "Open empty-state example",
           skillCta: "Add to Claude Code / Codex / Cursor",
+          downloadPack: "Download this style",
+          copySvg: "Copy SVG",
+          downloadSvg: "SVG",
           useCta: "Use in your app",
           copyInstall: "Copy install",
           copyLink: "Copy share link",
           useTitle: "Drop a spot into a real empty state",
           useDesc: "Pick a style, recolor it to your brand, then paste the snippet. Packages are not on npm yet — install from GitHub, or copy the SVG. Deep links keep the current spot, style, and accent so you can share a specific illustration.",
-          searchPh: "Search 108 spots (e.g. empty, AI, 404, 收件箱)...",
+          searchPh: "Search 108 spots",
           allCat: "All",
-          hint: "Click any card to compare all 6 styles & copy React / Vue / Svelte / SVG / Agent Prompt",
+          hint: "Copy or download the SVG from a card. Click to compare styles and copy framework snippets.",
           skillTitle: "Teach your AI agent to draw matching illustrations",
           skillDesc: "Run this command in your project to install the craft-spots skill for Claude Code, Codex, Cursor, and other agents. It copies the engine, design grammar, and headless-Chrome visual self-check. Restart the agent after install.",
           copySkill: "Copy Install Command",
@@ -690,17 +734,21 @@ import { EmptyInbox } from "craft-spots/react";
         zh: {
           badge: "✦ 108 张插画 × 6 套大厂风格 = 648 款动态场景插画 · MIT 协议",
           title: "风格严丝合缝的动态 UI 场景插画库 — 附带视觉自检 Agent Skill",
-          sub: "覆盖空状态、AI 智能体、搜索、报错、团队协作与开发者工具；原生支持 6 套国际大厂纯 SVG 画风与无头 Chrome 量化自检。",
+          sub: "空状态、报错、引导和功能插画，6 套纯 SVG 画风。可换色、复制或下载。",
           browse: "浏览全部 108 张插画",
+          exampleCta: "打开空状态示例",
           skillCta: "接入 Claude Code / Codex / Cursor",
+          downloadPack: "下载当前画风",
+          copySvg: "复制 SVG",
+          downloadSvg: "SVG",
           useCta: "接入到你的应用",
           copyInstall: "复制安装命令",
           copyLink: "复制分享链接",
           useTitle: "把插画放进真实的空状态里",
           useDesc: "选画风、换成品牌色，再粘贴代码。目前尚未发布到 npm，请从 GitHub 安装，或直接复制 SVG。链接会记住当前插画、画风和主色，方便发给同事。",
-          searchPh: "搜索 108 张插画（如 空状态、AI、404、webhook）...",
+          searchPh: "搜索 108 张插画",
           allCat: "全部",
-          hint: "点击任意卡片，对比全部 6 套大厂画风并一键复制代码或 Agent 提示词",
+          hint: "在卡片上复制或下载 SVG。点击可对比画风并复制框架代码。",
           skillTitle: "让你的 AI 编程助手照着同一画风继续画",
           skillDesc: "在项目里运行下面这条命令，即可为 Claude Code、Codex、Cursor 等智能体安装 craft-spots Skill。它会复制渲染引擎、画风规则和无头 Chrome 视觉自检。安装后请重启智能体。",
           copySkill: "复制安装命令",
@@ -819,6 +867,7 @@ import { EmptyInbox } from "craft-spots/react";
               height: 180,
             });
             const label = state.lang === "zh" ? s.nameZh : s.name;
+            const t = i18n[state.lang];
             return (
               '<article class="spot-card" data-id="' +
               s.id +
@@ -827,7 +876,10 @@ import { EmptyInbox } from "craft-spots/react";
               stageBg +
               '">' +
               svg +
-              "</div>" +
+              '<div class="spot-actions">' +
+              '<button type="button" data-copy="' + s.id + '">' + t.copySvg + "</button>" +
+              '<button type="button" data-dl="' + s.id + '">' + t.downloadSvg + "</button>" +
+              "</div></div>" +
               '<div class="spot-meta"><span class="spot-title">' +
               label +
               '</span><span class="spot-id">' +
@@ -837,6 +889,17 @@ import { EmptyInbox } from "craft-spots/react";
             );
           })
           .join("");
+
+        function currentSvg(id) {
+          return CS.renderSpot(CS.getSpot(id), {
+            accent: state.accent,
+            theme: getEffectiveTheme(state.variant, state.theme),
+            variant: state.variant,
+            trigger: state.motion,
+            width: 240,
+            height: 180,
+          });
+        }
 
         grid.querySelectorAll(".spot-card").forEach((el) => {
           el.onclick = () => {
@@ -848,6 +911,30 @@ import { EmptyInbox } from "craft-spots/react";
             $("modalBackdrop").classList.add("open");
           };
         });
+        grid.querySelectorAll("[data-copy]").forEach((btn) => {
+          btn.onclick = async (e) => {
+            e.stopPropagation();
+            await navigator.clipboard.writeText(currentSvg(btn.dataset.copy));
+            const orig = btn.textContent;
+            btn.textContent = "Copied";
+            setTimeout(() => (btn.textContent = orig), 1200);
+          };
+        });
+        grid.querySelectorAll("[data-dl]").forEach((btn) => {
+          btn.onclick = (e) => {
+            e.stopPropagation();
+            const svg = currentSvg(btn.dataset.dl);
+            const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = btn.dataset.dl + "-" + state.variant + ".svg";
+            a.click();
+          };
+        });
+      }
+
+      function syncPackLink() {
+        $("downloadPackBtn").href = "./downloads/craft-spots-" + state.variant + ".zip";
       }
 
       function getSnippet(spot, tab) {
@@ -930,6 +1017,7 @@ import { EmptyInbox } from "craft-spots/react";
             $("styleBar").querySelectorAll("button").forEach((b) => b.classList.toggle("active", b.dataset.style === state.variant));
             renderGrid();
             renderHeroPreview();
+            syncPackLink();
             writeUrl();
             renderModal();
           };
@@ -950,8 +1038,9 @@ import { EmptyInbox } from "craft-spots/react";
         $("heroTitle").textContent = t.title;
         $("heroSub").textContent = t.sub;
         $("ctaBrowse").textContent = t.browse;
+        $("ctaExample").textContent = t.exampleCta;
         $("ctaSkill").textContent = t.skillCta;
-        $("ctaUse").textContent = t.useCta;
+        $("downloadPackBtn").textContent = t.downloadPack;
         $("copyInstallBtn").textContent = t.copyInstall;
         $("copyLinkBtn").textContent = t.copyLink;
         $("useTitle").textContent = t.useTitle;
@@ -1042,6 +1131,7 @@ import { EmptyInbox } from "craft-spots/react";
           $("styleBar").querySelectorAll("button").forEach((b) => b.classList.toggle("active", b === btn));
           renderGrid();
           renderHeroPreview();
+          syncPackLink();
           writeUrl();
           if (state.activeSpot) {
             state.modalTheme = getEffectiveTheme(state.variant, state.modalTheme);
@@ -1184,10 +1274,12 @@ import { EmptyInbox } from "craft-spots/react";
 
       readUrl();
       applyRootAccent();
+      applyLanguage();
       renderSwatches();
       renderCategories();
       renderGrid();
       renderHeroPreview();
+      syncPackLink();
       if (state.activeSpot) {
         renderModal();
         $("modalBackdrop").classList.add("open");

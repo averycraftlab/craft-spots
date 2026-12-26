@@ -185,6 +185,23 @@ test("public docs avoid internal review notes and stale library counts", () => {
   assert.equal(/Copy Install Prompt/.test(gallery), false);
   assert.equal(/Paste this prompt into Claude Code/.test(gallery), false);
   assert.equal(/复制安装提示词/.test(gallery), false);
+  assert.match(gallery, /Download this style/);
+  assert.match(gallery, /pointer: coarse/);
+  assert.match(gallery, /data-copy=/);
+  assert.ok(fs.existsSync(path.join(ROOT, "docs/example.html")));
+  const example = fs.readFileSync(path.join(ROOT, "docs/example.html"), "utf8");
+  assert.match(example, /spots-bundle\.js/);
+  assert.match(example, /empty-inbox/);
+  assert.match(example, /Copy web component snippet/);
+  assert.match(example, /Copy React snippet/);
+  assert.match(example, /cdn\.jsdelivr\.net\/gh\/averycraftlab\/craft-spots@main\/packages\/core\/web-component\.js/);
+  assert.match(readme, /craft-spots-saas-lofi-duotone\.zip/);
+  assert.match(readme, /--accent "#22C55E"/);
+  for (const v of EXPECTED_VARIANTS) {
+    const zipPath = path.join(ROOT, "docs/downloads", `craft-spots-${v}.zip`);
+    assert.ok(fs.existsSync(zipPath), `missing style pack ${v}`);
+    assert.ok(fs.statSync(zipPath).size > 10000, `style pack ${v} is too small`);
+  }
 });
 
 test("package exports and CLI can render a spot from GitHub-install paths", async () => {

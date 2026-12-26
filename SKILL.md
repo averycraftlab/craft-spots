@@ -55,7 +55,7 @@ Prefer an existing spot from `src/illustrations/` before drawing a new one. When
    ```bash
    node scripts/check.mjs --all-variants --only <new-spot-id> --with ai-thinking,empty-inbox
    ```
-5. **Visual & Silhouette Check**: Inspect `check-out/findings.md`, `check-out/sheet-light.png`, and `check-out/sheet-dark.png`. Fix every clipping, balance, contrast, or motion issue until **100% PASS** across all 6 styles with 0 errors.
+5. **Visual & Silhouette Check**: Inspect `check-out/findings.md`, `check-out/sheet-light.png`, and `check-out/sheet-dark.png`. Fix every clipping, balance, contrast, or motion issue until **100% PASS** across all 6 styles with 0 errors. The contributor comparison sheet is `assets/skill-blind.png`.
 6. Rebuild multi-framework packages, static SVGs, and verify tests:
    ```bash
    npm run verify:all

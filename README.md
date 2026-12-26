@@ -153,9 +153,9 @@ Or paste this into your coding agent:
 
 > Install the `craft-spots` agent skill from `https://github.com/averycraftlab/craft-spots` (`SKILL.md` + `PROMPT.md` + `scripts/check.mjs`). Whenever I ask for an empty state, onboarding, or feature spot illustration, follow `PROMPT.md`, compose it with `src/primitives.js`, and verify it across all 6 styles with `node scripts/check.mjs --all-variants --only <new-id> --with ai-thinking,empty-inbox` until 100% pass.
 
-These 6 spots were drawn in a fresh pass from `SKILL.md` and `PROMPT.md`, then checked against reference spots (**648/648 pass**, **108/108 unique**):
+The same skill keeps a new drawing inside a real empty state, in the approved styles:
 
-![Agent Skill blind-test comparison](assets/skill-blind.png)
+![Empty Inbox sitting in a product empty state, with spots in the six approved styles](docs/og.png)
 
 ![Light and Dark mode comparison](assets/hero-dark-light.png)
 

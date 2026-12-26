@@ -117,6 +117,10 @@ git clone https://github.com/averycraftlab/craft-spots.git ~/.agents/skills/craf
 
 > 请从 `https://github.com/averycraftlab/craft-spots` 加载 `craft-spots` Agent Skill（`SKILL.md` + `PROMPT.md` + `scripts/check.mjs`）。以后我需要空状态、新手引导或功能场景插画时，请严格按 `PROMPT.md` 的几何与色彩规范，使用 `src/primitives.js` 组合绘制，并运行 `node scripts/check.mjs --all-variants --only <新插画id> --with ai-thinking,empty-inbox` 直到 6 套画风 100% 通过。
 
+同一套 Skill 画出来的插画，会落在真实空状态里，并保持这 6 套已定画风：
+
+![空收件箱放进产品空状态，旁边是 6 套已定画风的插画](docs/og.png)
+
 ---
 
 ## 开源协议

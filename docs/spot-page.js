@@ -13,6 +13,7 @@
     theme: "light",
     motion: "hover",
     tab: "react",
+    lang: "en",
   };
 
   const $ = (id) => document.getElementById(id);
@@ -38,6 +39,7 @@
     if (state.variant !== CS.DEFAULT_VARIANT) params.set("variant", state.variant);
     if (state.accent.toLowerCase() !== "#2563eb") params.set("accent", state.accent);
     if (state.theme === "dark") params.set("theme", "dark");
+    if (state.lang === "zh") params.set("lang", "zh");
     const q = params.toString();
     return location.origin + location.pathname + (q ? "?" + q : "");
   }
@@ -53,6 +55,7 @@
     const accent = params.get("accent");
     if (accent) state.accent = accent.startsWith("#") ? accent : "#" + accent;
     if (params.get("theme") === "dark") state.theme = "dark";
+    if (params.get("lang") === "zh") state.lang = "zh";
   }
 
   async function copyText(btn, text) {
@@ -75,9 +78,14 @@
     document.documentElement.style.setProperty("--accent", state.accent);
     $("stage").style.background = effTheme === "dark" ? meta.bgDark : meta.bgLight;
     $("stage").innerHTML = currentSvg(360, 270, "always");
-    $("spotTitle").textContent = spot.name;
+    const copy = CS.getEmptyCopy(spot, state.lang) || {};
+    $("spotTitle").textContent = state.lang === "zh" ? (spot.nameZh || spot.name) : spot.name;
+    if ($("spotEmptyTitle")) $("spotEmptyTitle").textContent = copy.title || spot.name;
+    if ($("spotEmptyBody")) $("spotEmptyBody").textContent = copy.body || "";
     $("spotLead").textContent = spot.description;
     $("spotMotion").textContent = spot.motionSummary || "";
+    if ($("langBtn")) $("langBtn").textContent = state.lang === "zh" ? "EN" : "中文";
+    document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
     $("spotId").textContent = spot.id + " · " + state.variant;
     if ($("tryPlaygroundBtn")) {
       const params = new URLSearchParams();
@@ -141,6 +149,13 @@
 
   readUrl();
   $("themeBtn").onclick = () => { state.theme = state.theme === "dark" ? "light" : "dark"; writeUrl(); render(); };
+  if ($("langBtn")) {
+    $("langBtn").onclick = () => {
+      state.lang = state.lang === "zh" ? "en" : "zh";
+      writeUrl();
+      render();
+    };
+  }
   $("motionBar").querySelectorAll("button").forEach((btn) => {
     btn.onclick = () => { state.motion = btn.dataset.motion; render(); };
   });

@@ -203,6 +203,13 @@ test("public docs avoid internal review notes and stale library counts", () => {
   assert.match(gallery, /Open page/);
   assert.match(gallery, /playground\.html/);
   assert.match(readme, /playground\.html/);
+  assert.match(readme, /docs\/og\.png/);
+  assert.doesNotMatch(readme, /assets\/skill-blind\.png/);
+  const readmeZh = fs.readFileSync(path.join(ROOT, "README.zh-CN.md"), "utf8");
+  assert.match(readmeZh, /docs\/og\.png/);
+  assert.doesNotMatch(readmeZh, /skill-blind\.png/);
+  const skill = fs.readFileSync(path.join(ROOT, "SKILL.md"), "utf8");
+  assert.match(skill, /assets\/skill-blind\.png/);
   for (const v of EXPECTED_VARIANTS) {
     const zipPath = path.join(ROOT, "docs/downloads", `craft-spots-${v}.zip`);
     assert.ok(fs.existsSync(zipPath), `missing style pack ${v}`);
@@ -222,6 +229,10 @@ test("each spot has a shareable page with copy-paste metadata", () => {
     assert.match(html, /Copy SVG/);
     assert.match(html, /Copy snippet/);
     assert.match(html, /spot-page\.js/);
+    assert.match(html, /id="spotEmptyTitle"/);
+    assert.match(html, /id="spotEmptyBody"/);
+    assert.match(html, new RegExp(spot.emptyCopy.title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+    assert.match(html, /id="spotLead"/);
     assert.ok(sitemap.includes(`/spots/${spot.id}.html`), `sitemap missing ${spot.id}`);
     const og = path.join(ROOT, "docs/spots/og", `${spot.id}.png`);
     assert.ok(fs.existsSync(og), `missing OG image ${spot.id}`);
@@ -240,10 +251,25 @@ test("empty-state playground can place any spot and copy a runnable HTML page", 
   assert.match(js, /craft-spot/);
   assert.match(js, /searchSpots/);
   assert.match(js, /getEmptyCopy/);
+  assert.match(js, /spot-thumb/);
+  assert.match(js, /ArrowDown/);
   assert.doesNotMatch(js, /body: spot\.description/);
   assert.ok(fs.existsSync(path.join(ROOT, "docs/playground.css")));
   const sitemap = fs.readFileSync(path.join(ROOT, "docs/sitemap.xml"), "utf8");
   assert.match(sitemap, /playground\.html/);
+});
+
+test("repository social preview candidate is a 1280x640 PNG under 1 MB", () => {
+  const preview = path.join(ROOT, "assets/social-preview.png");
+  assert.ok(fs.existsSync(preview), "missing assets/social-preview.png");
+  const buf = fs.readFileSync(preview);
+  assert.ok(buf.length < 1024 * 1024, "social preview must stay under 1 MB");
+  assert.equal(buf[0], 0x89);
+  assert.equal(buf.toString("ascii", 1, 4), "PNG");
+  const width = buf.readUInt32BE(16);
+  const height = buf.readUInt32BE(20);
+  assert.equal(width, 1280);
+  assert.equal(height, 640);
 });
 
 test("gallery, playground, and example pages expose a shareable Open Graph preview", () => {

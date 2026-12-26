@@ -174,17 +174,37 @@
       const selected = CS.getSpot(state.spotId);
       if (selected) matches.unshift(selected);
     }
-    $("spotResults").innerHTML = matches.map((spot) =>
-      '<button type="button" class="' + (spot.id === state.spotId ? "active" : "") + '" data-id="' + spot.id + '">' + spot.name + " · " + spot.id + "</button>"
-    ).join("") || "<p class='note'>No matching spots.</p>";
+    $("spotResults").innerHTML = matches.map((spot) => {
+      const svg = CS.renderSpot(spot, {
+        accent: state.accent,
+        theme: themeFor(state.variant, state.theme),
+        variant: state.variant,
+        trigger: "none",
+        width: 56,
+        height: 42,
+        scopeId: "pick-" + spot.id + "-" + state.variant,
+      });
+      return '<button type="button" role="option" aria-label="' + escapeHtml(spot.name) + '" aria-selected="' + (spot.id === state.spotId ? "true" : "false") + '" class="' + (spot.id === state.spotId ? "active" : "") + '" data-id="' + spot.id + '"><span class="spot-thumb" aria-hidden="true">' + svg + '</span><span class="spot-label"><strong>' + escapeHtml(spot.name) + '</strong><span>' + escapeHtml(spot.id) + "</span></span></button>";
+    }).join("") || "<p class='note'>No matching spots.</p>";
     $("spotResults").querySelectorAll("button").forEach((btn) => {
-      btn.onclick = () => {
-        state.spotId = btn.dataset.id;
-        applyDefaults(currentSpot());
-        writeUrl();
-        render();
-      };
+      btn.onclick = () => selectSpot(btn.dataset.id);
     });
+  }
+
+  function selectSpot(id) {
+    if (!CS.getSpot(id)) return;
+    state.spotId = id;
+    applyDefaults(currentSpot());
+    writeUrl();
+    render();
+  }
+
+  function moveResultFocus(delta) {
+    const buttons = [...$("spotResults").querySelectorAll("button")];
+    if (!buttons.length) return;
+    const current = buttons.findIndex((btn) => btn === document.activeElement);
+    const next = current < 0 ? (delta > 0 ? 0 : buttons.length - 1) : Math.max(0, Math.min(buttons.length - 1, current + delta));
+    buttons[next].focus();
   }
 
   function render() {
@@ -223,6 +243,22 @@
 
   readUrl();
   $("searchInput").oninput = (e) => { state.query = e.target.value; renderResults(); };
+  $("searchInput").onkeydown = (e) => {
+    if (e.key === "ArrowDown") { e.preventDefault(); moveResultFocus(1); }
+    if (e.key === "ArrowUp") { e.preventDefault(); moveResultFocus(-1); }
+    if (e.key === "Enter") {
+      const first = $("spotResults").querySelector("button");
+      if (first) { e.preventDefault(); selectSpot(first.dataset.id); }
+    }
+  };
+  $("spotResults").onkeydown = (e) => {
+    if (e.key === "ArrowDown") { e.preventDefault(); moveResultFocus(1); }
+    if (e.key === "ArrowUp") { e.preventDefault(); moveResultFocus(-1); }
+    if (e.key === "Enter" && e.target.dataset && e.target.dataset.id) {
+      e.preventDefault();
+      selectSpot(e.target.dataset.id);
+    }
+  };
   function markCustomCopy() {
     const defaults = defaultsFor(currentSpot());
     state.customCopy = state.heading !== defaults.heading || state.body !== defaults.body || state.cta !== defaults.cta;

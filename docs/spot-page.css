@@ -61,7 +61,9 @@ header {
 .stage svg { width: min(100%, 360px); height: auto; }
 .kicker { color: var(--muted); font-size: 13px; margin: 0 0 8px; }
 h1 { margin: 0 0 8px; font-size: 32px; letter-spacing: -0.03em; }
-.lead { margin: 0 0 16px; color: var(--muted); line-height: 1.55; }
+.lead { margin: 0 0 8px; color: var(--text); line-height: 1.55; font-size: 18px; font-weight: 650; }
+.empty-body { margin: 0 0 12px; color: var(--muted); line-height: 1.55; }
+.catalog { margin: 0 0 16px; color: var(--muted); line-height: 1.55; font-size: 13px; }
 .row { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 12px; }
 .chip, .style-btn {
   border: 1px solid var(--border);

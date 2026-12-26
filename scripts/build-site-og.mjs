@@ -97,9 +97,17 @@ const html = `<!doctype html><html><head><meta charset="utf-8"/><style>
   <div class="grid">${cards}</div>
 </body></html>`;
 
+const SOCIAL = path.join(ROOT, "assets", "social-preview.png");
 const browser = await chromium.launch({ executablePath: findChrome(), headless: true });
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
 await page.setContent(html, { waitUntil: "load" });
 await page.screenshot({ path: OUT, type: "png" });
+await page.close();
+
+const social = await browser.newPage({ viewport: { width: 1280, height: 640 }, deviceScaleFactor: 1 });
+await social.setContent(html.replace("width:1200px;height:630px", "width:1280px;height:640px"), { waitUntil: "load" });
+await social.screenshot({ path: SOCIAL, type: "png" });
+await social.close();
 await browser.close();
 console.log(`Wrote ${OUT}`);
+console.log(`Wrote ${SOCIAL}`);

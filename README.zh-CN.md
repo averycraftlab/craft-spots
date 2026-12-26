@@ -60,7 +60,7 @@ npx -y github:averycraftlab/craft-spots svg empty-inbox --variant notion-ink --t
 
 ## 同一张插画，6 套纯 SVG 画风
 
-全部 **108 张**插画都通过 `variant` 切换。这 6 套是 2026-12-25 确认保留的画风：
+全部 **108 张**插画都通过 `variant` 切换。当前完整画风就是下面这 6 套：
 
 ![craft-spots 6 套画风对比展示](docs/assets/style-showcase.png)
 
@@ -76,6 +76,14 @@ npx -y github:averycraftlab/craft-spots svg empty-inbox --variant notion-ink --t
 ---
 
 ## 用 Agent Skill 补画同风格插画
+
+```bash
+npx skills add averycraftlab/craft-spots
+```
+
+这条命令会把 `SKILL.md`、`PROMPT.md`、渲染引擎和视觉自检复制到智能体的 skills 目录。安装后请重启智能体。
+
+如果更想手动克隆：
 
 **Claude Code**
 

@@ -10,6 +10,12 @@ You are adding or customizing animated UI spot illustrations in the **craft-spot
 Install once, then restart the agent:
 
 ```bash
+npx skills add averycraftlab/craft-spots
+```
+
+Manual clone, if you do not want the `skills` CLI:
+
+```bash
 # Claude Code
 git clone https://github.com/averycraftlab/craft-spots.git ~/.claude/skills/craft-spots
 # Codex

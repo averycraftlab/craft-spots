@@ -159,6 +159,34 @@ test("gallery snippets for every framework tab are copy-paste valid", () => {
   assert.equal(brokenCheck.ok, false, "clipped React snippet must fail validation");
 });
 
+test("public docs avoid internal review notes and stale library counts", () => {
+  const files = ["README.md", "README.zh-CN.md", "SKILL.md", "PROMPT.md", "docs/index.html", "package.json"];
+  const banned = [
+    /Wei approved/i,
+    /2026-12-25/,
+    /4 switchable studio styles/i,
+    /102 spots/i,
+    /102 open-source/i,
+    /确认保留的画风/,
+  ];
+  for (const rel of files) {
+    const text = fs.readFileSync(path.join(ROOT, rel), "utf8");
+    for (const pattern of banned) {
+      assert.equal(pattern.test(text), false, `${rel} still contains ${pattern}`);
+    }
+  }
+  const readme = fs.readFileSync(path.join(ROOT, "README.md"), "utf8");
+  assert.match(readme, /npx skills add averycraftlab\/craft-spots/);
+  assert.match(readme, /108 illustrations/);
+  const gallery = fs.readFileSync(path.join(ROOT, "docs/index.html"), "utf8");
+  assert.match(gallery, /npx skills add averycraftlab\/craft-spots/);
+  assert.match(gallery, /Copy Install Command/);
+  assert.match(gallery, /复制安装命令/);
+  assert.equal(/Copy Install Prompt/.test(gallery), false);
+  assert.equal(/Paste this prompt into Claude Code/.test(gallery), false);
+  assert.equal(/复制安装提示词/.test(gallery), false);
+});
+
 test("package exports and CLI can render a spot from GitHub-install paths", async () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
   assert.equal(pkg.bin["craft-spots"], "./bin/craft-spots.mjs");

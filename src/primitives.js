@@ -1,7 +1,7 @@
 /**
  * craft-spots — Editorial Layered Spot Primitives
  * Every primitive follows the 240x180 grid, 2px primary / 1.5px detail stroke grammar,
- * and single-accent CSS token palette so all 102 spots feel drawn by one senior illustrator.
+ * and single-accent CSS token palette so all 108 spots feel drawn by one senior illustrator.
  */
 
 /**

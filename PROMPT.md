@@ -1,4 +1,4 @@
-# craft-spots Visual Design Grammar (Hard Rules — v0.3.0)
+# craft-spots Visual Design Grammar (Hard Rules — v0.4.0)
 
 Every illustration in `craft-spots` MUST obey these rules so any AI agent or designer produces pure SVG-native artwork that renders cleanly across all **6 big-tech styles** (`saas-lofi-duotone`, `notion-ink`, `linear-micro-ui`, `isometric-vector`, `anthropic-warm`, `monochrome-glass`).
 
@@ -15,7 +15,7 @@ Every illustration in `craft-spots` MUST obey these rules so any AI agent or des
 4. **Editorial Accents**: 1–2 small `sparkle()` or `plus()` accents to create polish without clutter.
 
 ## 3. Stroke & Corner Grammar
-- **Primary outlines**: `stroke="var(--cs-ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"` (the engine adapts stroke weight per style: `1.4px` for `saas-lofi-duotone`, `1.85px` for `notion-ink`, `1.35px` for `linear-micro-ui`, `1.65px` for `isometric-vector`, `1.75px` for `anthropic-warm`, `1.15px` for `monochrome-glass`).
+- **Primary outlines**: `stroke="var(--cs-ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"` (the engine adapts stroke weight per style: `1.4px` for `saas-lofi-duotone`, `1.85px` for `notion-ink`, `1.8px` for `linear-micro-ui`, `1.65px` for `isometric-vector`, `1.75px` for `anthropic-warm`, `1.75px` for `monochrome-glass`).
 - **Secondary details / dividers**: `stroke-width="1.5"`.
 - **Corner radii**: `rx="10".."12"` for main cards/windows, `rx="5".."8"` for inner cards/pills, pill caps for text skeleton lines.
 - **Occlusion**: Overlapping foreground shapes MUST have an opaque `var(--cs-surface)` backing underneath translucent accent fills (`--cs-accent-soft` / `--cs-accent-mid`) so back outlines never bleed through.

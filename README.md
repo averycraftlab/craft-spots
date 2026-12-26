@@ -108,7 +108,7 @@ node scripts/export.mjs --all-variants --accent "#2563EB"
 
 ## One illustration, 6 SVG-native styles
 
-Every one of the **108 illustrations** switches with the `variant` prop. The six styles Wei approved on 2026-12-25 stay the whole set:
+Every one of the **108 illustrations** switches with the `variant` prop. These 6 SVG-native styles are the complete set:
 
 ![craft-spots 6 SVG-native styles showcase](docs/assets/style-showcase.png)
 
@@ -128,6 +128,14 @@ Pass one brand accent hex. The engine derives light and dark tokens, scoped micr
 ## Draw a matching spot with the Agent Skill
 
 When the library does not have the scene you need, install the skill and keep the same geometry, tokens, and visual QA.
+
+```bash
+npx skills add averycraftlab/craft-spots
+```
+
+That copies `SKILL.md`, `PROMPT.md`, the engine, and the visual self-check into your agent's skills folder. Restart the agent after install.
+
+If you prefer a manual clone:
 
 **Claude Code**
 

@@ -145,6 +145,7 @@ function sitemapXml() {
   const urls = [
     `${SITE}/`,
     `${SITE}/example.html`,
+    `${SITE}/playground.html`,
     `${SITE}/spots/`,
     ...spots.map((spot) => `${SITE}/spots/${spot.id}.html`),
   ];

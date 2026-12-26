@@ -1,0 +1,221 @@
+(function () {
+  const CS = window.CraftSpots;
+  const CDN = "https://cdn.jsdelivr.net/gh/averycraftlab/craft-spots@main/packages/core/web-component.js";
+  const $ = (id) => document.getElementById(id);
+
+  const state = {
+    spotId: "empty-inbox",
+    variant: CS.DEFAULT_VARIANT,
+    accent: "#2563EB",
+    theme: "light",
+    motion: "hover",
+    heading: "",
+    body: "",
+    cta: "Continue",
+    query: "",
+  };
+
+  function currentSpot() {
+    return CS.getSpot(state.spotId) || CS.getSpot("empty-inbox");
+  }
+
+  function themeFor(variant, theme) {
+    return CS.getStyleMeta(variant).surface === "dark" ? "dark" : theme;
+  }
+
+  function defaultsFor(spot) {
+    return {
+      heading: spot.name,
+      body: spot.description,
+      cta: "Continue",
+    };
+  }
+
+  function escapeHtml(value) {
+    return String(value)
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;");
+  }
+
+  function currentSvg(width, height, trigger) {
+    return CS.renderSpot(currentSpot(), {
+      accent: state.accent,
+      theme: themeFor(state.variant, state.theme),
+      variant: state.variant,
+      trigger: trigger || state.motion,
+      width: width || 280,
+      height: height || 210,
+      scopeId: "play-" + state.spotId + "-" + state.variant,
+    });
+  }
+
+  function playgroundUrl() {
+    const params = new URLSearchParams();
+    params.set("spot", state.spotId);
+    if (state.variant !== CS.DEFAULT_VARIANT) params.set("variant", state.variant);
+    if (state.accent.toLowerCase() !== "#2563eb") params.set("accent", state.accent);
+    if (state.theme === "dark") params.set("theme", "dark");
+    return location.origin + location.pathname + "?" + params.toString();
+  }
+
+  function writeUrl() {
+    history.replaceState(null, "", playgroundUrl().replace(location.origin, ""));
+  }
+
+  function readUrl() {
+    const params = new URLSearchParams(location.search);
+    const spot = params.get("spot");
+    if (spot && CS.getSpot(spot)) state.spotId = spot;
+    if (params.get("variant")) state.variant = CS.normalizeVariant(params.get("variant"));
+    const accent = params.get("accent");
+    if (accent) state.accent = accent.startsWith("#") ? accent : "#" + accent;
+    if (params.get("theme") === "dark") state.theme = "dark";
+    const copy = defaultsFor(currentSpot());
+    state.heading = copy.heading;
+    state.body = copy.body;
+    state.cta = copy.cta;
+  }
+
+  function htmlPage() {
+    const theme = themeFor(state.variant, state.theme);
+    const bg = theme === "dark" ? "#0b1220" : "#f8fafc";
+    const text = theme === "dark" ? "#f8fafc" : "#0f172a";
+    const muted = theme === "dark" ? "#94a3b8" : "#64748b";
+    return [
+      "<!doctype html>",
+      '<html lang="en">',
+      "<head>",
+      '  <meta charset="utf-8" />',
+      '  <meta name="viewport" content="width=device-width, initial-scale=1" />',
+      "  <title>" + escapeHtml(state.heading) + "</title>",
+      "  <style>",
+      "    body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: Inter, system-ui, sans-serif; background: " + bg + "; color: " + text + "; }",
+      "    .empty { text-align: center; padding: 32px; }",
+      "    h1 { margin: 12px 0 8px; font-size: 22px; }",
+      "    p { margin: 0 0 16px; color: " + muted + "; max-width: 320px; }",
+      "    button { background: " + state.accent + "; color: #fff; border: 0; border-radius: 8px; padding: 8px 14px; font-weight: 600; }",
+      "  </style>",
+      "</head>",
+      "<body>",
+      '  <div class="empty">',
+      '    <script type="module" src="' + CDN + '"></script>',
+      '    <craft-spot name="' + state.spotId + '" variant="' + state.variant + '" accent="' + state.accent + '" theme="' + theme + '" trigger="' + state.motion + '" width="240" height="180"></craft-spot>',
+      "    <h1>" + escapeHtml(state.heading) + "</h1>",
+      "    <p>" + escapeHtml(state.body) + "</p>",
+      "    <button type=\"button\">" + escapeHtml(state.cta) + "</button>",
+      "  </div>",
+      "</body>",
+      "</html>",
+    ].join("\n");
+  }
+
+  function reactEmptyState() {
+    const spot = currentSpot();
+    const comp = spot.id.split("-").map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join("");
+    return [
+      "// npm install github:averycraftlab/craft-spots",
+      'import { ' + comp + ' } from "craft-spots/react";',
+      "",
+      "export function EmptyState() {",
+      "  return (",
+      '    <div className="empty">',
+      "      <" + comp,
+      '        accent="' + state.accent + '"',
+      '        variant="' + state.variant + '"',
+      '        theme="auto"',
+      '        trigger="' + state.motion + '"',
+      "      />",
+      "      <h2>" + state.heading.replaceAll('"', '\\"') + "</h2>",
+      "      <p>" + state.body.replaceAll('"', '\\"') + "</p>",
+      '      <button type="button">' + state.cta.replaceAll('"', '\\"') + "</button>",
+      "    </div>",
+      "  );",
+      "}",
+    ].join("\n");
+  }
+
+  async function copyText(btn, text) {
+    await navigator.clipboard.writeText(text);
+    const orig = btn.textContent;
+    btn.textContent = "Copied";
+    setTimeout(() => { btn.textContent = orig; }, 1200);
+  }
+
+  function downloadBlob(name, blob) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    a.click();
+  }
+
+  function renderResults() {
+    const matches = CS.searchSpots(state.query).slice(0, 8);
+    $("spotResults").innerHTML = matches.map((spot) =>
+      '<button type="button" class="' + (spot.id === state.spotId ? "active" : "") + '" data-id="' + spot.id + '">' + spot.name + " · " + spot.id + "</button>"
+    ).join("") || "<p class='note'>No matching spots.</p>";
+    $("spotResults").querySelectorAll("button").forEach((btn) => {
+      btn.onclick = () => {
+        state.spotId = btn.dataset.id;
+        const copy = defaultsFor(currentSpot());
+        state.heading = copy.heading;
+        state.body = copy.body;
+        state.cta = copy.cta;
+        writeUrl();
+        render();
+      };
+    });
+  }
+
+  function render() {
+    const spot = currentSpot();
+    const meta = CS.getStyleMeta(state.variant);
+    const effTheme = themeFor(state.variant, state.theme);
+    document.documentElement.style.setProperty("--accent", state.accent);
+    document.body.classList.toggle("dark-preview", effTheme === "dark");
+    $("spotHost").innerHTML = currentSvg(280, 210, "always");
+    $("previewHeading").textContent = state.heading;
+    $("previewBody").textContent = state.body;
+    $("previewCta").textContent = state.cta;
+    $("frameTitle").textContent = spot.name;
+    $("spotMeta").textContent = spot.id + " · " + state.variant;
+    $("headingInput").value = state.heading;
+    $("bodyInput").value = state.body;
+    $("ctaInput").value = state.cta;
+    $("styles").innerHTML = CS.STYLES.map((s) =>
+      '<button type="button" class="style-btn' + (s.id === state.variant ? " active" : "") + '" data-v="' + s.id + '">' + s.name + "</button>"
+    ).join("");
+    $("styles").querySelectorAll("button").forEach((btn) => {
+      btn.onclick = () => { state.variant = btn.dataset.v; writeUrl(); render(); };
+    });
+    $("swatches").innerHTML = Object.values(CS.PALETTES).map((p) =>
+      '<button type="button" class="swatch' + (p.hex.toLowerCase() === state.accent.toLowerCase() ? " active" : "") + '" data-hex="' + p.hex + '" style="background:' + p.hex + '" title="' + p.name + '"></button>'
+    ).join("") + '<input id="accentPicker" type="color" value="' + state.accent + '" title="Accent" />';
+    $("swatches").querySelectorAll("[data-hex]").forEach((btn) => {
+      btn.onclick = () => { state.accent = btn.dataset.hex; writeUrl(); render(); };
+    });
+    $("accentPicker").oninput = (e) => { state.accent = e.target.value; writeUrl(); render(); };
+    $("themeBtn").textContent = state.theme === "dark" ? "Light surface" : "Dark surface";
+    $("motionBar").querySelectorAll("button").forEach((btn) => btn.classList.toggle("active", btn.dataset.motion === state.motion));
+    $("htmlSnippet").textContent = htmlPage();
+    renderResults();
+  }
+
+  readUrl();
+  $("searchInput").oninput = (e) => { state.query = e.target.value; renderResults(); };
+  $("headingInput").oninput = (e) => { state.heading = e.target.value; $("previewHeading").textContent = state.heading; $("htmlSnippet").textContent = htmlPage(); };
+  $("bodyInput").oninput = (e) => { state.body = e.target.value; $("previewBody").textContent = state.body; $("htmlSnippet").textContent = htmlPage(); };
+  $("ctaInput").oninput = (e) => { state.cta = e.target.value; $("previewCta").textContent = state.cta; $("htmlSnippet").textContent = htmlPage(); };
+  $("themeBtn").onclick = () => { state.theme = state.theme === "dark" ? "light" : "dark"; writeUrl(); render(); };
+  $("motionBar").querySelectorAll("button").forEach((btn) => {
+    btn.onclick = () => { state.motion = btn.dataset.motion; render(); };
+  });
+  $("copyHtmlBtn").onclick = (e) => copyText(e.currentTarget, htmlPage());
+  $("copyReactBtn").onclick = (e) => copyText(e.currentTarget, reactEmptyState());
+  $("copyLinkBtn").onclick = (e) => copyText(e.currentTarget, playgroundUrl());
+  $("downloadSvgBtn").onclick = () => {
+    downloadBlob(state.spotId + "-" + state.variant + ".svg", new Blob([currentSvg(240, 180, state.motion)], { type: "image/svg+xml;charset=utf-8" }));
+  };
+  render();
+})();

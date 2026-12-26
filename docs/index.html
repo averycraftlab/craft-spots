@@ -185,6 +185,7 @@
       padding: 18px 20px 24px;
       gap: 8px;
     }
+    .app-empty svg { width: 280px; height: 210px; max-width: 100%; }
     .app-empty h3 { margin: 4px 0 0; font-size: 18px; letter-spacing: -0.02em; }
     .app-empty p { margin: 0; max-width: 280px; color: var(--text-muted); font-size: 13px; line-height: 1.5; }
     .app-empty .btn { margin-top: 6px; }
@@ -374,7 +375,7 @@
     .modal {
       width: 100%;
       max-width: 780px;
-      max-height: 92vh;
+      max-height: 94vh;
       overflow-y: auto;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -470,9 +471,9 @@
       font-size: 12.5px;
       line-height: 1.5;
       overflow-x: auto;
-      white-space: pre-wrap;
-      word-break: break-word;
-      max-height: 200px;
+      white-space: pre;
+      overflow: auto;
+      max-height: 360px;
     }
     .modal-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: space-between; align-items: center; }
 
@@ -850,55 +851,17 @@ import { EmptyInbox } from "craft-spots/react";
       }
 
       function getSnippet(spot, tab) {
-        const comp = toPascal(spot.id);
         const accent = state.accent;
         const theme = state.modalTheme;
         const variant = state.variant;
         const trigger = state.motion;
-        const endScript = "</" + "script>";
-        switch (tab) {
-          case "react":
-            return [
-              "// npm install github:averycraftlab/craft-spots",
-              'import { ' + comp + ' } from "craft-spots/react";',
-              "",
-              "export function EmptyState() {",
-              '  return <' + comp + ' accent="' + accent + '" variant="' + variant + '" theme="' + theme + '" trigger="' + trigger + '" />;',
-              "}",
-            ].join("\n");
-          case "vue":
-            return [
-              "<script setup>",
-              "// npm install github:averycraftlab/craft-spots",
-              'import { CraftSpot } from "craft-spots/vue";',
-              endScript,
-              "",
-              "<template>",
-              '  <CraftSpot name="' + spot.id + '" accent="' + accent + '" variant="' + variant + '" theme="' + theme + '" trigger="' + trigger + '" />',
-              "</template>",
-            ].join("\n");
-          case "svelte":
-            return [
-              "<script>",
-              "  // npm install github:averycraftlab/craft-spots",
-              '  import { CraftSpot } from "craft-spots/svelte";',
-              endScript,
-              "",
-              '<CraftSpot name="' + spot.id + '" accent="' + accent + '" variant="' + variant + '" theme="' + theme + '" trigger="' + trigger + '" />',
-            ].join("\n");
-          case "wc":
-            return [
-              '<script type="module" src="https://cdn.jsdelivr.net/gh/averycraftlab/craft-spots@main/packages/core/web-component.js">' + endScript,
-              "",
-              '<craft-spot name="' + spot.id + '" accent="' + accent + '" variant="' + variant + '" theme="' + theme + '" trigger="' + trigger + '"></craft-spot>',
-            ].join("\n");
-          case "svg":
-            return CS.renderSpot(spot, { accent, theme, variant, trigger, width: 240, height: 180 });
-          case "prompt":
-            return 'Using the craft-spots skill (PROMPT.md + src/primitives.js), draw a new animated spot illustration matching "' + spot.id + '" (' + spot.name + ') in variant "' + variant + '" with accent ' + accent + ', then verify across all 6 styles via: node scripts/check.mjs --all-variants --only <new-id> --with ' + spot.id;
-          default:
-            return "";
+        const svg = tab === "svg" ? CS.renderSpot(spot, { accent, theme, variant, trigger, width: 240, height: 180 }) : "";
+        const snippet = CS.buildSnippet(spot, tab, { accent, theme, variant, trigger, svg });
+        const check = CS.assertSnippetValid(snippet, tab, spot.id);
+        if (!check.ok) {
+          throw new Error("Invalid " + tab + " snippet: " + check.issues.join("; "));
         }
+        return snippet;
       }
 
       function renderModal() {
@@ -930,8 +893,9 @@ import { EmptyInbox } from "craft-spots/react";
 
         const strip = $("modalStyleStrip");
         strip.innerHTML = CS.STYLES.map((st) => {
-          const stTheme = getEffectiveTheme(st.id, state.modalTheme);
-          const stBg = getStageBg(st.id, state.modalTheme);
+          const nativeTheme = CS.getStyleMeta(st.id).surface === "dark" ? "dark" : "light";
+          const stTheme = nativeTheme;
+          const stBg = getStageBg(st.id, nativeTheme);
           const thumbSvg = CS.renderSpot(spot, {
             accent: state.accent,
             theme: stTheme,
@@ -962,7 +926,7 @@ import { EmptyInbox } from "craft-spots/react";
         strip.querySelectorAll(".style-thumb").forEach((btn) => {
           btn.onclick = () => {
             state.variant = btn.dataset.v;
-            state.modalTheme = getEffectiveTheme(state.variant, state.modalTheme);
+            state.modalTheme = CS.getStyleMeta(state.variant).surface === "dark" ? "dark" : state.theme;
             $("styleBar").querySelectorAll("button").forEach((b) => b.classList.toggle("active", b.dataset.style === state.variant));
             renderGrid();
             renderHeroPreview();
@@ -1050,21 +1014,20 @@ import { EmptyInbox } from "craft-spots/react";
           theme: effTheme,
           variant: state.variant,
           trigger: "always",
-          width: 200,
-          height: 150,
+          width: 280,
+          height: 210,
           scopeId: "cs-hero-" + spot.id + "-" + state.variant,
         });
         $("heroAppTitle").textContent = state.lang === "zh" ? spot.nameZh : spot.name;
         $("heroAppHeading").textContent = state.lang === "zh" ? spot.nameZh : spot.name;
         $("heroAppBody").textContent = spot.description;
         $("heroAppEmpty").style.background = getStageBg(state.variant, state.theme);
-        $("heroInstallSnippet").textContent = [
-          "npm install github:averycraftlab/craft-spots",
-          "",
-          'import { ' + toPascal(spot.id) + ' } from "craft-spots/react";',
-          "",
-          "<" + toPascal(spot.id) + ' accent="' + state.accent + '" variant="' + state.variant + '" theme="auto" />',
-        ].join("\n");
+        $("heroInstallSnippet").textContent = CS.buildSnippet(spot, "react", {
+          accent: state.accent,
+          variant: state.variant,
+          theme: "auto",
+          trigger: "hover",
+        });
       }
 
       $("searchInput").oninput = (e) => {

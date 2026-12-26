@@ -16,6 +16,8 @@ import {
   renderSpotById,
   searchSpots,
   deriveTokens,
+  buildSnippet,
+  assertSnippetValid,
 } from "../src/index.js";
 import { checkDistinctness } from "../scripts/measure.js";
 
@@ -71,7 +73,7 @@ test("deriveTokens adapts dark-mode accent luminance and exposes surface metadat
   assert.equal(normalizeVariant("unknown-variant"), DEFAULT_VARIANT);
   const linearLight = deriveTokens("#2563EB", "linear-micro-ui");
   assert.equal(linearLight.light["--cs-ink"], linearLight.dark["--cs-ink"]);
-  assert.equal(linearLight.light["--cs-ink"], "#E8EEF7");
+  assert.equal(linearLight.light["--cs-ink"], "#F4F7FC");
 });
 
 test("searchSpots filters by English, Chinese, and category", () => {
@@ -128,8 +130,33 @@ test("all 6 SVG-native big-tech style variants render distinct valid SVGs across
   assert.equal(outputs.size, 12, "Expected 12 distinct outputs across 6 variants x 2 themes");
   const linearLight = renderSpotById("ai-thinking", { accent: "#2563EB", theme: "light", variant: "linear-micro-ui", trigger: "none" });
   const linearDark = renderSpotById("ai-thinking", { accent: "#2563EB", theme: "dark", variant: "linear-micro-ui", trigger: "none" });
-  assert.match(linearLight, /--cs-ink:#E8EEF7/);
-  assert.match(linearDark, /--cs-ink:#E8EEF7/);
+  assert.match(linearLight, /--cs-ink:#F4F7FC/);
+  assert.match(linearDark, /--cs-ink:#F4F7FC/);
+});
+
+test("gallery snippets for every framework tab are copy-paste valid", () => {
+  const tabs = ["react", "vue", "svelte", "wc", "svg", "prompt"];
+  const sample = [getSpot("empty-inbox"), getSpot("error-404"), getSpot("ai-thinking")];
+  for (const spot of sample) {
+    for (const variant of EXPECTED_VARIANTS) {
+      for (const tab of tabs) {
+        const svg = tab === "svg" ? renderSpot(spot, { accent: "#2563EB", theme: "dark", variant, trigger: "hover" }) : "";
+        const snippet = buildSnippet(spot, tab, {
+          accent: "#2563EB",
+          theme: "dark",
+          variant,
+          trigger: "hover",
+          svg,
+        });
+        const check = assertSnippetValid(snippet, tab, spot.id);
+        assert.equal(check.ok, true, `${spot.id} ${variant} ${tab}: ${check.issues.join("; ")}\n${snippet}`);
+      }
+    }
+  }
+
+  const broken = `export function EmptyState() {\n  return <EmptyInbox accent="#2563EB" variant="linear-micro-ui" theme="dark" trigger="hover"\n/>;`;
+  const brokenCheck = assertSnippetValid(broken, "react", "empty-inbox");
+  assert.equal(brokenCheck.ok, false, "clipped React snippet must fail validation");
 });
 
 test("package exports and CLI can render a spot from GitHub-install paths", async () => {

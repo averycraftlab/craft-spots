@@ -127,6 +127,13 @@ function indexHtml() {
   <title>All craft-spots illustrations</title>
   <meta name="description" content="Index of 108 craft-spots illustration pages." />
   <link rel="canonical" href="${SITE}/spots/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="All craft-spots illustrations" />
+  <meta property="og:description" content="Index of 108 craft-spots illustration pages." />
+  <meta property="og:url" content="${SITE}/spots/" />
+  <meta property="og:image" content="${SITE}/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="${SITE}/og.png" />
 </head>
 <body>
   <main style="max-width:720px;margin:40px auto;font-family:Inter,system-ui,sans-serif">

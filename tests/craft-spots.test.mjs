@@ -246,6 +246,25 @@ test("empty-state playground can place any spot and copy a runnable HTML page", 
   assert.match(sitemap, /playground\.html/);
 });
 
+test("gallery, playground, and example pages expose a shareable Open Graph preview", () => {
+  const ogPath = path.join(ROOT, "docs/og.png");
+  assert.ok(fs.existsSync(ogPath), "missing docs/og.png");
+  assert.ok(fs.statSync(ogPath).size > 20000, "docs/og.png is too small");
+  const pages = [
+    ["docs/index.html", "https://averycraftlab.github.io/craft-spots/"],
+    ["docs/playground.html", "https://averycraftlab.github.io/craft-spots/playground.html"],
+    ["docs/example.html", "https://averycraftlab.github.io/craft-spots/example.html"],
+    ["docs/spots/index.html", "https://averycraftlab.github.io/craft-spots/spots/"],
+  ];
+  for (const [rel, url] of pages) {
+    const html = fs.readFileSync(path.join(ROOT, rel), "utf8");
+    assert.match(html, /property="og:image" content="https:\/\/averycraftlab\.github\.io\/craft-spots\/og\.png"/);
+    assert.match(html, /twitter:card" content="summary_large_image"/);
+    assert.match(html, new RegExp(`og:url" content="${url.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`));
+    assert.doesNotMatch(html, /og:image" content="[^"]*skill-blind\.png"/);
+  }
+});
+
 test("every spot ships product empty-state copy distinct from the drawing description", () => {
   assert.equal(spots.length, 108);
   for (const spot of spots) {

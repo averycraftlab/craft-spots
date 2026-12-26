@@ -11,8 +11,9 @@
     motion: "hover",
     heading: "",
     body: "",
-    cta: "Continue",
+    cta: "",
     query: "",
+    customCopy: false,
   };
 
   function currentSpot() {
@@ -24,11 +25,20 @@
   }
 
   function defaultsFor(spot) {
+    const copy = CS.getEmptyCopy(spot) || {};
     return {
-      heading: spot.name,
-      body: spot.description,
-      cta: "Continue",
+      heading: copy.title || spot.name,
+      body: copy.body || "",
+      cta: copy.cta || "Continue",
     };
+  }
+
+  function applyDefaults(spot) {
+    const copy = defaultsFor(spot);
+    state.heading = copy.heading;
+    state.body = copy.body;
+    state.cta = copy.cta;
+    state.customCopy = false;
   }
 
   function escapeHtml(value) {
@@ -57,6 +67,11 @@
     if (state.variant !== CS.DEFAULT_VARIANT) params.set("variant", state.variant);
     if (state.accent.toLowerCase() !== "#2563eb") params.set("accent", state.accent);
     if (state.theme === "dark") params.set("theme", "dark");
+    if (state.customCopy) {
+      params.set("heading", state.heading);
+      params.set("body", state.body);
+      params.set("cta", state.cta);
+    }
     return location.origin + location.pathname + "?" + params.toString();
   }
 
@@ -72,10 +87,13 @@
     const accent = params.get("accent");
     if (accent) state.accent = accent.startsWith("#") ? accent : "#" + accent;
     if (params.get("theme") === "dark") state.theme = "dark";
-    const copy = defaultsFor(currentSpot());
-    state.heading = copy.heading;
-    state.body = copy.body;
-    state.cta = copy.cta;
+    applyDefaults(currentSpot());
+    if (params.has("heading") || params.has("body") || params.has("cta")) {
+      if (params.has("heading")) state.heading = params.get("heading");
+      if (params.has("body")) state.body = params.get("body");
+      if (params.has("cta")) state.cta = params.get("cta");
+      state.customCopy = true;
+    }
   }
 
   function htmlPage() {
@@ -152,16 +170,17 @@
 
   function renderResults() {
     const matches = CS.searchSpots(state.query).slice(0, 8);
+    if (!matches.some((spot) => spot.id === state.spotId)) {
+      const selected = CS.getSpot(state.spotId);
+      if (selected) matches.unshift(selected);
+    }
     $("spotResults").innerHTML = matches.map((spot) =>
       '<button type="button" class="' + (spot.id === state.spotId ? "active" : "") + '" data-id="' + spot.id + '">' + spot.name + " · " + spot.id + "</button>"
     ).join("") || "<p class='note'>No matching spots.</p>";
     $("spotResults").querySelectorAll("button").forEach((btn) => {
       btn.onclick = () => {
         state.spotId = btn.dataset.id;
-        const copy = defaultsFor(currentSpot());
-        state.heading = copy.heading;
-        state.body = copy.body;
-        state.cta = copy.cta;
+        applyDefaults(currentSpot());
         writeUrl();
         render();
       };
@@ -204,9 +223,14 @@
 
   readUrl();
   $("searchInput").oninput = (e) => { state.query = e.target.value; renderResults(); };
-  $("headingInput").oninput = (e) => { state.heading = e.target.value; $("previewHeading").textContent = state.heading; $("htmlSnippet").textContent = htmlPage(); };
-  $("bodyInput").oninput = (e) => { state.body = e.target.value; $("previewBody").textContent = state.body; $("htmlSnippet").textContent = htmlPage(); };
-  $("ctaInput").oninput = (e) => { state.cta = e.target.value; $("previewCta").textContent = state.cta; $("htmlSnippet").textContent = htmlPage(); };
+  function markCustomCopy() {
+    const defaults = defaultsFor(currentSpot());
+    state.customCopy = state.heading !== defaults.heading || state.body !== defaults.body || state.cta !== defaults.cta;
+    writeUrl();
+  }
+  $("headingInput").oninput = (e) => { state.heading = e.target.value; $("previewHeading").textContent = state.heading; $("htmlSnippet").textContent = htmlPage(); markCustomCopy(); };
+  $("bodyInput").oninput = (e) => { state.body = e.target.value; $("previewBody").textContent = state.body; $("htmlSnippet").textContent = htmlPage(); markCustomCopy(); };
+  $("ctaInput").oninput = (e) => { state.cta = e.target.value; $("previewCta").textContent = state.cta; $("htmlSnippet").textContent = htmlPage(); markCustomCopy(); };
   $("themeBtn").onclick = () => { state.theme = state.theme === "dark" ? "light" : "dark"; writeUrl(); render(); };
   $("motionBar").querySelectorAll("button").forEach((btn) => {
     btn.onclick = () => { state.motion = btn.dataset.motion; render(); };

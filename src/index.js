@@ -21,6 +21,7 @@ import { fileSpots } from "./illustrations/files.js";
 import { teamSpots } from "./illustrations/team.js";
 import { analyticsSpots } from "./illustrations/analytics.js";
 import { developerSpots } from "./illustrations/developer.js";
+import { EMPTY_COPY, getEmptyCopy } from "./empty-copy.js";
 
 export const CATEGORIES = [
   { id: "empty",     name: "Empty States",         nameZh: "空状态" },
@@ -46,7 +47,7 @@ export const spots = [
   ...teamSpots,
   ...analyticsSpots,
   ...developerSpots,
-];
+].map((spot) => ({ ...spot, emptyCopy: EMPTY_COPY[spot.id] || null }));
 
 export const spotMap = new Map(spots.map((s) => [s.id, s]));
 
@@ -67,7 +68,8 @@ export function searchSpots(query = "", category = "all") {
   return spots.filter((s) => {
     if (category && category !== "all" && s.category !== category) return false;
     if (!q) return true;
-    const hay = [s.id, s.name, s.nameZh, s.category, s.description, ...(s.keywords || [])]
+    const copy = s.emptyCopy || {};
+    const hay = [s.id, s.name, s.nameZh, s.category, s.description, copy.title, copy.body, copy.titleZh, copy.bodyZh, ...(s.keywords || [])]
       .join(" ")
       .toLowerCase();
     return hay.includes(q);
@@ -86,6 +88,8 @@ export {
   VIEWBOX,
   WIDTH,
   HEIGHT,
+  EMPTY_COPY,
+  getEmptyCopy,
 };
 
 export { buildSnippet, assertSnippetValid, toPascal as snippetPascal } from "./snippets.js";

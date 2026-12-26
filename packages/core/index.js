@@ -18,9 +18,19 @@ export function searchSpots(query = "", category = "all") {
   return spots.filter((s) => {
     if (category && category !== "all" && s.category !== category) return false;
     if (!q) return true;
-    const hay = [s.id, s.name, s.nameZh, s.category, s.description, ...(s.keywords || [])].join(" ").toLowerCase();
+    const copy = s.emptyCopy || {};
+    const hay = [s.id, s.name, s.nameZh, s.category, s.description, copy.title, copy.body, copy.titleZh, copy.bodyZh, ...(s.keywords || [])].join(" ").toLowerCase();
     return hay.includes(q);
   });
+}
+
+export function getEmptyCopy(spotOrId, lang = "en") {
+  const id = typeof spotOrId === "string" ? spotOrId : spotOrId && spotOrId.id;
+  const spot = getSpot(id);
+  const copy = spot && spot.emptyCopy;
+  if (!copy) return null;
+  if (lang === "zh") return { title: copy.titleZh, body: copy.bodyZh, cta: copy.ctaZh };
+  return { title: copy.title, body: copy.body, cta: copy.cta };
 }
 
 export { renderSpot, deriveTokens, normalizeVariant, getStyleMeta, DEFAULT_VARIANT, PALETTES, STYLES, STYLE_MAP, VIEWBOX, WIDTH, HEIGHT, spots, CATEGORIES };

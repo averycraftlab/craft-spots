@@ -375,6 +375,31 @@
       #styleBar { flex-wrap: wrap; overflow: visible; }
       .spot-card { scroll-margin-top: 260px; }
     }
+    @media (max-width: 389px) {
+      .container { padding: 0 16px; }
+      .topbar { flex-wrap: nowrap; align-items: center; padding: 8px 0; gap: 8px; }
+      .nav-actions { width: auto; flex: 1 1 auto; flex-wrap: nowrap; justify-content: flex-end; gap: 6px; }
+      .nav-actions .btn { padding: 5px 8px; font-size: 12px; white-space: nowrap; }
+      #skillNavBtn { display: none; }
+      .hero { padding: 6px 0 4px; }
+      .hero h1 { font-size: 18px; margin-bottom: 6px; }
+      .hero-cta { gap: 6px; }
+      .hero-cta .btn { padding: 6px 10px; }
+      .install-bar { margin-top: 6px; }
+      .install-bar code { padding: 8px 10px; }
+      .controls-wrap { padding: 4px 0; }
+      .controls-row { gap: 6px; }
+      .control-group { gap: 6px; }
+      .search-box input { padding-top: 7px; padding-bottom: 7px; }
+      .category-select-wrap { padding: 6px 0 4px; }
+      .category-select { padding: 7px 10px; }
+      .results-meta { padding: 2px 0 6px; }
+    }
+    @media (max-width: 389px) and (max-height: 820px) {
+      .hero-cta, .install-bar { display: none; }
+      .hero { padding: 4px 0 2px; }
+      .hero h1 { margin-bottom: 0; }
+    }
 
     /* Grid */
     .grid {

@@ -353,6 +353,10 @@ test("each spot has a shareable page with copy-paste metadata", () => {
   assert.match(gallery, /white-space: nowrap/);
   assert.match(gallery, /\.categories \{ flex-wrap: wrap|display: none; flex-wrap: wrap/);
   assert.match(gallery, /id="categorySelect"/);
+  assert.match(gallery, /@media \(max-width: 389px\)/);
+  assert.match(gallery, /max-height: 820px/);
+  assert.match(gallery, /#skillNavBtn \{ display: none; \}/);
+  assert.match(gallery, /\.hero-cta, \.install-bar \{ display: none; \}/);
   assert.match(gallery, /categoryLabel: "分类"/);
   const spotCss = fs.readFileSync(path.join(ROOT, "docs/spot-page.css"), "utf8");
   assert.match(spotCss, /\.brand \{[^}]*white-space: nowrap/);

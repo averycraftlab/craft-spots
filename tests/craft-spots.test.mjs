@@ -462,6 +462,10 @@ test("every spot ships product empty-state copy distinct from the drawing descri
   assert.equal(rateLimited.cta, "Try again");
   const gallery = fs.readFileSync(path.join(ROOT, "docs/index.html"), "utf8");
   assert.match(gallery, /getEmptyCopy/);
+  assert.match(gallery, /id="modalContextCta"/);
+  assert.match(gallery, /\$\("modalDesc"\)\.textContent = modalCopy\.body/);
+  assert.doesNotMatch(gallery, /\$\("modalDesc"\)\.textContent = spot\.description/);
+  assert.match(gallery, /modalContextCta"\)\.textContent = modalCopy\.cta/);
   const bundle = fs.readFileSync(path.join(ROOT, "docs/spots-bundle.js"), "utf8");
   assert.match(bundle, /"emptyCopy":/);
   assert.match(bundle, /Too many requests/);

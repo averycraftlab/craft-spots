@@ -362,6 +362,13 @@ test("each spot has a shareable page with copy-paste metadata", () => {
   assert.match(gallery, /copyUseSnippet: "复制代码"/);
   assert.match(gallery, /\$\("copyHeroSnippetBtn"\)\.textContent = t\.copyUseSnippet/);
   assert.match(gallery, /navigator\.clipboard\.writeText\(\$\("heroInstallSnippet"\)\.textContent\)/);
+  assert.match(gallery, /\$\("copyHeroSnippetBtn"\)\.textContent = i18n\[state\.lang\]\.copyUseSnippet/);
+  assert.match(gallery, /\$\("copyCodeBtn"\)\.textContent = i18n\[state\.lang\]\.copySnippet/);
+  assert.match(gallery, /\$\("copySkillBtn"\)\.textContent = i18n\[state\.lang\]\.copySkill/);
+  assert.match(gallery, /\$\("copyInstallBtn"\)\.textContent = i18n\[state\.lang\]\.copyInstall/);
+  assert.match(gallery, /\$\("copyLinkBtn"\)\.textContent = i18n\[state\.lang\]\.copyLink/);
+  assert.match(gallery, /btn\.textContent = i18n\[state\.lang\]\.copySvg/);
+  assert.doesNotMatch(gallery, /copyHeroSnippetBtn"\)\.textContent = orig/);
   assert.match(gallery, /id="skillNavBtn"/);
   assert.doesNotMatch(gallery, /#skillNavBtn \{ display: none; \}/);
   assert.doesNotMatch(gallery, /\.install-bar \{ display: none; \}/);

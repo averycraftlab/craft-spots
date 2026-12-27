@@ -6,7 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
-import { spots, CATEGORIES, renderSpot, getStyleMeta, DEFAULT_VARIANT } from "../src/index.js";
+import { spots, CATEGORIES, renderSpot, getStyleMeta, getEmptyCopy, DEFAULT_VARIANT } from "../src/index.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -179,20 +179,23 @@ async function writeOgImages() {
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
   for (const spot of spots) {
     const meta = getStyleMeta(DEFAULT_VARIANT);
+    const copy = getEmptyCopy(spot) || { title: spot.name, body: "", cta: "Continue" };
     const svg = renderSpot(spot, {
       accent: "#2563EB",
       theme: "light",
       variant: DEFAULT_VARIANT,
       trigger: "none",
-      width: 480,
-      height: 360,
+      width: 280,
+      height: 210,
+      scopeId: "og-" + spot.id,
     });
-    await page.setContent(`<!doctype html><html><body style="margin:0;width:1200px;height:630px;background:#f8fafc;font-family:Inter,system-ui,sans-serif;display:flex;align-items:center;gap:48px;padding:64px;box-sizing:border-box">
-      <div style="flex:0 0 520px;height:420px;border-radius:28px;background:${meta.bgLight};border:1px solid #e4e4e7;display:flex;align-items:center;justify-content:center">${svg}</div>
-      <div>
-        <div style="color:#2563eb;font-weight:700;margin-bottom:12px">craft-spots</div>
-        <div style="font-size:48px;font-weight:800;letter-spacing:-0.04em;line-height:1.05">${escapeHtml(spot.name)}</div>
-        <div style="margin-top:16px;color:#52525b;font-size:22px;line-height:1.4;max-width:460px">${escapeHtml(spot.description)}</div>
+    await page.setContent(`<!doctype html><html><body style="margin:0;width:1200px;height:630px;background:#f8fafc;font-family:Inter,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:36px 48px">
+      <div style="width:100%;max-width:760px;border-radius:28px;background:${meta.bgLight};border:1px solid #e4e4e7;padding:28px 36px 32px;text-align:center;box-shadow:0 10px 30px rgba(15,23,42,.06)">
+        <div style="color:#2563eb;font-weight:700;font-size:16px;margin-bottom:8px">craft-spots</div>
+        <div style="display:flex;justify-content:center">${svg}</div>
+        <div style="margin-top:8px;font-size:40px;font-weight:800;letter-spacing:-0.04em;line-height:1.1;color:#18181b">${escapeHtml(copy.title)}</div>
+        <div style="margin:12px auto 0;color:#52525b;font-size:22px;line-height:1.4;max-width:560px">${escapeHtml(copy.body)}</div>
+        <div style="display:inline-block;margin-top:18px;background:#2563eb;color:#fff;border-radius:10px;padding:10px 16px;font-size:18px;font-weight:700">${escapeHtml(copy.cta)}</div>
       </div>
     </body></html>`);
     await page.screenshot({ path: path.join(OG_DIR, `${spot.id}.png`) });

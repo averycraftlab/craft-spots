@@ -339,6 +339,15 @@ test("each spot has a shareable page with copy-paste metadata", () => {
   const spotCss = fs.readFileSync(path.join(ROOT, "docs/spot-page.css"), "utf8");
   assert.match(spotCss, /\.brand \{[^}]*white-space: nowrap/);
   assert.match(spotCss, /\.stage-empty/);
+  const pagesScript = fs.readFileSync(path.join(ROOT, "scripts/build-spot-pages.mjs"), "utf8");
+  const ogWriter = pagesScript.slice(pagesScript.indexOf("async function writeOgImages"));
+  assert.match(ogWriter, /getEmptyCopy\(spot\)/);
+  assert.match(ogWriter, /escapeHtml\(copy\.title\)/);
+  assert.match(ogWriter, /escapeHtml\(copy\.body\)/);
+  assert.match(ogWriter, /escapeHtml\(copy\.cta\)/);
+  assert.doesNotMatch(ogWriter, /spot\.description/);
+  assert.match(pageJs, /downloadPngBtn/);
+  assert.match(pageJs, /spot\.id \+ "-" \+ state\.variant \+ "@2x\.png"/);
   for (const spot of spots) {
     const pagePath = path.join(ROOT, "docs/spots", `${spot.id}.html`);
     assert.ok(fs.existsSync(pagePath), `missing spot page ${spot.id}`);
@@ -359,7 +368,10 @@ test("each spot has a shareable page with copy-paste metadata", () => {
     assert.ok(sitemap.includes(`/spots/${spot.id}.html`), `sitemap missing ${spot.id}`);
     const og = path.join(ROOT, "docs/spots/og", `${spot.id}.png`);
     assert.ok(fs.existsSync(og), `missing OG image ${spot.id}`);
-    assert.ok(fs.statSync(og).size > 5000, `OG image ${spot.id} is too small`);
+    const ogBuf = fs.readFileSync(og);
+    assert.ok(ogBuf.length > 5000, `OG image ${spot.id} is too small`);
+    assert.equal(ogBuf.readUInt32BE(16), 1200, `OG image ${spot.id} width`);
+    assert.equal(ogBuf.readUInt32BE(20), 630, `OG image ${spot.id} height`);
   }
 });
 

@@ -165,10 +165,11 @@
     }
     .use-preview {
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
       gap: 16px;
       margin: 8px 0 36px;
     }
+    .use-preview > * { min-width: 0; }
     @media (max-width: 800px) { .use-preview { grid-template-columns: 1fr; } }
     .app-frame {
       border: 1px solid var(--border);

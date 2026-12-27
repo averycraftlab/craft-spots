@@ -32,11 +32,11 @@ import { EmptyInbox } from "craft-spots/react";
 
 export function InboxEmpty() {
   return (
-    <div className="empty">
+    <div className="empty" style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", padding: "32px 16px", background: "transparent", color: "#0f172a", fontFamily: "Inter, system-ui, sans-serif" }}>
       <EmptyInbox accent="#2563EB" variant="saas-lofi-duotone" theme="auto" trigger="hover" />
-      <h2>No messages yet</h2>
-      <p>When a teammate writes in, the thread will land here.</p>
-      <button>Compose message</button>
+      <h2 style={{ margin: "12px 0 8px", fontSize: "22px", letterSpacing: "-0.02em", color: "#0f172a" }}>No messages yet</h2>
+      <p style={{ margin: "0 0 16px", maxWidth: "320px", lineHeight: "1.5", color: "#64748b" }}>When a teammate writes in, the thread will land here.</p>
+      <button type="button" style={{ background: "#2563EB", color: "#fff", border: "0", borderRadius: "8px", padding: "8px 14px", fontWeight: "600", cursor: "pointer" }}>Compose message</button>
     </div>
   );
 }

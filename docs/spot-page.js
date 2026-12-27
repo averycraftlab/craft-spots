@@ -109,11 +109,11 @@
     });
     $("accentPicker").oninput = (e) => { state.accent = e.target.value; writeUrl(); render(); };
     $("themeBtn").textContent = state.theme === "dark" ? "Light surface" : "Dark surface";
-    $("motionBar").querySelectorAll("button").forEach((btn) => btn.classList.toggle("active", btn.dataset.motion === state.motion));
+    $("motionBar").querySelectorAll("button[data-motion]").forEach((btn) => btn.classList.toggle("active", btn.dataset.motion === state.motion));
     const svg = currentSvg(240, 180, state.motion);
     $("snippet").textContent = state.tab === "svg" ? svg : CS.buildSnippet(spot, state.tab, {
       accent: state.accent,
-      theme: "auto",
+      theme: themeFor(state.variant, state.theme),
       variant: state.variant,
       trigger: state.motion,
       lang: state.lang,
@@ -157,7 +157,7 @@
       render();
     };
   }
-  $("motionBar").querySelectorAll("button").forEach((btn) => {
+  $("motionBar").querySelectorAll("button[data-motion]").forEach((btn) => {
     btn.onclick = () => { state.motion = btn.dataset.motion; render(); };
   });
   document.querySelectorAll(".tab").forEach((btn) => {

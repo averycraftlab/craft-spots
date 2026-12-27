@@ -732,6 +732,32 @@ function toPascal(id) {
     .join("");
 }
 
+function emptyCopyFor(spot, options = {}) {
+  if (options.copy && options.copy.title) return options.copy;
+  const raw = (spot && spot.emptyCopy) || {};
+  if ((options.lang || "en") === "zh") {
+    return {
+      title: raw.titleZh || raw.title || spot.nameZh || spot.name || spot.id,
+      body: raw.bodyZh || raw.body || "",
+      cta: raw.ctaZh || raw.cta || "Continue",
+    };
+  }
+  return {
+    title: raw.title || spot.name || spot.id,
+    body: raw.body || "",
+    cta: raw.cta || "Continue",
+  };
+}
+
+function escapeText(value) {
+  return String(value || "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll("{", "&#123;")
+    .replaceAll("}", "&#125;");
+}
+
 function buildSnippet(spot, tab, options = {}) {
   const id = spot.id;
   const name = spot.name || id;
@@ -741,6 +767,10 @@ function buildSnippet(spot, tab, options = {}) {
   const variant = options.variant || "saas-lofi-duotone";
   const trigger = options.trigger || "hover";
   const svg = options.svg || "";
+  const copy = emptyCopyFor(spot, options);
+  const title = escapeText(copy.title);
+  const body = escapeText(copy.body);
+  const cta = escapeText(copy.cta);
 
   switch (tab) {
     case "react":
@@ -750,12 +780,17 @@ function buildSnippet(spot, tab, options = {}) {
         "",
         "export function EmptyState() {",
         "  return (",
-        `    <${comp}`,
-        `      accent="${accent}"`,
-        `      variant="${variant}"`,
-        `      theme="${theme}"`,
-        `      trigger="${trigger}"`,
-        "    />",
+        '    <div className="empty">',
+        `      <${comp}`,
+        `        accent="${accent}"`,
+        `        variant="${variant}"`,
+        `        theme="${theme}"`,
+        `        trigger="${trigger}"`,
+        "      />",
+        `      <h2>${title}</h2>`,
+        `      <p>${body}</p>`,
+        `      <button type="button">${cta}</button>`,
+        "    </div>",
         "  );",
         "}",
       ].join("\n");
@@ -767,13 +802,18 @@ function buildSnippet(spot, tab, options = {}) {
         "</" + "script>",
         "",
         "<template>",
-        "  <CraftSpot",
-        `    name="${id}"`,
-        `    accent="${accent}"`,
-        `    variant="${variant}"`,
-        `    theme="${theme}"`,
-        `    trigger="${trigger}"`,
-        "  />",
+        '  <div class="empty">',
+        "    <CraftSpot",
+        `      name="${id}"`,
+        `      accent="${accent}"`,
+        `      variant="${variant}"`,
+        `      theme="${theme}"`,
+        `      trigger="${trigger}"`,
+        "    />",
+        `    <h2>${title}</h2>`,
+        `    <p>${body}</p>`,
+        `    <button type="button">${cta}</button>`,
+        "  </div>",
         "</template>",
       ].join("\n");
     case "svelte":
@@ -783,25 +823,35 @@ function buildSnippet(spot, tab, options = {}) {
         '  import { CraftSpot } from "craft-spots/svelte";',
         "</" + "script>",
         "",
-        "<CraftSpot",
-        `  name="${id}"`,
-        `  accent="${accent}"`,
-        `  variant="${variant}"`,
-        `  theme="${theme}"`,
-        `  trigger="${trigger}"`,
-        "/>",
+        '<div class="empty">',
+        "  <CraftSpot",
+        `    name="${id}"`,
+        `    accent="${accent}"`,
+        `    variant="${variant}"`,
+        `    theme="${theme}"`,
+        `    trigger="${trigger}"`,
+        "  />",
+        `  <h2>${title}</h2>`,
+        `  <p>${body}</p>`,
+        `  <button type="button">${cta}</button>`,
+        "</div>",
       ].join("\n");
     case "wc":
       return [
         '<script type="module" src="https://cdn.jsdelivr.net/gh/averycraftlab/craft-spots@main/packages/core/web-component.js"></' + "script>",
         "",
-        "<craft-spot",
-        `  name="${id}"`,
-        `  accent="${accent}"`,
-        `  variant="${variant}"`,
-        `  theme="${theme}"`,
-        `  trigger="${trigger}"`,
-        "></craft-spot>",
+        '<div class="empty">',
+        "  <craft-spot",
+        `    name="${id}"`,
+        `    accent="${accent}"`,
+        `    variant="${variant}"`,
+        `    theme="${theme}"`,
+        `    trigger="${trigger}"`,
+        "  ></craft-spot>",
+        `  <h2>${title}</h2>`,
+        `  <p>${body}</p>`,
+        `  <button type="button">${cta}</button>`,
+        "</div>",
       ].join("\n");
     case "svg":
       return svg;
@@ -827,7 +877,9 @@ function assertSnippetValid(snippet, tab, spotId) {
   if (tab === "react") {
     if (!text.includes('from "craft-spots/react"')) issues.push("missing craft-spots/react import");
     if (!text.includes("export function EmptyState()")) issues.push("missing EmptyState function");
-    if (!/return \(\s*<[A-Z][\w]*[\s\S]*\/>\s*\);/.test(text)) issues.push("JSX return is incomplete");
+    if (!/return \(\s*<div[\s\S]*<\/div>\s*\);/.test(text)) issues.push("JSX return is incomplete");
+    if (!/<h2>[\s\S]+<\/h2>/.test(text)) issues.push("missing empty-state title");
+    if (!/<button[\s\S]+<\/button>/.test(text)) issues.push("missing empty-state action");
     if (countChar(text, "{") !== countChar(text, "}")) issues.push("unbalanced braces");
     if (!text.trim().endsWith("}")) issues.push("missing closing function brace");
     if (/\n\/>;/.test(text) && !text.includes("/>\n  );")) issues.push("JSX close split from return");
@@ -837,16 +889,22 @@ function assertSnippetValid(snippet, tab, spotId) {
     if (!text.includes("<template>") || !text.includes("</template>")) issues.push("missing template");
     if (!text.includes(`name="${spotId}"`)) issues.push("missing spot name");
     if (!/<CraftSpot[\s\S]*\/>/.test(text)) issues.push("CraftSpot tag is incomplete");
+    if (!/<h2>[\s\S]+<\/h2>/.test(text)) issues.push("missing empty-state title");
+    if (!/<button[\s\S]+<\/button>/.test(text)) issues.push("missing empty-state action");
   } else if (tab === "svelte") {
     if (!text.includes("<script>")) issues.push("missing script");
     if (!text.includes("</" + "script>")) issues.push("missing script close");
     if (!text.includes(`name="${spotId}"`)) issues.push("missing spot name");
     if (!/<CraftSpot[\s\S]*\/>/.test(text)) issues.push("CraftSpot tag is incomplete");
+    if (!/<h2>[\s\S]+<\/h2>/.test(text)) issues.push("missing empty-state title");
+    if (!/<button[\s\S]+<\/button>/.test(text)) issues.push("missing empty-state action");
   } else if (tab === "wc") {
     if (!text.includes("<script type=\"module\"")) issues.push("missing module script");
     if (!text.includes("</" + "script>")) issues.push("missing script close");
     if (!text.includes(`name="${spotId}"`)) issues.push("missing spot name");
     if (!text.includes("</craft-spot>")) issues.push("missing craft-spot close");
+    if (!/<h2>[\s\S]+<\/h2>/.test(text)) issues.push("missing empty-state title");
+    if (!/<button[\s\S]+<\/button>/.test(text)) issues.push("missing empty-state action");
   } else if (tab === "svg") {
     if (!text.startsWith("<svg ")) issues.push("SVG must start with <svg");
     if (!text.trim().endsWith("</svg>")) issues.push("SVG must end with </svg>");

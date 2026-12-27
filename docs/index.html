@@ -965,7 +965,7 @@ import { EmptyInbox } from "craft-spots/react";
         const variant = state.variant;
         const trigger = state.motion;
         const svg = tab === "svg" ? CS.renderSpot(spot, { accent, theme, variant, trigger, width: 240, height: 180 }) : "";
-        const snippet = CS.buildSnippet(spot, tab, { accent, theme, variant, trigger, svg });
+        const snippet = CS.buildSnippet(spot, tab, { accent, theme, variant, trigger, svg, lang: state.lang });
         const check = CS.assertSnippetValid(snippet, tab, spot.id);
         if (!check.ok) {
           throw new Error("Invalid " + tab + " snippet: " + check.issues.join("; "));
@@ -1153,6 +1153,7 @@ import { EmptyInbox } from "craft-spots/react";
           variant: state.variant,
           theme: "auto",
           trigger: "hover",
+          lang: state.lang,
         });
       }
 

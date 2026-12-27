@@ -181,9 +181,19 @@ test("gallery snippets for every framework tab are copy-paste valid", () => {
         });
         const check = assertSnippetValid(snippet, tab, spot.id);
         assert.equal(check.ok, true, `${spot.id} ${variant} ${tab}: ${check.issues.join("; ")}\n${snippet}`);
+        if (tab !== "svg" && tab !== "prompt") {
+          const copy = getEmptyCopy(spot);
+          assert.match(snippet, new RegExp(copy.title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+          assert.match(snippet, new RegExp(copy.cta.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+        }
       }
     }
   }
+
+  const zhSnippet = buildSnippet(getSpot("empty-inbox"), "react", { lang: "zh" });
+  assert.match(zhSnippet, /还没有消息/);
+  assert.match(zhSnippet, /写消息/);
+  assert.equal(assertSnippetValid(zhSnippet, "react", "empty-inbox").ok, true);
 
   const broken = `export function EmptyState() {\n  return <EmptyInbox accent="#2563EB" variant="linear-micro-ui" theme="dark" trigger="hover"\n/>;`;
   const brokenCheck = assertSnippetValid(broken, "react", "empty-inbox");
@@ -252,6 +262,7 @@ test("each spot has a shareable page with copy-paste metadata", () => {
   assert.ok(fs.existsSync(path.join(ROOT, "docs/spots/index.html")));
   const pageJs = fs.readFileSync(path.join(ROOT, "docs/spot-page.js"), "utf8");
   assert.match(pageJs, /descriptionZh/);
+  assert.match(pageJs, /lang: state\.lang/);
   for (const spot of spots) {
     const pagePath = path.join(ROOT, "docs/spots", `${spot.id}.html`);
     assert.ok(fs.existsSync(pagePath), `missing spot page ${spot.id}`);

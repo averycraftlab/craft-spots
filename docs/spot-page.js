@@ -116,6 +116,7 @@
       theme: "auto",
       variant: state.variant,
       trigger: state.motion,
+      lang: state.lang,
       svg,
     });
     document.querySelectorAll(".tab").forEach((btn) => btn.classList.toggle("active", btn.dataset.tab === state.tab));

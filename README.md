@@ -13,7 +13,7 @@
 
 <br />
 
-![craft-spots animated hero grid](assets/hero-grid.gif)
+![craft-spots animated hero grid cycling all 6 SVG-native styles](assets/hero-grid.gif)
 
 ![craft-spots 6 SVG-native styles showcase](docs/assets/style-showcase.png)
 

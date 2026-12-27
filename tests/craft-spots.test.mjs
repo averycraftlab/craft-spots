@@ -317,6 +317,8 @@ test("public docs avoid internal review notes and stale library counts", () => {
   assert.match(readme, /docs\/og\.png/);
   assert.doesNotMatch(readme, /assets\/skill-blind\.png/);
   assert.match(readme, /assets\/hero-grid\.gif[\s\S]*docs\/assets\/style-showcase\.png/);
+  assert.ok(fs.existsSync(path.join(ROOT, "assets/hero-grid.gif")));
+  assert.ok(fs.statSync(path.join(ROOT, "assets/hero-grid.gif")).size < 2_000_000);
   assert.equal(readme.split("docs/assets/style-showcase.png").length - 1, 1);
   assert.match(readme, /## One illustration, 6 SVG-native styles/);
   const readmeZh = fs.readFileSync(path.join(ROOT, "README.zh-CN.md"), "utf8");

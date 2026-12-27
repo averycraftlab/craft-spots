@@ -130,28 +130,13 @@
   }
 
   function reactEmptyState() {
-    const spot = currentSpot();
-    const comp = spot.id.split("-").map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join("");
-    return [
-      "// npm install github:averycraftlab/craft-spots",
-      'import { ' + comp + ' } from "craft-spots/react";',
-      "",
-      "export function EmptyState() {",
-      "  return (",
-      '    <div className="empty">',
-      "      <" + comp,
-      '        accent="' + state.accent + '"',
-      '        variant="' + state.variant + '"',
-      '        theme="auto"',
-      '        trigger="' + state.motion + '"',
-      "      />",
-      "      <h2>" + state.heading.replaceAll('"', '\\"') + "</h2>",
-      "      <p>" + state.body.replaceAll('"', '\\"') + "</p>",
-      '      <button type="button">' + state.cta.replaceAll('"', '\\"') + "</button>",
-      "    </div>",
-      "  );",
-      "}",
-    ].join("\n");
+    return CS.buildSnippet(currentSpot(), "react", {
+      accent: state.accent,
+      variant: state.variant,
+      theme: themeFor(state.variant, state.theme),
+      trigger: state.motion,
+      copy: { title: state.heading, body: state.body, cta: state.cta },
+    });
   }
 
   async function copyText(btn, text) {
@@ -239,7 +224,7 @@
     });
     $("accentPicker").oninput = (e) => { state.accent = e.target.value; writeUrl(); render(); };
     $("themeBtn").textContent = state.theme === "dark" ? "Light surface" : "Dark surface";
-    $("motionBar").querySelectorAll("button").forEach((btn) => btn.classList.toggle("active", btn.dataset.motion === state.motion));
+    $("motionBar").querySelectorAll("button[data-motion]").forEach((btn) => btn.classList.toggle("active", btn.dataset.motion === state.motion));
     $("htmlSnippet").textContent = htmlPage();
     renderResults();
   }
@@ -271,7 +256,7 @@
   $("bodyInput").oninput = (e) => { state.body = e.target.value; $("previewBody").textContent = state.body; $("htmlSnippet").textContent = htmlPage(); markCustomCopy(); };
   $("ctaInput").oninput = (e) => { state.cta = e.target.value; $("previewCta").textContent = state.cta; $("htmlSnippet").textContent = htmlPage(); markCustomCopy(); };
   $("themeBtn").onclick = () => { state.theme = state.theme === "dark" ? "light" : "dark"; writeUrl(); render(); };
-  $("motionBar").querySelectorAll("button").forEach((btn) => {
+  $("motionBar").querySelectorAll("button[data-motion]").forEach((btn) => {
     btn.onclick = () => { state.motion = btn.dataset.motion; render(); };
   });
   $("copyHtmlBtn").onclick = (e) => copyText(e.currentTarget, htmlPage());

@@ -185,6 +185,15 @@ test("gallery snippets for every framework tab are copy-paste valid", () => {
           const copy = getEmptyCopy(spot);
           assert.match(snippet, new RegExp(copy.title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
           assert.match(snippet, new RegExp(copy.cta.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+          if (tab === "react") {
+            assert.match(snippet, /textAlign: "center"/);
+            assert.match(snippet, /maxWidth: "320px"/);
+            assert.match(snippet, /background: "#2563EB"/);
+          } else {
+            assert.match(snippet, /text-align: center/);
+            assert.match(snippet, /max-width: 320px/);
+            assert.match(snippet, /background: #2563EB/);
+          }
         }
       }
     }
@@ -193,7 +202,18 @@ test("gallery snippets for every framework tab are copy-paste valid", () => {
   const zhSnippet = buildSnippet(getSpot("empty-inbox"), "react", { lang: "zh" });
   assert.match(zhSnippet, /还没有消息/);
   assert.match(zhSnippet, /写消息/);
+  assert.match(zhSnippet, /textAlign: "center"/);
   assert.equal(assertSnippetValid(zhSnippet, "react", "empty-inbox").ok, true);
+
+  const linearSnippet = buildSnippet(getSpot("empty-inbox"), "wc", {
+    variant: "linear-micro-ui",
+    theme: "auto",
+    accent: "#F43F5E",
+  });
+  assert.match(linearSnippet, /background: #0A0B10/);
+  assert.match(linearSnippet, /color: #f8fafc/);
+  assert.match(linearSnippet, /background: #F43F5E/);
+  assert.equal(assertSnippetValid(linearSnippet, "wc", "empty-inbox").ok, true);
 
   const broken = `export function EmptyState() {\n  return <EmptyInbox accent="#2563EB" variant="linear-micro-ui" theme="dark" trigger="hover"\n/>;`;
   const brokenCheck = assertSnippetValid(broken, "react", "empty-inbox");
@@ -219,6 +239,8 @@ test("public docs avoid internal review notes and stale library counts", () => {
   const readme = fs.readFileSync(path.join(ROOT, "README.md"), "utf8");
   assert.match(readme, /npx skills add averycraftlab\/craft-spots/);
   assert.match(readme, /108 illustrations/);
+  assert.match(readme, /textAlign: "center"/);
+  assert.match(readme, /Compose message/);
   const gallery = fs.readFileSync(path.join(ROOT, "docs/index.html"), "utf8");
   assert.match(gallery, /npx skills add averycraftlab\/craft-spots/);
   assert.match(gallery, /Copy Install Command/);
@@ -263,6 +285,8 @@ test("each spot has a shareable page with copy-paste metadata", () => {
   const pageJs = fs.readFileSync(path.join(ROOT, "docs/spot-page.js"), "utf8");
   assert.match(pageJs, /descriptionZh/);
   assert.match(pageJs, /lang: state\.lang/);
+  assert.match(pageJs, /button\[data-motion\]/);
+  assert.match(pageJs, /theme: themeFor\(state\.variant, state\.theme\)/);
   for (const spot of spots) {
     const pagePath = path.join(ROOT, "docs/spots", `${spot.id}.html`);
     assert.ok(fs.existsSync(pagePath), `missing spot page ${spot.id}`);
@@ -272,6 +296,7 @@ test("each spot has a shareable page with copy-paste metadata", () => {
     assert.match(html, /Copy SVG/);
     assert.match(html, /Copy snippet/);
     assert.match(html, /spot-page\.js/);
+    assert.match(html, /data-motion="hover"/);
     assert.match(html, /id="spotEmptyTitle"/);
     assert.match(html, /id="spotEmptyBody"/);
     assert.match(html, new RegExp(spot.emptyCopy.title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
@@ -295,6 +320,8 @@ test("empty-state playground can place any spot and copy a runnable HTML page", 
   assert.match(js, /searchSpots/);
   assert.match(js, /getEmptyCopy/);
   assert.match(js, /spot-thumb/);
+  assert.match(js, /buildSnippet/);
+  assert.match(js, /button\[data-motion\]/);
   assert.match(js, /linear-micro-ui/);
   assert.match(js, /monochrome-glass/);
   assert.match(js, /bgDark/);

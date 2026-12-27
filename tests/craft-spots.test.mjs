@@ -466,6 +466,18 @@ test("every spot ships product empty-state copy distinct from the drawing descri
   assert.match(gallery, /\$\("modalDesc"\)\.textContent = modalCopy\.body/);
   assert.doesNotMatch(gallery, /\$\("modalDesc"\)\.textContent = spot\.description/);
   assert.match(gallery, /modalContextCta"\)\.textContent = modalCopy\.cta/);
+  assert.match(gallery, /themeDark: "深色"/);
+  assert.match(gallery, /skillNav: "安装 Agent Skill"/);
+  assert.match(gallery, /motionHover: "悬停"/);
+  assert.match(gallery, /motionAlways: "始终开启"/);
+  assert.match(gallery, /motionStatic: "静止"/);
+  assert.match(gallery, /switchDark: "切换深色"/);
+  assert.match(gallery, /copySnippet: "复制代码"/);
+  assert.match(gallery, /downloadSvgBtn: "下载 SVG"/);
+  assert.match(gallery, /downloadPng: "下载 2× PNG"/);
+  assert.match(gallery, /motionLabel: "动效"/);
+  assert.match(gallery, /#openPageBtn \{ white-space: nowrap/);
+  assert.doesNotMatch(gallery, /\$\("modalMotionText"\)\.textContent = "Motion: " \+ spot\.motionSummary/);
   const bundle = fs.readFileSync(path.join(ROOT, "docs/spots-bundle.js"), "utf8");
   assert.match(bundle, /"emptyCopy":/);
   assert.match(bundle, /Too many requests/);

@@ -448,6 +448,9 @@
       gap: 12px;
       margin-bottom: 18px;
     }
+    .modal-head > div:first-child { min-width: 0; }
+    .modal-head-actions { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
+    #openPageBtn { white-space: nowrap; flex-shrink: 0; }
     .modal-head h2 { margin: 0 0 4px; font-size: 20px; letter-spacing: -0.02em; }
     .modal-head p { margin: 0; font-size: 13px; color: var(--text-muted); }
     .modal-preview {
@@ -667,7 +670,7 @@ import { EmptyInbox } from "craft-spots/react";
           <h2 id="modalTitle">Spot Name</h2>
           <p id="modalDesc">Description</p>
         </div>
-        <div style="display:flex;gap:8px;align-items:center">
+        <div class="modal-head-actions">
           <a class="btn" id="openPageBtn" href="./spots/empty-inbox.html">Open page</a>
           <button class="btn" id="closeModalBtn" type="button">✕</button>
         </div>
@@ -757,6 +760,19 @@ import { EmptyInbox } from "craft-spots/react";
           skillDesc: "Run this command in your project to install the craft-spots skill for Claude Code, Codex, Cursor, and other agents. It copies the engine, design grammar, and headless-Chrome visual self-check. Restart the agent after install.",
           copySkill: "Copy Install Command",
           showing: (n) => "Showing " + n + " illustrations (" + state.variant + ")",
+          themeDark: "Dark",
+          themeLight: "Light",
+          skillNav: "Install Agent Skill",
+          motionHover: "Hover",
+          motionAlways: "Always On",
+          motionStatic: "Static",
+          switchDark: "Switch Dark",
+          switchLight: "Switch Light",
+          motionLabel: "Motion",
+          copySnippet: "Copy Snippet",
+          downloadSvgBtn: "Download SVG",
+          downloadPng: "Download 2× PNG",
+          copied: "Copied ✓",
         },
         zh: {
           badge: "✦ 108 张插画 × 6 套大厂风格 = 648 款动态场景插画 · MIT 协议",
@@ -782,6 +798,19 @@ import { EmptyInbox } from "craft-spots/react";
           skillDesc: "在项目里运行下面这条命令，即可为 Claude Code、Codex、Cursor 等智能体安装 craft-spots Skill。它会复制渲染引擎、画风规则和无头 Chrome 视觉自检。安装后请重启智能体。",
           copySkill: "复制安装命令",
           showing: (n) => "共显示 " + n + " 张插画（当前画风：" + state.variant + "）",
+          themeDark: "深色",
+          themeLight: "浅色",
+          skillNav: "安装 Agent Skill",
+          motionHover: "悬停",
+          motionAlways: "始终开启",
+          motionStatic: "静止",
+          switchDark: "切换深色",
+          switchLight: "切换浅色",
+          motionLabel: "动效",
+          copySnippet: "复制代码",
+          downloadSvgBtn: "下载 SVG",
+          downloadPng: "下载 2× PNG",
+          copied: "已复制 ✓",
         },
       };
 
@@ -988,7 +1017,9 @@ import { EmptyInbox } from "craft-spots/react";
         $("modalDesc").textContent = modalCopy.body || "";
         $("modalIdBadge").textContent = spot.id + " · " + state.variant;
         $("openPageBtn").href = spotPageUrl(spot.id);
-        $("modalMotionText").textContent = "Motion: " + spot.motionSummary;
+        $("modalMotionText").textContent = state.lang === "zh"
+          ? i18n.zh.motionLabel + "：" + spot.motionSummary
+          : i18n.en.motionLabel + ": " + spot.motionSummary;
         $("modalContextTitle").textContent = modalCopy.title || (state.lang === "zh" ? spot.nameZh : spot.name);
         $("modalContextBody").textContent = modalCopy.body || "";
         if ($("modalContextCta")) {
@@ -1000,7 +1031,7 @@ import { EmptyInbox } from "craft-spots/react";
         const preview = $("modalPreview");
         preview.className = "modal-preview " + (effTheme === "dark" ? "preview-dark" : "preview-light");
         preview.style.background = getStageBg(state.variant, state.modalTheme);
-        $("modalThemeToggle").textContent = state.modalTheme === "dark" ? "Switch Light" : "Switch Dark";
+        $("modalThemeToggle").textContent = state.modalTheme === "dark" ? i18n[state.lang].switchLight : i18n[state.lang].switchDark;
 
         $("modalSvgHost").innerHTML = CS.renderSpot(spot, {
           accent: state.accent,
@@ -1086,6 +1117,14 @@ import { EmptyInbox } from "craft-spots/react";
         $("skillTitle").textContent = t.skillTitle;
         $("skillDesc").textContent = t.skillDesc;
         $("copySkillBtn").textContent = t.copySkill;
+        $("themeBtn").textContent = state.theme === "light" ? t.themeDark : t.themeLight;
+        $("skillNavBtn").textContent = t.skillNav;
+        $("motionBar").querySelector('[data-motion="hover"]').textContent = t.motionHover;
+        $("motionBar").querySelector('[data-motion="always"]').textContent = t.motionAlways;
+        $("motionBar").querySelector('[data-motion="none"]').textContent = t.motionStatic;
+        $("copyCodeBtn").textContent = t.copySnippet;
+        $("downloadSvgBtn").textContent = t.downloadSvgBtn;
+        $("downloadPngBtn").textContent = t.downloadPng;
         $("langBtn").textContent = state.lang === "en" ? "中文" : "EN";
         syncStyleBarLabels();
         renderCategories();
@@ -1200,7 +1239,7 @@ import { EmptyInbox } from "craft-spots/react";
       $("themeBtn").onclick = () => {
         state.theme = state.theme === "light" ? "dark" : "light";
         document.documentElement.setAttribute("data-theme", state.theme);
-        $("themeBtn").textContent = state.theme === "light" ? "Dark" : "Light";
+        $("themeBtn").textContent = state.theme === "light" ? i18n[state.lang].themeDark : i18n[state.lang].themeLight;
         renderGrid();
         renderHeroPreview();
         writeUrl();
@@ -1246,21 +1285,21 @@ import { EmptyInbox } from "craft-spots/react";
       $("copyCodeBtn").onclick = async () => {
         await navigator.clipboard.writeText($("modalCode").textContent);
         const orig = $("copyCodeBtn").textContent;
-        $("copyCodeBtn").textContent = "Copied ✓";
+        $("copyCodeBtn").textContent = i18n[state.lang].copied;
         setTimeout(() => ($("copyCodeBtn").textContent = orig), 1400);
       };
 
       $("copySkillBtn").onclick = async () => {
         await navigator.clipboard.writeText($("skillPromptBox").textContent);
         const orig = $("copySkillBtn").textContent;
-        $("copySkillBtn").textContent = "Copied ✓";
+        $("copySkillBtn").textContent = i18n[state.lang].copied;
         setTimeout(() => ($("copySkillBtn").textContent = orig), 1400);
       };
 
       $("copyInstallBtn").onclick = async () => {
         await navigator.clipboard.writeText($("installCmd").textContent);
         const orig = $("copyInstallBtn").textContent;
-        $("copyInstallBtn").textContent = "Copied ✓";
+        $("copyInstallBtn").textContent = i18n[state.lang].copied;
         setTimeout(() => ($("copyInstallBtn").textContent = orig), 1400);
       };
 
@@ -1268,7 +1307,7 @@ import { EmptyInbox } from "craft-spots/react";
         const href = state.activeSpot ? spotPageUrl(state.activeSpot.id) : location.href;
         await navigator.clipboard.writeText(href);
         const orig = $("copyLinkBtn").textContent;
-        $("copyLinkBtn").textContent = "Copied ✓";
+        $("copyLinkBtn").textContent = i18n[state.lang].copied;
         setTimeout(() => ($("copyLinkBtn").textContent = orig), 1400);
       };
 

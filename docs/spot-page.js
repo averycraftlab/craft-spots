@@ -16,7 +16,85 @@
     lang: "en",
   };
 
+  const i18n = {
+    en: {
+      allSpots: "All 108 spots",
+      example: "Empty-state example",
+      tryPlayground: "Try in empty state",
+      hover: "Hover",
+      always: "Always on",
+      none: "Static",
+      darkSurface: "Dark surface",
+      lightSurface: "Light surface",
+      copySvg: "Copy SVG",
+      downloadSvg: "Download SVG",
+      downloadPng: "Download PNG",
+      copyLink: "Copy page link",
+      copySnippet: "Copy snippet",
+      related: "More in this category",
+      copied: "Copied",
+      accent: "Accent",
+      installNote: 'Packages are not on npm yet. Install with <code>npm install github:averycraftlab/craft-spots</code>, or paste the web component snippet.',
+    },
+    zh: {
+      allSpots: "全部 108 张插画",
+      example: "打开空状态示例",
+      tryPlayground: "放进空状态里试试",
+      hover: "悬停",
+      always: "始终开启",
+      none: "静止",
+      darkSurface: "深色背景",
+      lightSurface: "浅色背景",
+      copySvg: "复制 SVG",
+      downloadSvg: "下载 SVG",
+      downloadPng: "下载 PNG",
+      copyLink: "复制页面链接",
+      copySnippet: "复制代码",
+      related: "同类更多",
+      copied: "已复制",
+      accent: "主色",
+      installNote: '目前尚未发布到 npm。可用 <code>npm install github:averycraftlab/craft-spots</code> 安装，或粘贴网页组件代码。',
+    },
+  };
+
   const $ = (id) => document.getElementById(id);
+
+  function t() {
+    return i18n[state.lang] || i18n.en;
+  }
+
+  function categoryLabel() {
+    const cat = (CS.CATEGORIES || []).find((c) => c.id === spot.category);
+    if (!cat) return "";
+    return state.lang === "zh" ? (cat.nameZh || cat.name) : cat.name;
+  }
+
+  function applyChrome() {
+    const copy = t();
+    const allSpots = document.querySelector('.nav a[href="../index.html"]');
+    const example = document.querySelector('.nav a[href="../example.html"]');
+    if (allSpots) allSpots.textContent = copy.allSpots;
+    if (example) example.textContent = copy.example;
+    if ($("tryPlaygroundBtn")) $("tryPlaygroundBtn").textContent = copy.tryPlayground;
+    const hoverBtn = document.querySelector('#motionBar [data-motion="hover"]');
+    const alwaysBtn = document.querySelector('#motionBar [data-motion="always"]');
+    const noneBtn = document.querySelector('#motionBar [data-motion="none"]');
+    if (hoverBtn) hoverBtn.textContent = copy.hover;
+    if (alwaysBtn) alwaysBtn.textContent = copy.always;
+    if (noneBtn) noneBtn.textContent = copy.none;
+    if ($("themeBtn")) $("themeBtn").textContent = state.theme === "dark" ? copy.lightSurface : copy.darkSurface;
+    if ($("copySvgBtn")) $("copySvgBtn").textContent = copy.copySvg;
+    if ($("downloadSvgBtn")) $("downloadSvgBtn").textContent = copy.downloadSvg;
+    if ($("downloadPngBtn")) $("downloadPngBtn").textContent = copy.downloadPng;
+    if ($("copyLinkBtn")) $("copyLinkBtn").textContent = copy.copyLink;
+    if ($("copySnippetBtn")) $("copySnippetBtn").textContent = copy.copySnippet;
+    const relatedHeading = document.querySelector(".related h2");
+    if (relatedHeading) relatedHeading.textContent = copy.related;
+    const categoryNote = $("spotMotion") && $("spotMotion").nextElementSibling;
+    if (categoryNote && categoryNote.classList.contains("note")) categoryNote.textContent = categoryLabel();
+    const installNote = [...document.querySelectorAll(".hero p.note")].find((note) => note.id !== "spotMotion" && note !== categoryNote);
+    if (installNote) installNote.innerHTML = copy.installNote;
+  }
 
   function themeFor(variant, theme) {
     return CS.getStyleMeta(variant).surface === "dark" ? "dark" : theme;
@@ -61,7 +139,7 @@
   async function copyText(btn, text) {
     await navigator.clipboard.writeText(text);
     const orig = btn.textContent;
-    btn.textContent = "Copied";
+    btn.textContent = t().copied;
     setTimeout(() => { btn.textContent = orig; }, 1200);
   }
 
@@ -95,6 +173,7 @@
     $("spotMotion").textContent = spot.motionSummary || "";
     if ($("langBtn")) $("langBtn").textContent = state.lang === "zh" ? "EN" : "中文";
     document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
+    applyChrome();
     $("spotId").textContent = spot.id + " · " + state.variant;
     if ($("tryPlaygroundBtn")) {
       const params = new URLSearchParams();
@@ -112,12 +191,11 @@
     });
     $("swatches").innerHTML = Object.values(CS.PALETTES).map((p) =>
       '<button type="button" class="swatch' + (p.hex.toLowerCase() === state.accent.toLowerCase() ? " active" : "") + '" data-hex="' + p.hex + '" style="background:' + p.hex + '" title="' + p.name + '"></button>'
-    ).join("") + '<input id="accentPicker" type="color" value="' + state.accent + '" title="Accent" />';
+    ).join("") + '<input id="accentPicker" type="color" value="' + state.accent + '" title="' + t().accent + '" />';
     $("swatches").querySelectorAll("[data-hex]").forEach((btn) => {
       btn.onclick = () => { state.accent = btn.dataset.hex; writeUrl(); render(); };
     });
     $("accentPicker").oninput = (e) => { state.accent = e.target.value; writeUrl(); render(); };
-    $("themeBtn").textContent = state.theme === "dark" ? "Light surface" : "Dark surface";
     $("motionBar").querySelectorAll("button[data-motion]").forEach((btn) => btn.classList.toggle("active", btn.dataset.motion === state.motion));
     const svg = currentSvg(240, 180, state.motion);
     $("snippet").textContent = state.tab === "svg" ? svg : CS.buildSnippet(spot, state.tab, {
@@ -144,7 +222,8 @@
         height: 180,
         scopeId: "rel-" + s.id,
       });
-      return '<a href="./' + s.id + ".html" + relatedQuery + '" style="background:' + relatedBg + ";color:" + relatedFg + '"><div>' + svgRel + "</div><span>" + s.name + "</span></a>";
+      const relatedName = state.lang === "zh" ? (s.nameZh || s.name) : s.name;
+      return '<a href="./' + s.id + ".html" + relatedQuery + '" style="background:' + relatedBg + ";color:" + relatedFg + '"><div>' + svgRel + "</div><span>" + relatedName + "</span></a>";
     }).join("");
   }
 
@@ -153,7 +232,7 @@
     const tryLink = document.createElement("a");
     tryLink.className = "btn";
     tryLink.id = "tryPlaygroundBtn";
-    tryLink.textContent = "Try in empty state";
+    tryLink.textContent = t().tryPlayground;
     nav.insertBefore(tryLink, nav.lastElementChild);
   }
 

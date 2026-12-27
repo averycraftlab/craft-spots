@@ -283,18 +283,22 @@
   function tokenizeWrapUnits(text) {
     const units = [];
     let word = "";
+    let pendingSpace = false;
     const flushWord = () => {
       if (word) {
-        units.push({ text: word, glue: units.length ? "space" : "" });
+        units.push({ text: word, glue: pendingSpace && units.length ? "space" : "" });
         word = "";
+        pendingSpace = false;
       }
     };
     for (const ch of String(text || "")) {
       if (/\s/.test(ch)) {
         flushWord();
+        pendingSpace = units.length > 0;
       } else if (isBreakableChar(ch)) {
         flushWord();
-        units.push({ text: ch, glue: "" });
+        units.push({ text: ch, glue: pendingSpace && units.length ? "space" : "" });
+        pendingSpace = false;
       } else {
         word += ch;
       }

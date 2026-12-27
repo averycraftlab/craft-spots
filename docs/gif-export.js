@@ -276,15 +276,166 @@
     return encodeGif(frames, WIDTH, HEIGHT, delayCs);
   }
 
-  async function downloadSpotGif(options) {
-    const bytes = await renderSpotGif(options.svgMarkup, options.background);
+  function wrapText(ctx, text, maxWidth) {
+    const words = String(text || "").split(/\s+/).filter(Boolean);
+    if (!words.length) return [];
+    const lines = [];
+    let line = words[0];
+    for (let i = 1; i < words.length; i++) {
+      const next = line + " " + words[i];
+      if (ctx.measureText(next).width <= maxWidth) line = next;
+      else {
+        lines.push(line);
+        line = words[i];
+      }
+    }
+    lines.push(line);
+    return lines;
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    const radius = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + radius, y);
+    ctx.arcTo(x + w, y, x + w, y + h, radius);
+    ctx.arcTo(x + w, y + h, x, y + h, radius);
+    ctx.arcTo(x, y + h, x, y, radius);
+    ctx.arcTo(x, y, x + w, y, radius);
+    ctx.closePath();
+  }
+
+  function drawEmptyState(ctx, spotCanvas, options) {
+    const width = options.width;
+    const height = options.height;
+    const dark = options.theme === "dark";
+    ctx.fillStyle = options.background;
+    ctx.fillRect(0, 0, width, height);
+
+    const spotW = 280;
+    const spotH = 210;
+    const spotX = Math.round((width - spotW) / 2);
+    const spotY = 28;
+    ctx.drawImage(spotCanvas, spotX, spotY, spotW, spotH);
+
+    ctx.textAlign = "center";
+    ctx.textBaseline = "top";
+    ctx.fillStyle = dark ? "#f8fafc" : "#18181b";
+    ctx.font = "700 22px Inter, ui-sans-serif, system-ui, sans-serif";
+    const titleLines = wrapText(ctx, options.heading, 360);
+    let y = spotY + spotH + 16;
+    for (const line of titleLines) {
+      ctx.fillText(line, width / 2, y);
+      y += 28;
+    }
+
+    ctx.fillStyle = dark ? "#94a3b8" : "#71717a";
+    ctx.font = "400 14px Inter, ui-sans-serif, system-ui, sans-serif";
+    const bodyLines = wrapText(ctx, options.body, 320);
+    y += 4;
+    for (const line of bodyLines) {
+      ctx.fillText(line, width / 2, y);
+      y += 21;
+    }
+
+    const cta = String(options.cta || "Continue");
+    ctx.font = "600 14px Inter, ui-sans-serif, system-ui, sans-serif";
+    const btnW = Math.max(96, Math.ceil(ctx.measureText(cta).width) + 28);
+    const btnH = 34;
+    const btnX = Math.round((width - btnW) / 2);
+    const btnY = y + 12;
+    ctx.fillStyle = options.accent || "#2563EB";
+    roundRect(ctx, btnX, btnY, btnW, btnH, 9);
+    ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    ctx.textBaseline = "middle";
+    ctx.fillText(cta, width / 2, btnY + btnH / 2);
+  }
+
+  async function captureEmptyStateFrames(options) {
+    const width = options.width || 480;
+    const height = options.height || 560;
+    const background = options.background || "#f8fafc";
+    const host = document.createElement("div");
+    host.setAttribute("aria-hidden", "true");
+    host.style.cssText = "position:fixed;left:-10000px;top:0;width:280px;height:210px;pointer-events:none;";
+    host.innerHTML = options.svgMarkup;
+    document.body.appendChild(host);
+    const svgEl = host.querySelector("svg");
+    if (!svgEl) {
+      host.remove();
+      throw new Error("GIF export needs an SVG spot");
+    }
+    svgEl.setAttribute("width", "280");
+    svgEl.setAttribute("height", "210");
+    const style = svgEl.querySelector("style");
+    if (style) style.textContent = stripReducedMotion(style.textContent);
+
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    const anims = svgEl.getAnimations({ subtree: true });
+    anims.forEach((anim) => anim.pause());
+
+    const spotCanvas = document.createElement("canvas");
+    spotCanvas.width = 280;
+    spotCanvas.height = 210;
+    const spotCtx = spotCanvas.getContext("2d", { willReadFrequently: true });
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    const frames = [];
+    const frameCount = Math.round(DURATION_MS / FRAME_MS);
+    try {
+      for (let i = 0; i < frameCount; i++) {
+        anims.forEach((anim) => {
+          anim.currentTime = i * FRAME_MS;
+        });
+        svgEl.getBoundingClientRect();
+        const img = await loadSvgImage(bakeFrame(svgEl));
+        spotCtx.fillStyle = background;
+        spotCtx.fillRect(0, 0, 280, 210);
+        spotCtx.drawImage(img, 0, 0, 280, 210);
+        drawEmptyState(ctx, spotCanvas, {
+          width,
+          height,
+          background,
+          theme: options.theme,
+          heading: options.heading,
+          body: options.body,
+          cta: options.cta,
+          accent: options.accent,
+        });
+        frames.push(ctx.getImageData(0, 0, width, height).data);
+      }
+    } finally {
+      host.remove();
+    }
+    return { frames, width, height };
+  }
+
+  async function renderEmptyStateGif(options) {
+    const captured = await captureEmptyStateFrames(options);
+    const delayCs = Math.max(2, Math.round(FRAME_MS / 10));
+    return encodeGif(captured.frames, captured.width, captured.height, delayCs);
+  }
+
+  async function downloadBlob(filename, bytes) {
     const blob = new Blob([bytes], { type: "image/gif" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = options.filename || "spot.gif";
+    a.download = filename || "spot.gif";
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1500);
     return blob;
+  }
+
+  async function downloadSpotGif(options) {
+    const bytes = await renderSpotGif(options.svgMarkup, options.background);
+    return downloadBlob(options.filename || "spot.gif", bytes);
+  }
+
+  async function downloadEmptyStateGif(options) {
+    const bytes = await renderEmptyStateGif(options);
+    return downloadBlob(options.filename || "empty-state.gif", bytes);
   }
 
   global.CraftSpotsGif = {
@@ -293,5 +444,7 @@
     parseRgb,
     renderSpotGif,
     downloadSpotGif,
+    renderEmptyStateGif,
+    downloadEmptyStateGif,
   };
 })(window);

@@ -280,6 +280,7 @@ test("public docs avoid internal review notes and stale library counts", () => {
   assert.match(example, /buildSnippet\(CS\.getSpot\(id \|\| state\.selected\), "react"/);
   assert.match(example, /getEmptyCopy/);
   assert.match(example, /complete empty state/);
+  assert.match(example, /#snippet \{[^}]*white-space:\s*pre-wrap/);
   assert.match(readme, /<craft-spot[\s\S]*name="empty-inbox"/);
   assert.match(readme, /No messages yet/);
   assert.match(readme, /You are live/);
@@ -461,6 +462,8 @@ test("empty-state playground can place any spot and copy a runnable HTML page", 
   assert.match(js, /ArrowDown/);
   assert.doesNotMatch(js, /body: spot\.description/);
   assert.ok(fs.existsSync(path.join(ROOT, "docs/playground.css")));
+  const playgroundCss = fs.readFileSync(path.join(ROOT, "docs/playground.css"), "utf8");
+  assert.match(playgroundCss, /#htmlSnippet \{[^}]*white-space:\s*pre-wrap/);
   const sitemap = fs.readFileSync(path.join(ROOT, "docs/sitemap.xml"), "utf8");
   assert.match(sitemap, /playground\.html/);
 });

@@ -49,6 +49,13 @@
     .snippet-wrap h2 { margin: 0 0 8px; font-size: 16px; }
     .snippet-wrap p { margin: 0 0 10px; color: var(--muted); font-size: 13px; }
     pre { margin: 0; padding: 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--code-bg); color: var(--code); overflow: auto; font-size: 12.5px; line-height: 1.5; white-space: pre; }
+    @media (max-width: 720px) {
+      #snippet {
+        white-space: pre-wrap;
+        overflow-wrap: break-word;
+        overflow-x: hidden;
+      }
+    }
     .snippet-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
   </style>
 </head>

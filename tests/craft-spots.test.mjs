@@ -415,7 +415,10 @@ test("each spot has a shareable page with copy-paste metadata", () => {
   assert.match(ogWriter, /escapeHtml\(copy\.cta\)/);
   assert.doesNotMatch(ogWriter, /spot\.description/);
   assert.match(pageJs, /downloadPngBtn/);
+  assert.match(pageJs, /downloadGifBtn/);
   assert.match(pageJs, /spot\.id \+ "-" \+ state\.variant \+ "@2x\.png"/);
+  assert.match(pageJs, /currentSvg\(480, 360, "always"\)/);
+  assert.match(pageJs, /downloadGif: "下载 GIF"/);
   assert.match(pageJs, /allSpots: "全部 108 张插画"/);
   assert.match(pageJs, /example: "打开空状态示例"/);
   assert.match(pageJs, /tryPlayground: "放进空状态里试试"/);
@@ -438,6 +441,8 @@ test("each spot has a shareable page with copy-paste metadata", () => {
     const html = fs.readFileSync(pagePath, "utf8");
     assert.match(html, new RegExp(`data-spot="${spot.id}"`));
     assert.match(html, /og:image/);
+    assert.match(html, /id="downloadGifBtn"/);
+    assert.match(html, /gif-export\.js/);
     const shareTitle = `${spot.emptyCopy.title} — craft-spots`.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     const shareBody = spot.emptyCopy.body.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     const drawing = spot.description.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -583,6 +588,14 @@ test("every spot ships product empty-state copy distinct from the drawing descri
   assert.match(gallery, /copySnippet: "复制代码"/);
   assert.match(gallery, /downloadSvgBtn: "下载 SVG"/);
   assert.match(gallery, /downloadPng: "下载 2× PNG"/);
+  assert.match(gallery, /downloadGif: "下载 GIF"/);
+  assert.match(gallery, /id="downloadGifBtn"/);
+  assert.match(gallery, /gif-export\.js/);
+  assert.match(gallery, /trigger: "always"/);
+  const gifExport = fs.readFileSync(path.join(ROOT, "docs/gif-export.js"), "utf8");
+  assert.match(gifExport, /GIF89a/);
+  assert.match(gifExport, /NETSCAPE2.0/);
+  assert.match(gifExport, /trigger: "always"|getAnimations/);
   assert.match(gallery, /motionLabel: "动效"/);
   assert.match(gallery, /#openPageBtn \{ white-space: nowrap/);
   assert.doesNotMatch(gallery, /\$\("modalMotionText"\)\.textContent = "Motion: " \+ spot\.motionSummary/);

@@ -38,8 +38,9 @@ function categoryName(id) {
 }
 
 function pageHtml(spot) {
-  const title = `${spot.name} — craft-spots`;
-  const desc = `${spot.description} Animated UI spot illustration in 6 SVG-native styles. Recolor, copy, and download.`;
+  const copy = getEmptyCopy(spot) || { title: spot.name, body: "" };
+  const title = `${copy.title} — craft-spots`;
+  const desc = copy.body;
   const url = `${SITE}/spots/${spot.id}.html`;
   const image = `${SITE}/spots/og/${spot.id}.png`;
   return `<!doctype html>
@@ -57,6 +58,9 @@ function pageHtml(spot) {
   <meta property="og:url" content="${url}" />
   <meta property="og:image" content="${image}" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${escapeHtml(title)}" />
+  <meta name="twitter:description" content="${escapeHtml(desc)}" />
+  <meta name="twitter:image" content="${image}" />
   <link rel="stylesheet" href="../spot-page.css" />
 </head>
 <body data-spot="${spot.id}">

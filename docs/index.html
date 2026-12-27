@@ -299,13 +299,11 @@
     /* Category Pills */
     .categories {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
-      overflow-x: auto;
+      overflow: visible;
       padding: 10px 0 6px;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
     }
-    .categories::-webkit-scrollbar { display: none; }
     .cat-pill {
       white-space: nowrap;
       padding: 6px 12px;

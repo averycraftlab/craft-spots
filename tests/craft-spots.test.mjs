@@ -467,6 +467,8 @@ test("empty-state playground can place any spot and copy a runnable HTML page", 
   assert.match(js, /craft-spot/);
   assert.match(js, /searchSpots/);
   assert.doesNotMatch(js, /searchSpots\(state\.query\)\.slice\(0,\s*8\)/);
+  assert.match(js, /CS\.CATEGORIES/);
+  assert.match(js, /picker-group-label/);
   assert.match(js, /getEmptyCopy/);
   assert.match(js, /spot-thumb/);
   assert.match(js, /id="pickerEmpty"/);

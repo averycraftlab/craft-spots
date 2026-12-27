@@ -195,18 +195,22 @@
       return;
     }
     results.classList.remove("is-empty");
-    results.innerHTML = matches.map((spot) => {
-      const svg = CS.renderSpot(spot, {
-        accent: state.accent,
-        theme: themeFor(state.variant, state.theme),
-        variant: state.variant,
-        trigger: "none",
-        width: 56,
-        height: 42,
-        scopeId: "pick-" + spot.id + "-" + state.variant,
-      });
-      return '<button type="button" role="option" aria-label="' + escapeHtml(spot.name) + '" aria-selected="' + (spot.id === state.spotId ? "true" : "false") + '" class="' + (spot.id === state.spotId ? "active" : "") + '" data-id="' + spot.id + '"><span class="spot-thumb" aria-hidden="true"' + thumbStyle + ">" + svg + '</span><span class="spot-label"><strong>' + escapeHtml(spot.name) + '</strong><span>' + escapeHtml(spot.id) + "</span></span></button>";
-        }).join("");
+    results.innerHTML = CS.CATEGORIES.map((category) => {
+      const group = matches.filter((spot) => spot.category === category.id);
+      if (!group.length) return "";
+      return '<div class="picker-group-label">' + escapeHtml(category.name) + "</div>" + group.map((spot) => {
+        const svg = CS.renderSpot(spot, {
+          accent: state.accent,
+          theme: themeFor(state.variant, state.theme),
+          variant: state.variant,
+          trigger: "none",
+          width: 56,
+          height: 42,
+          scopeId: "pick-" + spot.id + "-" + state.variant,
+        });
+        return '<button type="button" role="option" aria-label="' + escapeHtml(spot.name) + '" aria-selected="' + (spot.id === state.spotId ? "true" : "false") + '" class="' + (spot.id === state.spotId ? "active" : "") + '" data-id="' + spot.id + '"><span class="spot-thumb" aria-hidden="true"' + thumbStyle + ">" + svg + '</span><span class="spot-label"><strong>' + escapeHtml(spot.name) + '</strong><span>' + escapeHtml(spot.id) + "</span></span></button>";
+      }).join("");
+    }).join("");
     results.querySelectorAll("button[data-id]").forEach((btn) => {
       btn.onclick = () => selectSpot(btn.dataset.id);
     });

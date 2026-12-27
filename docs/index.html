@@ -1126,9 +1126,8 @@ import { EmptyInbox } from "craft-spots/react";
           btn.onclick = async (e) => {
             e.stopPropagation();
             await navigator.clipboard.writeText(currentSvg(btn.dataset.copy));
-            const orig = btn.textContent;
             btn.textContent = "Copied";
-            setTimeout(() => (btn.textContent = orig), 1200);
+            setTimeout(() => (btn.textContent = i18n[state.lang].copySvg), 1200);
           };
         });
         grid.querySelectorAll("[data-dl]").forEach((btn) => {
@@ -1487,38 +1486,33 @@ import { EmptyInbox } from "craft-spots/react";
 
       $("copyCodeBtn").onclick = async () => {
         await navigator.clipboard.writeText($("modalCode").textContent);
-        const orig = $("copyCodeBtn").textContent;
         $("copyCodeBtn").textContent = i18n[state.lang].copied;
-        setTimeout(() => ($("copyCodeBtn").textContent = orig), 1400);
+        setTimeout(() => ($("copyCodeBtn").textContent = i18n[state.lang].copySnippet), 1400);
       };
 
       $("copyHeroSnippetBtn").onclick = async () => {
         await navigator.clipboard.writeText($("heroInstallSnippet").textContent);
-        const orig = $("copyHeroSnippetBtn").textContent;
         $("copyHeroSnippetBtn").textContent = i18n[state.lang].copied;
-        setTimeout(() => ($("copyHeroSnippetBtn").textContent = orig), 1400);
+        setTimeout(() => ($("copyHeroSnippetBtn").textContent = i18n[state.lang].copyUseSnippet), 1400);
       };
 
       $("copySkillBtn").onclick = async () => {
         await navigator.clipboard.writeText($("skillPromptBox").textContent);
-        const orig = $("copySkillBtn").textContent;
         $("copySkillBtn").textContent = i18n[state.lang].copied;
-        setTimeout(() => ($("copySkillBtn").textContent = orig), 1400);
+        setTimeout(() => ($("copySkillBtn").textContent = i18n[state.lang].copySkill), 1400);
       };
 
       $("copyInstallBtn").onclick = async () => {
         await navigator.clipboard.writeText($("installCmd").textContent);
-        const orig = $("copyInstallBtn").textContent;
         $("copyInstallBtn").textContent = i18n[state.lang].copied;
-        setTimeout(() => ($("copyInstallBtn").textContent = orig), 1400);
+        setTimeout(() => ($("copyInstallBtn").textContent = i18n[state.lang].copyInstall), 1400);
       };
 
       $("copyLinkBtn").onclick = async () => {
         const href = state.activeSpot ? spotPageUrl(state.activeSpot.id) : location.href;
         await navigator.clipboard.writeText(href);
-        const orig = $("copyLinkBtn").textContent;
         $("copyLinkBtn").textContent = i18n[state.lang].copied;
-        setTimeout(() => ($("copyLinkBtn").textContent = orig), 1400);
+        setTimeout(() => ($("copyLinkBtn").textContent = i18n[state.lang].copyLink), 1400);
       };
 
       $("downloadSvgBtn").onclick = () => {

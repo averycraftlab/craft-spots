@@ -162,7 +162,40 @@
     const meta = CS.getStyleMeta(state.variant);
     const darkThumb = state.variant === "linear-micro-ui" || state.variant === "monochrome-glass";
     const thumbStyle = darkThumb ? ' style="background:' + meta.bgDark + '"' : "";
-    $("spotResults").innerHTML = matches.map((spot) => {
+    const results = $("spotResults");
+    if (!matches.length) {
+      const copy = CS.getEmptyCopy(CS.getSpot("no-results")) || {};
+      const darkNative = meta.surface === "dark";
+      const panelBg = state.variant === "monochrome-glass"
+        ? "radial-gradient(circle at 50% 46%, #242834 0%, #141720 58%, #0E1016 100%)"
+        : (darkNative ? meta.bgDark : meta.bgLight);
+      const svg = CS.renderSpot(CS.getSpot("no-results"), {
+        accent: state.accent,
+        theme: themeFor(state.variant, state.theme),
+        variant: state.variant,
+        trigger: "none",
+        width: 120,
+        height: 90,
+        scopeId: "pick-empty-" + state.variant,
+      });
+      results.classList.add("is-empty");
+      results.innerHTML =
+        '<div class="picker-empty' + (darkNative ? " is-dark" : " is-light") + '" id="pickerEmpty" style="background:' + panelBg + '">' +
+        svg +
+        "<h3 id=\"pickerEmptyTitle\">" + escapeHtml(copy.title || "No results") + "</h3>" +
+        "<p id=\"pickerEmptyBody\">" + escapeHtml(copy.body || "") + "</p>" +
+        '<button class="btn btn-primary" type="button" id="clearPickerBtn">' + escapeHtml(copy.cta || "Clear filters") + "</button>" +
+        "</div>";
+      $("clearPickerBtn").onclick = () => {
+        state.query = "";
+        $("searchInput").value = "";
+        renderResults();
+        $("searchInput").focus();
+      };
+      return;
+    }
+    results.classList.remove("is-empty");
+    results.innerHTML = matches.map((spot) => {
       const svg = CS.renderSpot(spot, {
         accent: state.accent,
         theme: themeFor(state.variant, state.theme),
@@ -173,8 +206,8 @@
         scopeId: "pick-" + spot.id + "-" + state.variant,
       });
       return '<button type="button" role="option" aria-label="' + escapeHtml(spot.name) + '" aria-selected="' + (spot.id === state.spotId ? "true" : "false") + '" class="' + (spot.id === state.spotId ? "active" : "") + '" data-id="' + spot.id + '"><span class="spot-thumb" aria-hidden="true"' + thumbStyle + ">" + svg + '</span><span class="spot-label"><strong>' + escapeHtml(spot.name) + '</strong><span>' + escapeHtml(spot.id) + "</span></span></button>";
-    }).join("") || "<p class='note'>No matching spots.</p>";
-    $("spotResults").querySelectorAll("button").forEach((btn) => {
+        }).join("");
+    results.querySelectorAll("button[data-id]").forEach((btn) => {
       btn.onclick = () => selectSpot(btn.dataset.id);
     });
   }
@@ -188,7 +221,7 @@
   }
 
   function moveResultFocus(delta) {
-    const buttons = [...$("spotResults").querySelectorAll("button")];
+    const buttons = [...$("spotResults").querySelectorAll("button[data-id]")];
     if (!buttons.length) return;
     const current = buttons.findIndex((btn) => btn === document.activeElement);
     const next = current < 0 ? (delta > 0 ? 0 : buttons.length - 1) : Math.max(0, Math.min(buttons.length - 1, current + delta));
@@ -235,7 +268,7 @@
     if (e.key === "ArrowDown") { e.preventDefault(); moveResultFocus(1); }
     if (e.key === "ArrowUp") { e.preventDefault(); moveResultFocus(-1); }
     if (e.key === "Enter") {
-      const first = $("spotResults").querySelector("button");
+      const first = $("spotResults").querySelector("button[data-id]");
       if (first) { e.preventDefault(); selectSpot(first.dataset.id); }
     }
   };

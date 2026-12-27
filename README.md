@@ -19,7 +19,15 @@
 
 </div>
 
-Browse, recolor, copy SVG, and download a style pack at **[averycraftlab.github.io/craft-spots](https://averycraftlab.github.io/craft-spots/)**. Each illustration also has its own page, for example **[empty-inbox](https://averycraftlab.github.io/craft-spots/spots/empty-inbox.html)**. Place any spot into a product empty state at **[playground.html](https://averycraftlab.github.io/craft-spots/playground.html)**, or open the three-up demo at **[example.html](https://averycraftlab.github.io/craft-spots/example.html)**.
+Browse, recolor, copy SVG, and download a style pack at **[averycraftlab.github.io/craft-spots](https://averycraftlab.github.io/craft-spots/)**. Each illustration also has its own page, for example **[empty-inbox](https://averycraftlab.github.io/craft-spots/spots/empty-inbox.html)**. Place any spot into a product empty state at **[playground.html](https://averycraftlab.github.io/craft-spots/playground.html)**, or open the three-up demo at **[example.html](https://averycraftlab.github.io/craft-spots/example.html)**. The gallery, playground, and example page can download an animated GIF, and the playground and example page export the composed empty state.
+
+## Install the Agent Skill
+
+```bash
+npx skills add averycraftlab/craft-spots
+```
+
+The skill draws more spots in the same six styles when the library does not already have the scene you need.
 
 ## Use a spot in your app
 

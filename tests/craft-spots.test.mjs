@@ -238,6 +238,9 @@ test("public docs avoid internal review notes and stale library counts", () => {
   }
   const readme = fs.readFileSync(path.join(ROOT, "README.md"), "utf8");
   assert.match(readme, /npx skills add averycraftlab\/craft-spots/);
+  assert.ok(readme.indexOf("npx skills add averycraftlab/craft-spots") < readme.indexOf("## Use a spot in your app"));
+  assert.match(readme, /download an animated GIF/);
+  assert.match(readme, /composed empty state/);
   assert.match(readme, /108 illustrations/);
   assert.match(readme, /textAlign: "center"/);
   assert.match(readme, /Compose message/);
@@ -341,6 +344,9 @@ test("public docs avoid internal review notes and stale library counts", () => {
   assert.match(readmeZh, /## 同一张插画，6 套纯 SVG 画风/);
   assert.match(readmeZh, /docs\/og\.png/);
   assert.doesNotMatch(readmeZh, /skill-blind\.png/);
+  assert.ok(readmeZh.indexOf("npx skills add averycraftlab/craft-spots") < readmeZh.indexOf("## 在应用里使用"));
+  assert.match(readmeZh, /动态 GIF/);
+  assert.match(readmeZh, /完整空状态/);
   assert.match(readmeZh, /还没有消息/);
   assert.match(readmeZh, /同事发来的内容会出现在这里。/);
   assert.match(readmeZh, /写消息/);

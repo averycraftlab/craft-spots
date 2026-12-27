@@ -22,6 +22,7 @@ import { teamSpots } from "./illustrations/team.js";
 import { analyticsSpots } from "./illustrations/analytics.js";
 import { developerSpots } from "./illustrations/developer.js";
 import { EMPTY_COPY, getEmptyCopy } from "./empty-copy.js";
+import { searchSpotList } from "./search-spots.js";
 
 export const CATEGORIES = [
   { id: "empty",     name: "Empty States",         nameZh: "空状态" },
@@ -64,16 +65,7 @@ export function renderSpotById(id, options = {}) {
 }
 
 export function searchSpots(query = "", category = "all") {
-  const q = String(query || "").trim().toLowerCase();
-  return spots.filter((s) => {
-    if (category && category !== "all" && s.category !== category) return false;
-    if (!q) return true;
-    const copy = s.emptyCopy || {};
-    const hay = [s.id, s.name, s.nameZh, s.category, s.description, copy.title, copy.body, copy.titleZh, copy.bodyZh, ...(s.keywords || [])]
-      .join(" ")
-      .toLowerCase();
-    return hay.includes(q);
-  });
+  return searchSpotList(spots, query, category);
 }
 
 export {

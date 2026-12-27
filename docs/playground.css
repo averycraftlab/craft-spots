@@ -181,6 +181,13 @@ pre {
   max-width: 100%;
 }
 .note { color: var(--muted); font-size: 13px; }
+@media (max-width: 720px) {
+  #htmlSnippet {
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    overflow-x: hidden;
+  }
+}
 body.dark-preview .app-frame { background: #0b1220; color: #f8fafc; }
 body.dark-preview .app-bar { background: #111827; border-color: #1f2937; }
 body.dark-preview .empty p { color: #94a3b8; }

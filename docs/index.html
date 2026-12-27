@@ -210,6 +210,7 @@
     .use-copy p { margin: 0 0 12px; color: var(--text-muted); font-size: 14px; line-height: 1.55; }
 
     /* Sticky Controls */
+    .gallery-panel { position: relative; }
     .controls-wrap {
       position: sticky;
       top: 0;
@@ -279,6 +280,8 @@
       overflow: hidden;
       background: var(--surface);
     }
+    #styleBar { flex-wrap: wrap; }
+    .spot-card { scroll-margin-top: 120px; }
     .segmented button {
       border: none;
       background: transparent;
@@ -343,6 +346,20 @@
       .install-bar code { flex: 1 1 auto; font-size: 11px; padding: 8px 10px; }
       .hero-cta { margin-bottom: 0; }
       .categories { flex-wrap: wrap; overflow-x: visible; }
+      .controls-wrap { padding: 6px 0; }
+      .controls-row { align-items: stretch; gap: 8px; }
+      .search-box { max-width: none; flex-basis: 100%; }
+      .control-group { width: 100%; }
+      #styleBar {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        max-width: 100%;
+        scrollbar-width: none;
+      }
+      #styleBar::-webkit-scrollbar { display: none; }
+      #styleBar button { flex: 0 0 auto; }
+      .spot-card { scroll-margin-top: 148px; }
     }
 
     /* Grid */
@@ -590,42 +607,46 @@
     </section>
   </div>
 
-  <div class="controls-wrap" id="gallery">
-    <div class="container">
-      <div class="controls-row">
-        <div class="search-box">
-          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input id="searchInput" type="search" placeholder="Search 108 spots" />
-        </div>
-        <div class="control-group">
-          <div class="segmented" id="styleBar" title="Illustration Style" style="flex-wrap:wrap">
-            <button type="button" data-style="saas-lofi-duotone" class="active">SaaS Lo-Fi</button>
-            <button type="button" data-style="notion-ink">Notion Ink</button>
-            <button type="button" data-style="linear-micro-ui">Linear Dark</button>
-            <button type="button" data-style="isometric-vector">Isometric</button>
-            <button type="button" data-style="anthropic-warm">Anthropic Warm</button>
-            <button type="button" data-style="monochrome-glass">Mono Glass</button>
+  <div class="gallery-panel" id="gallery">
+    <div class="controls-wrap">
+      <div class="container">
+        <div class="controls-row">
+          <div class="search-box">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="searchInput" type="search" placeholder="Search 108 spots" />
           </div>
-          <div class="swatches" id="swatchBar" title="Brand Accent Color"></div>
-          <div class="segmented" id="motionBar">
-            <button type="button" data-motion="hover" class="active">Hover</button>
-            <button type="button" data-motion="always">Always On</button>
-            <button type="button" data-motion="none">Static</button>
+          <div class="control-group">
+            <div class="segmented" id="styleBar" title="Illustration Style">
+              <button type="button" data-style="saas-lofi-duotone" class="active">SaaS Lo-Fi</button>
+              <button type="button" data-style="notion-ink">Notion Ink</button>
+              <button type="button" data-style="linear-micro-ui">Linear Dark</button>
+              <button type="button" data-style="isometric-vector">Isometric</button>
+              <button type="button" data-style="anthropic-warm">Anthropic Warm</button>
+              <button type="button" data-style="monochrome-glass">Mono Glass</button>
+            </div>
+            <div class="swatches" id="swatchBar" title="Brand Accent Color"></div>
+            <div class="segmented" id="motionBar">
+              <button type="button" data-motion="hover" class="active">Hover</button>
+              <button type="button" data-motion="always">Always On</button>
+              <button type="button" data-motion="none">Static</button>
+            </div>
+            <a class="btn" id="downloadPackBtn" href="./downloads/craft-spots-saas-lofi-duotone.zip" download>Download this style</a>
           </div>
-          <a class="btn" id="downloadPackBtn" href="./downloads/craft-spots-saas-lofi-duotone.zip" download>Download this style</a>
         </div>
       </div>
+    </div>
+
+    <div class="container">
+      <div class="categories" id="categoryBar"></div>
+      <div class="results-meta">
+        <span id="countLabel">Showing 108 illustrations</span>
+        <span id="hintLabel">Copy or download the SVG from a card. Click to compare styles and copy framework snippets.</span>
+      </div>
+      <div class="grid" id="spotGrid"></div>
     </div>
   </div>
 
   <main class="container">
-    <div class="categories" id="categoryBar"></div>
-    <div class="results-meta">
-      <span id="countLabel">Showing 108 illustrations</span>
-      <span id="hintLabel">Copy or download the SVG from a card. Click to compare styles and copy framework snippets.</span>
-    </div>
-    <div class="grid" id="spotGrid"></div>
-
     <section class="use-preview" id="use">
       <div class="app-frame" id="heroAppFrame">
         <div class="app-frame-bar"><span class="app-dot"></span><span class="app-dot"></span><span class="app-dot"></span><span id="heroAppTitle">Inbox</span></div>
@@ -650,7 +671,7 @@ import { EmptyInbox } from "craft-spots/react";
     <section class="skill-banner" id="install-skill">
       <h3 id="skillTitle">Teach your AI agent to draw matching illustrations</h3>
       <p id="skillDesc">Run this command in your project to install the craft-spots skill for Claude Code, Codex, Cursor, and other agents. It copies the engine, design grammar, and headless-Chrome visual self-check. Restart the agent after install.</p>
-      <img src="./skill-blind.png" alt="Skill blind-test consistency proof: 3 reference spots vs 6 newly drawn spots" style="width:100%;border-radius:12px;border:1px solid var(--border);margin:0 0 16px;display:block" />
+      <img src="./assets/style-showcase.png" alt="Six SVG-native styles shown across the same spot illustrations" style="width:100%;border-radius:12px;border:1px solid var(--border);margin:0 0 16px;display:block" />
       <pre class="code-box" id="skillPromptBox">npx skills add averycraftlab/craft-spots</pre>
       <button class="btn btn-primary" id="copySkillBtn" type="button">Copy Install Command</button>
     </section>

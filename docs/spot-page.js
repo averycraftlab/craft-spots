@@ -100,6 +100,13 @@
     return CS.getStyleMeta(variant).surface === "dark" ? "dark" : theme;
   }
 
+  function previewTrigger(motion) {
+    if (motion === "none" || motion === "always") return motion;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return "none";
+    if (window.matchMedia("(hover: none), (pointer: coarse)").matches) return "always";
+    return "hover";
+  }
+
   function currentSvg(width, height, trigger) {
     return CS.renderSpot(spot, {
       accent: state.accent,
@@ -157,8 +164,8 @@
     $("stage").style.background = effTheme === "dark" ? meta.bgDark : meta.bgLight;
     $("stage").classList.toggle("dark", effTheme === "dark");
     const copy = CS.getEmptyCopy(spot, state.lang) || {};
-    if ($("stageSpot")) $("stageSpot").innerHTML = currentSvg(320, 240, "always");
-    else $("stage").innerHTML = currentSvg(360, 270, "always");
+    if ($("stageSpot")) $("stageSpot").innerHTML = currentSvg(320, 240, previewTrigger(state.motion));
+    else $("stage").innerHTML = currentSvg(360, 270, previewTrigger(state.motion));
     if ($("stageEmptyTitle")) $("stageEmptyTitle").textContent = copy.title || spot.name;
     if ($("stageEmptyBody")) $("stageEmptyBody").textContent = copy.body || "";
     if ($("stageEmptyCta")) {
@@ -217,7 +224,7 @@
         accent: state.accent,
         theme: themeFor(state.variant, state.theme),
         variant: state.variant,
-        trigger: "hover",
+        trigger: previewTrigger(state.motion),
         width: 240,
         height: 180,
         scopeId: "rel-" + s.id,

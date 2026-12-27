@@ -49,6 +49,13 @@
       .replaceAll('"', "&quot;");
   }
 
+  function previewTrigger(motion) {
+    if (motion === "none" || motion === "always") return motion;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return "none";
+    if (window.matchMedia("(hover: none), (pointer: coarse)").matches) return "always";
+    return "hover";
+  }
+
   function currentSvg(width, height, trigger) {
     return CS.renderSpot(currentSpot(), {
       accent: state.accent,
@@ -257,7 +264,7 @@
     const effTheme = themeFor(state.variant, state.theme);
     document.documentElement.style.setProperty("--accent", state.accent);
     document.body.classList.toggle("dark-preview", effTheme === "dark");
-    $("spotHost").innerHTML = currentSvg(280, 210, "always");
+    $("spotHost").innerHTML = currentSvg(280, 210, previewTrigger(state.motion));
     $("previewHeading").textContent = state.heading;
     $("previewBody").textContent = state.body;
     $("previewCta").textContent = state.cta;

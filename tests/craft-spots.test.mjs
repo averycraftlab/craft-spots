@@ -243,6 +243,8 @@ test("public docs avoid internal review notes and stale library counts", () => {
   assert.match(readme, /Compose message/);
   const gallery = fs.readFileSync(path.join(ROOT, "docs/index.html"), "utf8");
   assert.match(gallery, /npx skills add averycraftlab\/craft-spots/);
+  assert.match(gallery, /id="skillPromptBox">npx skills add averycraftlab\/craft-spots<\/pre>/);
+  assert.match(gallery, /#skillPromptBox \{[^}]*white-space:\s*pre-wrap/);
   assert.match(gallery, /Copy Install Command/);
   assert.match(gallery, /复制安装命令/);
   assert.equal(/Copy Install Prompt/.test(gallery), false);

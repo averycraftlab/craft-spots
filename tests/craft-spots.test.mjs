@@ -365,6 +365,9 @@ test("each spot has a shareable page with copy-paste metadata", () => {
   assert.match(gallery, /id="clearSearchBtn"/);
   assert.match(gallery, /state\.query = ""/);
   assert.match(gallery, /state\.category = "all"/);
+  assert.match(gallery, /grid-empty\.is-dark/);
+  assert.match(gallery, /surface === "dark"/);
+  assert.match(gallery, /darkNative \? stageBg : CS\.getStyleMeta\(state\.variant\)\.bgLight/);
   assert.match(gallery, /@media \(max-width: 389px\)/);
   assert.match(gallery, /max-height: 820px/);
   assert.match(gallery, /id="installCmd">npm install github:averycraftlab\/craft-spots/);

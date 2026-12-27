@@ -440,6 +440,38 @@
     .grid-empty h3 { margin: 4px 0 0; font-size: 20px; letter-spacing: -0.02em; }
     .grid-empty p { margin: 0; max-width: 320px; color: var(--text-muted); font-size: 14px; line-height: 1.5; }
     .grid-empty .btn { margin-top: 6px; }
+    .grid-empty.is-dark {
+      color: #f8fafc;
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+    .grid-empty.is-dark h3 { color: #f8fafc; }
+    .grid-empty.is-dark p { color: #cbd5e1; }
+    .grid-empty.is-dark .btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+    .grid-empty.is-dark .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .grid-empty.is-light {
+      color: #18181b;
+      border-color: #e4e4e7;
+    }
+    .grid-empty.is-light h3 { color: #18181b; }
+    .grid-empty.is-light p { color: #52525b; }
+    .grid-empty.is-light .btn {
+      background: #ffffff;
+      color: #18181b;
+      border-color: #e4e4e7;
+    }
+    .grid-empty.is-light .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
 
     .spot-card {
       background: var(--surface);
@@ -1096,9 +1128,11 @@ import { EmptyInbox } from "craft-spots/react";
             height: 180,
             scopeId: "cs-grid-empty-" + state.variant,
           });
+          const darkNative = CS.getStyleMeta(state.variant).surface === "dark";
+          const panelBg = darkNative ? stageBg : CS.getStyleMeta(state.variant).bgLight;
           grid.classList.add("is-empty");
           grid.innerHTML =
-            '<div class="grid-empty" id="gridEmpty">' +
+            '<div class="grid-empty ' + (darkNative ? "is-dark" : "is-light") + '" id="gridEmpty" style="background:' + panelBg + '">' +
             svg +
             "<h3 id=\"gridEmptyTitle\">" + (copy.title || "") + "</h3>" +
             "<p id=\"gridEmptyBody\">" + (copy.body || "") + "</p>" +

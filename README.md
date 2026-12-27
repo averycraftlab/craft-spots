@@ -50,7 +50,46 @@ npx -y github:averycraftlab/craft-spots svg empty-inbox --variant notion-ink --t
 
 ```html
 <script type="module" src="https://cdn.jsdelivr.net/gh/averycraftlab/craft-spots@main/packages/core/web-component.js"></script>
-<craft-spot name="empty-inbox" variant="notion-ink" accent="#2563EB" theme="auto" trigger="hover"></craft-spot>
+
+<div class="empty" style="
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 32px 16px;
+  background: transparent;
+  color: #0f172a;
+  font-family: Inter, system-ui, sans-serif;
+">
+  <craft-spot
+    name="empty-inbox"
+    accent="#2563EB"
+    variant="notion-ink"
+    theme="auto"
+    trigger="hover"
+  ></craft-spot>
+  <h2 style="
+    margin: 12px 0 8px;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+  ">No messages yet</h2>
+  <p style="
+    margin: 0 0 16px;
+    max-width: 320px;
+    line-height: 1.5;
+    color: #64748b;
+  ">When a teammate writes in, the thread will land here.</p>
+  <button type="button" style="
+    background: #2563EB;
+    color: #fff;
+    border: 0;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-weight: 600;
+    cursor: pointer;
+  ">Compose message</button>
+</div>
 ```
 
 SaaS and AI apps keep hitting the same wall: empty inboxes, 404s, and first-run screens need a spot illustration, free packs look dated, paid packs clash from page to page, and asking a model to draw raw SVG invents a new art style every time. craft-spots ships a ready library you can paste into an empty state today, plus a deterministic engine and visual self-check skill when you need a matching illustration that is not in the set.
@@ -59,11 +98,50 @@ SaaS and AI apps keep hitting the same wall: empty inboxes, 404s, and first-run 
 
 ```vue
 <script setup>
+// npm install github:averycraftlab/craft-spots
 import { CraftSpot } from "craft-spots/vue";
 </script>
 
 <template>
-  <CraftSpot name="rocket-launch" variant="linear-micro-ui" accent="#6366F1" theme="dark" trigger="hover" />
+  <div class="empty" style="
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 32px 16px;
+    background: #0A0B10;
+    color: #f8fafc;
+    font-family: Inter, system-ui, sans-serif;
+  ">
+    <CraftSpot
+      name="rocket-launch"
+      accent="#6366F1"
+      variant="linear-micro-ui"
+      theme="dark"
+      trigger="hover"
+    />
+    <h2 style="
+      margin: 12px 0 8px;
+      font-size: 22px;
+      letter-spacing: -0.02em;
+      color: #f8fafc;
+    ">You are live</h2>
+    <p style="
+      margin: 0 0 16px;
+      max-width: 320px;
+      line-height: 1.5;
+      color: #94a3b8;
+    ">The project is published and ready to share.</p>
+    <button type="button" style="
+      background: #6366F1;
+      color: #fff;
+      border: 0;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 600;
+      cursor: pointer;
+    ">View project</button>
+  </div>
 </template>
 ```
 
@@ -71,10 +149,49 @@ import { CraftSpot } from "craft-spots/vue";
 
 ```svelte
 <script>
+  // npm install github:averycraftlab/craft-spots
   import { CraftSpot } from "craft-spots/svelte";
 </script>
 
-<CraftSpot name="agent-workflow" variant="anthropic-warm" accent="#D97757" theme="auto" trigger="always" />
+<div class="empty" style="
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 32px 16px;
+  background: transparent;
+  color: #0f172a;
+  font-family: Inter, system-ui, sans-serif;
+">
+  <CraftSpot
+    name="agent-workflow"
+    accent="#D97757"
+    variant="anthropic-warm"
+    theme="auto"
+    trigger="always"
+  />
+  <h2 style="
+    margin: 12px 0 8px;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+  ">No workflow yet</h2>
+  <p style="
+    margin: 0 0 16px;
+    max-width: 320px;
+    line-height: 1.5;
+    color: #64748b;
+  ">Connect a few steps so the agent can run the task for you.</p>
+  <button type="button" style="
+    background: #D97757;
+    color: #fff;
+    border: 0;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-weight: 600;
+    cursor: pointer;
+  ">Build workflow</button>
+</div>
 ```
 
 ### CLI

@@ -257,10 +257,39 @@ test("public docs avoid internal review notes and stale library counts", () => {
   assert.match(example, /empty-inbox/);
   assert.match(example, /Copy web component snippet/);
   assert.match(example, /Copy React snippet/);
-  assert.match(example, /buildSnippet\(CS\.getSpot\("empty-inbox"\), "wc"/);
-  assert.match(example, /buildSnippet\(CS\.getSpot\("empty-inbox"\), "react"/);
+  assert.match(example, /Copy empty state/);
+  assert.match(example, /data-copy-empty/);
+  assert.match(example, /state\.selected/);
+  assert.match(example, /buildSnippet\(CS\.getSpot\(id \|\| state\.selected\), "wc"/);
+  assert.match(example, /buildSnippet\(CS\.getSpot\(id \|\| state\.selected\), "react"/);
   assert.match(example, /getEmptyCopy/);
   assert.match(example, /complete empty state/);
+  assert.match(readme, /<craft-spot[\s\S]*name="empty-inbox"/);
+  assert.match(readme, /No messages yet/);
+  assert.match(readme, /You are live/);
+  assert.match(readme, /No workflow yet/);
+  assert.match(readme, /text-align: center/);
+  assert.doesNotMatch(readme, /<craft-spot name="empty-inbox" variant="notion-ink"/);
+  assert.doesNotMatch(readme, /<CraftSpot name="rocket-launch"/);
+  assert.doesNotMatch(readme, /<CraftSpot name="agent-workflow"/);
+  assert.ok(readme.includes(buildSnippet(getSpot("empty-inbox"), "wc", {
+    variant: "notion-ink",
+    accent: "#2563EB",
+    theme: "auto",
+    trigger: "hover",
+  })));
+  assert.ok(readme.includes(buildSnippet(getSpot("rocket-launch"), "vue", {
+    variant: "linear-micro-ui",
+    accent: "#6366F1",
+    theme: "dark",
+    trigger: "hover",
+  })));
+  assert.ok(readme.includes(buildSnippet(getSpot("agent-workflow"), "svelte", {
+    variant: "anthropic-warm",
+    accent: "#D97757",
+    theme: "auto",
+    trigger: "always",
+  })));
   assert.match(readme, /craft-spots-saas-lofi-duotone\.zip/);
   assert.match(readme, /--accent "#22C55E"/);
   assert.match(readme, /spots\/empty-inbox\.html/);
@@ -273,6 +302,18 @@ test("public docs avoid internal review notes and stale library counts", () => {
   const readmeZh = fs.readFileSync(path.join(ROOT, "README.zh-CN.md"), "utf8");
   assert.match(readmeZh, /docs\/og\.png/);
   assert.doesNotMatch(readmeZh, /skill-blind\.png/);
+  assert.match(readmeZh, /还没有消息/);
+  assert.match(readmeZh, /同事发来的内容会出现在这里。/);
+  assert.match(readmeZh, /写消息/);
+  assert.match(readmeZh, /text-align: center/);
+  assert.doesNotMatch(readmeZh, /<craft-spot name="empty-inbox" variant="notion-ink"/);
+  assert.ok(readmeZh.includes(buildSnippet(getSpot("empty-inbox"), "wc", {
+    variant: "notion-ink",
+    accent: "#2563EB",
+    theme: "auto",
+    trigger: "hover",
+    lang: "zh",
+  })));
   const skill = fs.readFileSync(path.join(ROOT, "SKILL.md"), "utf8");
   assert.match(skill, /assets\/skill-blind\.png/);
   for (const v of EXPECTED_VARIANTS) {

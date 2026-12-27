@@ -15,6 +15,8 @@
 
 ![craft-spots 动态画廊预览](assets/hero-grid.gif)
 
+![craft-spots 6 套画风对比展示](docs/assets/style-showcase.png)
+
 </div>
 
 在 **[averycraftlab.github.io/craft-spots](https://averycraftlab.github.io/craft-spots/)** 里可以搜索、换色、复制 SVG、下载当前画风。每张插画也有独立页面，例如 **[empty-inbox](https://averycraftlab.github.io/craft-spots/spots/empty-inbox.html)**。任意一张都可以放进产品空状态里试用，并复制能直接运行的 HTML 页面：**[playground.html](https://averycraftlab.github.io/craft-spots/playground.html)**。三栏示例在 **[example.html](https://averycraftlab.github.io/craft-spots/example.html)**。
@@ -116,8 +118,6 @@ npx -y github:averycraftlab/craft-spots svg empty-inbox --variant linear-micro-u
 ## 同一张插画，6 套纯 SVG 画风
 
 全部 **108 张**插画都通过 `variant` 切换。当前完整画风就是下面这 6 套：
-
-![craft-spots 6 套画风对比展示](docs/assets/style-showcase.png)
 
 | `variant` | 画风 | 适配背景 | 参考 | 视觉特征 |
 | --- | --- | --- | --- | --- |

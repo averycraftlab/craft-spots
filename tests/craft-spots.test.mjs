@@ -356,6 +356,7 @@ test("each spot has a shareable page with copy-paste metadata", () => {
   assert.match(gallery, /@media \(max-width: 389px\)/);
   assert.match(gallery, /max-height: 820px/);
   assert.match(gallery, /id="installCmd">npm install github:averycraftlab\/craft-spots/);
+  assert.match(gallery, /#heroInstallSnippet \{[^}]*white-space:\s*pre-wrap/);
   assert.match(gallery, /id="skillNavBtn"/);
   assert.doesNotMatch(gallery, /#skillNavBtn \{ display: none; \}/);
   assert.doesNotMatch(gallery, /\.install-bar \{ display: none; \}/);

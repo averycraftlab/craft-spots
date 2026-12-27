@@ -67,6 +67,10 @@
     });
   }
 
+  function previewSurface() {
+    return themeFor(state.variant, state.theme) === "dark" ? "#0b1220" : "#f8fafc";
+  }
+
   function playgroundUrl() {
     const params = new URLSearchParams();
     params.set("spot", state.spotId);
@@ -326,6 +330,36 @@
   $("copyLinkBtn").onclick = (e) => copyText(e.currentTarget, playgroundUrl());
   $("downloadSvgBtn").onclick = () => {
     downloadBlob(state.spotId + "-" + state.variant + ".svg", new Blob([currentSvg(240, 180, state.motion)], { type: "image/svg+xml;charset=utf-8" }));
+  };
+  $("downloadGifBtn").onclick = async () => {
+    if (!window.CraftSpotsGif) return;
+    const btn = $("downloadGifBtn");
+    const theme = themeFor(state.variant, state.theme);
+    btn.disabled = true;
+    btn.textContent = "Encoding GIF…";
+    try {
+      await window.CraftSpotsGif.downloadEmptyStateGif({
+        svgMarkup: CS.renderSpot(currentSpot(), {
+          accent: state.accent,
+          theme,
+          variant: state.variant,
+          trigger: "always",
+          width: 280,
+          height: 210,
+          scopeId: "play-gif-" + state.spotId + "-" + state.variant,
+        }),
+        background: previewSurface(),
+        theme,
+        heading: state.heading,
+        body: state.body,
+        cta: state.cta,
+        accent: state.accent,
+        filename: state.spotId + "-" + state.variant + "-" + theme + "-empty.gif",
+      });
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Download GIF";
+    }
   };
   render();
 })();

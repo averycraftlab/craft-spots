@@ -483,6 +483,8 @@ test("empty-state playground can place any spot and copy a runnable HTML page", 
   const js = fs.readFileSync(path.join(ROOT, "docs/playground.js"), "utf8");
   assert.match(html, /playground\.js/);
   assert.match(html, /Copy HTML page/);
+  assert.match(html, /Download GIF/);
+  assert.match(html, /gif-export\.js/);
   assert.match(html, /Search 108 spots/);
   assert.match(html, /No messages yet/);
   assert.match(js, /cdn\.jsdelivr\.net\/gh\/averycraftlab\/craft-spots@main\/packages\/core\/web-component\.js/);
@@ -509,6 +511,12 @@ test("empty-state playground can place any spot and copy a runnable HTML page", 
   assert.match(js, /previewTrigger\(state\.motion\)/);
   assert.match(js, /return "always"/);
   assert.match(js, /trigger: state\.motion/);
+  assert.match(js, /downloadGifBtn/);
+  assert.match(js, /downloadEmptyStateGif/);
+  assert.match(js, /trigger: "always"/);
+  assert.match(js, /heading: state\.heading/);
+  assert.match(js, /body: state\.body/);
+  assert.match(js, /cta: state\.cta/);
   assert.match(js, /linear-micro-ui/);
   assert.match(js, /monochrome-glass/);
   assert.match(js, /bgDark/);

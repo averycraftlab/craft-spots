@@ -348,7 +348,9 @@ test("each spot has a shareable page with copy-paste metadata", () => {
   assert.match(pageJs, /stageEmptyCta/);
   const gallery = fs.readFileSync(path.join(ROOT, "docs/index.html"), "utf8");
   assert.match(gallery, /white-space: nowrap/);
-  assert.match(gallery, /\.categories \{ flex-wrap: wrap/);
+  assert.match(gallery, /\.categories \{ flex-wrap: wrap|display: none; flex-wrap: wrap/);
+  assert.match(gallery, /id="categorySelect"/);
+  assert.match(gallery, /categoryLabel: "分类"/);
   const spotCss = fs.readFileSync(path.join(ROOT, "docs/spot-page.css"), "utf8");
   assert.match(spotCss, /\.brand \{[^}]*white-space: nowrap/);
   assert.match(spotCss, /\.stage-empty/);

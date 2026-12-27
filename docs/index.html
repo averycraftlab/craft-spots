@@ -324,6 +324,27 @@
       color: var(--bg);
       border-color: var(--text);
     }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .category-select-wrap { display: none; }
+    .category-select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+    }
 
     .results-meta {
       display: flex;
@@ -345,7 +366,8 @@
       .install-bar { flex-wrap: nowrap; }
       .install-bar code { flex: 1 1 auto; font-size: 11px; padding: 8px 10px; }
       .hero-cta { margin-bottom: 0; }
-      .categories { flex-wrap: wrap; overflow-x: visible; }
+      .categories { display: none; flex-wrap: wrap; overflow-x: visible; }
+      .category-select-wrap { display: block; padding: 10px 0 6px; }
       .controls-wrap { padding: 6px 0; }
       .controls-row { align-items: stretch; gap: 8px; }
       .search-box { max-width: none; flex-basis: 100%; }
@@ -636,6 +658,10 @@
 
     <div class="container">
       <div class="categories" id="categoryBar"></div>
+      <div class="category-select-wrap">
+        <label class="sr-only" for="categorySelect" id="categorySelectLabel">Category</label>
+        <select class="category-select" id="categorySelect" aria-label="Category"></select>
+      </div>
       <div class="results-meta">
         <span id="countLabel">Showing 108 illustrations</span>
         <span id="hintLabel">Copy or download the SVG from a card. Click to compare styles and copy framework snippets.</span>
@@ -774,6 +800,7 @@ import { EmptyInbox } from "craft-spots/react";
           useDesc: "Pick a style, recolor it to your brand, then paste the snippet. Packages are not on npm yet — install from GitHub, or copy the SVG. Deep links keep the current spot, style, and accent so you can share a specific illustration.",
           searchPh: "Search 108 spots",
           allCat: "All",
+          categoryLabel: "Category",
           hint: "Copy or download the SVG from a card. Click to compare styles and copy framework snippets.",
           skillTitle: "Teach your AI agent to draw matching illustrations",
           skillDesc: "Run this command in your project to install the craft-spots skill for Claude Code, Codex, Cursor, and other agents. It copies the engine, design grammar, and headless-Chrome visual self-check. Restart the agent after install.",
@@ -812,6 +839,7 @@ import { EmptyInbox } from "craft-spots/react";
           useDesc: "选画风、换成品牌色，再粘贴代码。目前尚未发布到 npm，请从 GitHub 安装，或直接复制 SVG。链接会记住当前插画、画风和主色，方便发给同事。",
           searchPh: "搜索 108 张插画",
           allCat: "全部",
+          categoryLabel: "分类",
           hint: "在卡片上复制或下载 SVG。点击可对比画风并复制框架代码。",
           skillTitle: "让你的 AI 编程助手照着同一画风继续画",
           skillDesc: "在项目里运行下面这条命令，即可为 Claude Code、Codex、Cursor 等智能体安装 craft-spots Skill。它会复制渲染引擎、画风规则和无头 Chrome 视觉自检。安装后请重启智能体。",
@@ -925,6 +953,24 @@ import { EmptyInbox } from "craft-spots/react";
             writeUrl();
           };
         });
+        const select = $("categorySelect");
+        if (select) {
+          select.innerHTML = items
+            .map(
+              (c) =>
+                '<option value="' +
+                c.id +
+                '"' +
+                (state.category === c.id ? " selected" : "") +
+                ">" +
+                (state.lang === "zh" ? c.nameZh : c.name) +
+                " (" +
+                c.count +
+                ")</option>"
+            )
+            .join("");
+          select.value = state.category;
+        }
       }
 
       function renderGrid() {
@@ -1132,6 +1178,8 @@ import { EmptyInbox } from "craft-spots/react";
         $("useTitle").textContent = t.useTitle;
         $("useDesc").textContent = t.useDesc;
         $("searchInput").placeholder = t.searchPh;
+        if ($("categorySelect")) $("categorySelect").setAttribute("aria-label", t.categoryLabel);
+        if ($("categorySelectLabel")) $("categorySelectLabel").textContent = t.categoryLabel;
         $("hintLabel").textContent = t.hint;
         $("skillTitle").textContent = t.skillTitle;
         $("skillDesc").textContent = t.skillDesc;
@@ -1245,6 +1293,13 @@ import { EmptyInbox } from "craft-spots/react";
           }
         };
       });
+
+      $("categorySelect").onchange = () => {
+        state.category = $("categorySelect").value;
+        renderCategories();
+        renderGrid();
+        writeUrl();
+      };
 
       $("motionBar").querySelectorAll("button").forEach((btn) => {
         btn.onclick = () => {

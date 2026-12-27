@@ -355,8 +355,11 @@ test("each spot has a shareable page with copy-paste metadata", () => {
   assert.match(gallery, /id="categorySelect"/);
   assert.match(gallery, /@media \(max-width: 389px\)/);
   assert.match(gallery, /max-height: 820px/);
-  assert.match(gallery, /#skillNavBtn \{ display: none; \}/);
-  assert.match(gallery, /\.hero-cta, \.install-bar \{ display: none; \}/);
+  assert.match(gallery, /id="installCmd">npm install github:averycraftlab\/craft-spots/);
+  assert.match(gallery, /id="skillNavBtn"/);
+  assert.doesNotMatch(gallery, /#skillNavBtn \{ display: none; \}/);
+  assert.doesNotMatch(gallery, /\.install-bar \{ display: none; \}/);
+  assert.match(gallery, /\.hero-cta \{ display: none; \}/);
   assert.match(gallery, /categoryLabel: "分类"/);
   const spotCss = fs.readFileSync(path.join(ROOT, "docs/spot-page.css"), "utf8");
   assert.match(spotCss, /\.brand \{[^}]*white-space: nowrap/);

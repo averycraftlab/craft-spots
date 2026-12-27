@@ -468,6 +468,12 @@ test("empty-state playground can place any spot and copy a runnable HTML page", 
   assert.match(js, /searchSpots/);
   assert.match(js, /getEmptyCopy/);
   assert.match(js, /spot-thumb/);
+  assert.match(js, /id="pickerEmpty"/);
+  assert.match(js, /CS\.getSpot\("no-results"\)/);
+  assert.match(js, /id="clearPickerBtn"/);
+  assert.match(js, /No results/);
+  assert.match(js, /Clear filters/);
+  assert.doesNotMatch(js, /No matching spots/);
   assert.match(js, /buildSnippet/);
   assert.match(js, /button\[data-motion\]/);
   assert.match(js, /linear-micro-ui/);

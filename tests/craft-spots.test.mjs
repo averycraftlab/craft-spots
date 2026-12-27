@@ -256,6 +256,9 @@ test("public docs avoid internal review notes and stale library counts", () => {
   assert.doesNotMatch(gallery, /skill-blind\.png/);
   assert.doesNotMatch(gallery, /blind-test/i);
   assert.match(gallery, /class="gallery-panel"/);
+  assert.match(gallery, /id="styleBar" title="Illustration Style" style="flex-wrap:wrap"/);
+  assert.doesNotMatch(gallery, /#styleBar \{[^}]*flex-wrap:\s*nowrap/);
+  assert.doesNotMatch(gallery, /#styleBar \{[^}]*overflow-x:\s*auto/);
   assert.ok(fs.existsSync(path.join(ROOT, "docs/assets/style-showcase.png")));
   assert.ok(fs.existsSync(path.join(ROOT, "docs/skill-blind.png")));
   assert.ok(fs.existsSync(path.join(ROOT, "assets/skill-blind.png")));

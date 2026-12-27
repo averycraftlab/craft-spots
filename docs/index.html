@@ -350,16 +350,8 @@
       .controls-row { align-items: stretch; gap: 8px; }
       .search-box { max-width: none; flex-basis: 100%; }
       .control-group { width: 100%; }
-      #styleBar {
-        display: flex;
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        max-width: 100%;
-        scrollbar-width: none;
-      }
-      #styleBar::-webkit-scrollbar { display: none; }
-      #styleBar button { flex: 0 0 auto; }
-      .spot-card { scroll-margin-top: 148px; }
+      #styleBar { flex-wrap: wrap; overflow: visible; }
+      .spot-card { scroll-margin-top: 260px; }
     }
 
     /* Grid */
@@ -616,7 +608,7 @@
             <input id="searchInput" type="search" placeholder="Search 108 spots" />
           </div>
           <div class="control-group">
-            <div class="segmented" id="styleBar" title="Illustration Style">
+            <div class="segmented" id="styleBar" title="Illustration Style" style="flex-wrap:wrap">
               <button type="button" data-style="saas-lofi-duotone" class="active">SaaS Lo-Fi</button>
               <button type="button" data-style="notion-ink">Notion Ink</button>
               <button type="button" data-style="linear-micro-ui">Linear Dark</button>

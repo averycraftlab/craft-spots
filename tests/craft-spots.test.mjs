@@ -370,7 +370,9 @@ test("each spot has a shareable page with copy-paste metadata", () => {
   assert.match(pageJs, /stageEmptyCta/);
   const gallery = fs.readFileSync(path.join(ROOT, "docs/index.html"), "utf8");
   assert.match(gallery, /white-space: nowrap/);
-  assert.match(gallery, /\.categories \{ flex-wrap: wrap|display: none; flex-wrap: wrap/);
+  assert.match(gallery, /\.categories \{[^}]*flex-wrap:\s*wrap/);
+  assert.doesNotMatch(gallery, /\.categories \{[^}]*overflow-x:\s*auto/);
+  assert.doesNotMatch(gallery, /\.categories \{[^}]*scrollbar-width:\s*none/);
   assert.match(gallery, /id="categorySelect"/);
   assert.match(gallery, /id="gridEmpty"/);
   assert.match(gallery, /CS\.getSpot\("no-results"\)/);

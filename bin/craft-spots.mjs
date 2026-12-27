@@ -6,6 +6,7 @@
  *   npx -y github:averycraftlab/craft-spots list --category empty
  *   npx -y github:averycraftlab/craft-spots search inbox
  *   npx -y github:averycraftlab/craft-spots svg empty-inbox --variant notion-ink --theme light
+ *   npx -y github:averycraftlab/craft-spots gif empty-inbox --variant linear-micro-ui --out empty-inbox.gif
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -18,6 +19,7 @@ Usage:
   craft-spots list [--category id]    List illustration ids
   craft-spots search <query>          Search by English, Chinese, or keyword
   craft-spots svg <id> [options]      Print or write one SVG
+  craft-spots gif <id> [options]      Write a looping animated GIF
   craft-spots styles                  List the 6 approved variants
 
 SVG options:
@@ -26,6 +28,13 @@ SVG options:
   --accent <#hex>    Brand accent (default: #2563EB)
   --trigger <id>     hover | always | auto | none
   --out <file>       Write SVG to a file instead of stdout
+
+GIF options:
+  --variant <id>     ${STYLES.map((s) => s.id).join(" | ")}
+  --theme <id>       light | dark          (default: the style's native surface)
+  --accent <#hex>    Brand accent (default: #2563EB)
+  --empty-state      Export the composed empty state: spot, title, body, and CTA
+  --out <file>       Write GIF to a file (default: <id>.gif)
 
 Install in an app (packages are not on npm yet):
   npm install github:averycraftlab/craft-spots
@@ -53,7 +62,7 @@ function printSpot(spot) {
   process.stdout.write(`${spot.id.padEnd(22)} ${spot.category.padEnd(12)} ${spot.name}\n`);
 }
 
-function main() {
+async function main() {
   const flags = parseFlags(process.argv.slice(2));
   const cmd = flags._[0] || "help";
 
@@ -113,6 +122,32 @@ function main() {
       process.stderr.write(`Wrote ${outPath}\n`);
     } else {
       process.stdout.write(svg + "\n");
+    }
+    return;
+  }
+
+  if (cmd === "gif") {
+    const id = flags._[1];
+    if (!id || !getSpot(id)) {
+      console.error(id ? `Unknown spot "${id}". Try: craft-spots search ${id}` : "Usage: craft-spots gif <id> --out <file>");
+      process.exit(1);
+    }
+    const outPath = path.resolve(flags.out || `${id}.gif`);
+    try {
+      const { exportSpotGif } = await import("../scripts/export-gif.mjs");
+      const gif = await exportSpotGif({
+        id,
+        variant: flags.variant || flags.style || DEFAULT_VARIANT,
+        theme: flags.theme,
+        accent: flags.accent,
+        emptyState: Boolean(flags["empty-state"]),
+      });
+      fs.mkdirSync(path.dirname(outPath), { recursive: true });
+      fs.writeFileSync(outPath, gif);
+      process.stderr.write(`Wrote ${outPath}\n`);
+    } catch (error) {
+      console.error(error && error.message ? error.message : String(error));
+      process.exit(1);
     }
     return;
   }

@@ -56,6 +56,7 @@ export function InboxEmpty() {
 
 ```bash
 npx -y github:averycraftlab/craft-spots svg empty-inbox --variant notion-ink --theme light --accent "#E11D48" --out empty-inbox.svg
+npx -y github:averycraftlab/craft-spots gif empty-inbox --variant linear-micro-ui --out empty-inbox.gif
 ```
 
 ```html
@@ -119,6 +120,8 @@ npx -y github:averycraftlab/craft-spots svg empty-inbox --variant notion-ink --t
 
 ```bash
 npx -y github:averycraftlab/craft-spots svg empty-inbox --variant linear-micro-ui --theme dark --accent "#22C55E" --out empty-inbox.svg
+npx -y github:averycraftlab/craft-spots gif empty-inbox --variant linear-micro-ui --theme dark --accent "#22C55E" --out empty-inbox.gif
+npx -y github:averycraftlab/craft-spots gif empty-inbox --empty-state --out empty-inbox-empty.gif
 ```
 
 ---

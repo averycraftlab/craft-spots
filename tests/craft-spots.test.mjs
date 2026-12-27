@@ -278,6 +278,10 @@ test("public docs avoid internal review notes and stale library counts", () => {
   assert.match(example, /Copy web component snippet/);
   assert.match(example, /Copy React snippet/);
   assert.match(example, /Copy empty state/);
+  assert.match(example, /Download GIF/);
+  assert.match(example, /gif-export\.js/);
+  assert.match(example, /downloadEmptyStateGif/);
+  assert.match(example, /data-gif/);
   assert.match(example, /data-copy-empty/);
   assert.match(example, /state\.selected/);
   assert.match(example, /buildSnippet\(CS\.getSpot\(id \|\| state\.selected\), "wc"/);
@@ -521,6 +525,7 @@ test("empty-state playground can place any spot and copy a runnable HTML page", 
   assert.match(gifExport, /function wrapText/);
   assert.match(gifExport, /isBreakableChar/);
   assert.match(gifExport, /breakOverflowToken/);
+  assert.match(gifExport, /pendingSpace/);
   assert.doesNotMatch(gifExport, /split\(\/\\s\+\/\)/);
   assert.match(js, /linear-micro-ui/);
   assert.match(js, /monochrome-glass/);

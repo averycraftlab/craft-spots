@@ -80,6 +80,7 @@
     </section>
   </main>
   <script src="./spots-bundle.js"></script>
+  <script src="./gif-export.js"></script>
   <script>
     const CS = window.CraftSpots;
     const scenes = [
@@ -178,7 +179,8 @@
         return '<section class="panel' + selected + '" data-scene="' + scene.id + '"><div class="bar"><span class="bar-title">' + scene.title + " · " + state.variant + '</span><span class="bar-actions">' +
           '<button type="button" data-copy-empty="' + scene.id + '">Copy empty state</button>' +
           '<button type="button" data-copy="' + scene.id + '">Copy SVG</button>' +
-          '<button type="button" data-dl="' + scene.id + '">SVG</button></span></div><div class="empty">' +
+          '<button type="button" data-dl="' + scene.id + '">SVG</button>' +
+          '<button type="button" data-gif="' + scene.id + '">Download GIF</button></span></div><div class="empty">' +
           svg + "<h2>" + (copy.title || spot.name) + "</h2><p>" + (copy.body || "") + '</p><button class="cta" type="button">' + (copy.cta || "Continue") + "</button></div></section>";
       }).join("");
 
@@ -201,6 +203,42 @@
       });
       panels.querySelectorAll("[data-dl]").forEach((btn) => {
         btn.onclick = (e) => { e.stopPropagation(); downloadSvg(btn.dataset.dl); };
+      });
+      panels.querySelectorAll("[data-gif]").forEach((btn) => {
+        btn.onclick = async (e) => {
+          e.stopPropagation();
+          if (!window.CraftSpotsGif) return;
+          const id = btn.dataset.gif;
+          const spot = CS.getSpot(id);
+          const copy = CS.getEmptyCopy(spot) || {};
+          const theme = themeFor(state.variant);
+          const orig = btn.textContent;
+          btn.disabled = true;
+          btn.textContent = "Encoding GIF…";
+          try {
+            await window.CraftSpotsGif.downloadEmptyStateGif({
+              svgMarkup: CS.renderSpot(spot, {
+                accent: state.accent,
+                theme,
+                variant: state.variant,
+                trigger: "always",
+                width: 280,
+                height: 210,
+                scopeId: "ex-gif-" + id + "-" + state.variant,
+              }),
+              background: theme === "dark" ? "#111827" : "#ffffff",
+              theme,
+              heading: copy.title || spot.name,
+              body: copy.body || "",
+              cta: copy.cta || "Continue",
+              accent: state.accent,
+              filename: id + "-" + state.variant + "-" + theme + "-empty.gif",
+            });
+          } finally {
+            btn.disabled = false;
+            btn.textContent = orig;
+          }
+        };
       });
       const scene = selectedScene();
       document.getElementById("snippetLead").innerHTML = "Copying the " + scene.title + " empty state. This snippet follows the selected panel, current style, and accent, and includes the title, body, button, and layout. The same values work in React after <code>npm install github:averycraftlab/craft-spots</code>.";

@@ -348,6 +348,19 @@ test("each spot has a shareable page with copy-paste metadata", () => {
   assert.doesNotMatch(ogWriter, /spot\.description/);
   assert.match(pageJs, /downloadPngBtn/);
   assert.match(pageJs, /spot\.id \+ "-" \+ state\.variant \+ "@2x\.png"/);
+  assert.match(pageJs, /allSpots: "全部 108 张插画"/);
+  assert.match(pageJs, /example: "打开空状态示例"/);
+  assert.match(pageJs, /tryPlayground: "放进空状态里试试"/);
+  assert.match(pageJs, /hover: "悬停"/);
+  assert.match(pageJs, /always: "始终开启"/);
+  assert.match(pageJs, /none: "静止"/);
+  assert.match(pageJs, /copySvg: "复制 SVG"/);
+  assert.match(pageJs, /downloadSvg: "下载 SVG"/);
+  assert.match(pageJs, /copySnippet: "复制代码"/);
+  assert.match(pageJs, /related: "同类更多"/);
+  assert.match(pageJs, /cat\.nameZh/);
+  assert.doesNotMatch(pageJs, /descriptionZh\s*=/);
+  assert.match(pageJs, /spot\.motionSummary/);
   for (const spot of spots) {
     const pagePath = path.join(ROOT, "docs/spots", `${spot.id}.html`);
     assert.ok(fs.existsSync(pagePath), `missing spot page ${spot.id}`);

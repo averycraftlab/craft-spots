@@ -27,7 +27,14 @@
       </nav>
     </header>
     <section class="hero">
-      <div class="stage" id="stage"></div>
+      <div class="stage" id="stage">
+        <div class="stage-empty">
+          <div id="stageSpot"></div>
+          <h2 id="stageEmptyTitle">Something went wrong</h2>
+          <p id="stageEmptyBody">The server hit an error. Try again in a moment.</p>
+          <button class="btn btn-primary" id="stageEmptyCta" type="button">Try again</button>
+        </div>
+      </div>
       <div>
         <p class="kicker" id="spotId">error-500 · saas-lofi-duotone</p>
         <h1 id="spotTitle">Server Error (500)</h1>

@@ -331,6 +331,14 @@ test("each spot has a shareable page with copy-paste metadata", () => {
   assert.match(pageJs, /lang: state\.lang/);
   assert.match(pageJs, /button\[data-motion\]/);
   assert.match(pageJs, /theme: themeFor\(state\.variant, state\.theme\)/);
+  assert.match(pageJs, /stageEmptyTitle/);
+  assert.match(pageJs, /stageEmptyCta/);
+  const gallery = fs.readFileSync(path.join(ROOT, "docs/index.html"), "utf8");
+  assert.match(gallery, /white-space: nowrap/);
+  assert.match(gallery, /\.categories \{ flex-wrap: wrap/);
+  const spotCss = fs.readFileSync(path.join(ROOT, "docs/spot-page.css"), "utf8");
+  assert.match(spotCss, /\.brand \{[^}]*white-space: nowrap/);
+  assert.match(spotCss, /\.stage-empty/);
   for (const spot of spots) {
     const pagePath = path.join(ROOT, "docs/spots", `${spot.id}.html`);
     assert.ok(fs.existsSync(pagePath), `missing spot page ${spot.id}`);
@@ -343,6 +351,9 @@ test("each spot has a shareable page with copy-paste metadata", () => {
     assert.match(html, /data-motion="hover"/);
     assert.match(html, /id="spotEmptyTitle"/);
     assert.match(html, /id="spotEmptyBody"/);
+    assert.match(html, /id="stageEmptyTitle"/);
+    assert.match(html, /id="stageEmptyBody"/);
+    assert.match(html, /id="stageEmptyCta"/);
     assert.match(html, new RegExp(spot.emptyCopy.title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
     assert.match(html, /id="spotLead"/);
     assert.ok(sitemap.includes(`/spots/${spot.id}.html`), `sitemap missing ${spot.id}`);

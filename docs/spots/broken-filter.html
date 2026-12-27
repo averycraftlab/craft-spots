@@ -27,7 +27,14 @@
       </nav>
     </header>
     <section class="hero">
-      <div class="stage" id="stage"></div>
+      <div class="stage" id="stage">
+        <div class="stage-empty">
+          <div id="stageSpot"></div>
+          <h2 id="stageEmptyTitle">These filters conflict</h2>
+          <p id="stageEmptyBody">Two conditions cancel each other out. Reset them and try again.</p>
+          <button class="btn btn-primary" id="stageEmptyCta" type="button">Reset filters</button>
+        </div>
+      </div>
       <div>
         <p class="kicker" id="spotId">broken-filter · saas-lofi-duotone</p>
         <h1 id="spotTitle">Conflicting Filters</h1>

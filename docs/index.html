@@ -75,6 +75,8 @@
       font-weight: 700;
       font-size: 16px;
       letter-spacing: -0.02em;
+      flex-shrink: 0;
+      white-space: nowrap;
     }
     .brand-dot {
       width: 24px;
@@ -298,6 +300,7 @@
       overflow-x: auto;
       padding: 10px 0 6px;
       scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
     }
     .categories::-webkit-scrollbar { display: none; }
     .cat-pill {
@@ -333,11 +336,13 @@
       .spot-actions { opacity: 1; }
       .hero-badge, .hero p, #ctaExample, #ctaSkill, #hintLabel { display: none; }
       .hero h1 { font-size: 22px; }
-      .topbar { padding: 10px 0; }
+      .topbar { padding: 10px 0; flex-wrap: wrap; gap: 10px; }
+      .nav-actions { width: 100%; }
       .nav-actions .btn { padding: 6px 10px; }
       .install-bar { flex-wrap: nowrap; }
       .install-bar code { flex: 1 1 auto; font-size: 11px; padding: 8px 10px; }
       .hero-cta { margin-bottom: 0; }
+      .categories { flex-wrap: wrap; overflow-x: visible; }
     }
 
     /* Grid */

@@ -27,7 +27,14 @@
       </nav>
     </header>
     <section class="hero">
-      <div class="stage" id="stage"></div>
+      <div class="stage" id="stage">
+        <div class="stage-empty">
+          <div id="stageSpot"></div>
+          <h2 id="stageEmptyTitle">No API requests yet</h2>
+          <p id="stageEmptyBody">Send a request to see the response and status here.</p>
+          <button class="btn btn-primary" id="stageEmptyCta" type="button">Open API docs</button>
+        </div>
+      </div>
       <div>
         <p class="kicker" id="spotId">api-endpoints · saas-lofi-duotone</p>
         <h1 id="spotTitle">REST &amp; GraphQL API</h1>

@@ -71,7 +71,14 @@ function pageHtml(spot) {
       </nav>
     </header>
     <section class="hero">
-      <div class="stage" id="stage"></div>
+      <div class="stage" id="stage">
+        <div class="stage-empty">
+          <div id="stageSpot"></div>
+          <h2 id="stageEmptyTitle">${escapeHtml((spot.emptyCopy && spot.emptyCopy.title) || spot.name)}</h2>
+          <p id="stageEmptyBody">${escapeHtml((spot.emptyCopy && spot.emptyCopy.body) || "")}</p>
+          <button class="btn btn-primary" id="stageEmptyCta" type="button">${escapeHtml((spot.emptyCopy && spot.emptyCopy.cta) || "Continue")}</button>
+        </div>
+      </div>
       <div>
         <p class="kicker" id="spotId">${escapeHtml(spot.id)} · ${DEFAULT_VARIANT}</p>
         <h1 id="spotTitle">${escapeHtml(spot.name)}</h1>

@@ -27,7 +27,14 @@
       </nav>
     </header>
     <section class="hero">
-      <div class="stage" id="stage"></div>
+      <div class="stage" id="stage">
+        <div class="stage-empty">
+          <div id="stageSpot"></div>
+          <h2 id="stageEmptyTitle">No commands run yet</h2>
+          <p id="stageEmptyBody">Open the CLI and run a command to see output here.</p>
+          <button class="btn btn-primary" id="stageEmptyCta" type="button">Copy install command</button>
+        </div>
+      </div>
       <div>
         <p class="kicker" id="spotId">terminal-cli · saas-lofi-duotone</p>
         <h1 id="spotTitle">Terminal &amp; CLI</h1>

@@ -27,7 +27,14 @@
       </nav>
     </header>
     <section class="hero">
-      <div class="stage" id="stage"></div>
+      <div class="stage" id="stage">
+        <div class="stage-empty">
+          <div id="stageSpot"></div>
+          <h2 id="stageEmptyTitle">Too many requests</h2>
+          <p id="stageEmptyBody">You hit the rate limit. Wait a moment, then try again.</p>
+          <button class="btn btn-primary" id="stageEmptyCta" type="button">Try again</button>
+        </div>
+      </div>
       <div>
         <p class="kicker" id="spotId">rate-limited · saas-lofi-duotone</p>
         <h1 id="spotTitle">Rate Limited (429)</h1>

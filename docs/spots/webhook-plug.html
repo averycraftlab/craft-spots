@@ -27,7 +27,14 @@
       </nav>
     </header>
     <section class="hero">
-      <div class="stage" id="stage"></div>
+      <div class="stage" id="stage">
+        <div class="stage-empty">
+          <div id="stageSpot"></div>
+          <h2 id="stageEmptyTitle">No webhooks yet</h2>
+          <p id="stageEmptyBody">Add an endpoint to receive events from this workspace.</p>
+          <button class="btn btn-primary" id="stageEmptyCta" type="button">Add webhook</button>
+        </div>
+      </div>
       <div>
         <p class="kicker" id="spotId">webhook-plug · saas-lofi-duotone</p>
         <h1 id="spotTitle">Webhooks &amp; Events</h1>

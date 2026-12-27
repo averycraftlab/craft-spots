@@ -27,7 +27,14 @@
       </nav>
     </header>
     <section class="hero">
-      <div class="stage" id="stage"></div>
+      <div class="stage" id="stage">
+        <div class="stage-empty">
+          <div id="stageSpot"></div>
+          <h2 id="stageEmptyTitle">You are offline</h2>
+          <p id="stageEmptyBody">Check your connection. Changes will sync when you are back online.</p>
+          <button class="btn btn-primary" id="stageEmptyCta" type="button">Retry</button>
+        </div>
+      </div>
       <div>
         <p class="kicker" id="spotId">offline-network · saas-lofi-duotone</p>
         <h1 id="spotTitle">Offline Network</h1>

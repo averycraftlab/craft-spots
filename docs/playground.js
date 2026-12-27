@@ -153,8 +153,11 @@
     a.click();
   }
 
-  function renderResults() {
+  let pickerHasRevealed = false;
+
+  function renderResults(options = {}) {
     const matches = CS.searchSpots(state.query);
+    const previousScroll = $("spotResults").scrollTop;
     if (!String(state.query || "").trim() && !matches.some((spot) => spot.id === state.spotId)) {
       const selected = CS.getSpot(state.spotId);
       if (selected) matches.unshift(selected);
@@ -214,7 +217,12 @@
     results.querySelectorAll("button[data-id]").forEach((btn) => {
       btn.onclick = () => selectSpot(btn.dataset.id);
     });
-    revealSelectedInPicker();
+    if (!pickerHasRevealed) {
+      revealSelectedInPicker();
+      pickerHasRevealed = true;
+    } else if (options.preserveScroll) {
+      results.scrollTop = previousScroll;
+    }
   }
 
   function revealSelectedInPicker() {
@@ -274,7 +282,7 @@
     $("themeBtn").textContent = state.theme === "dark" ? "Light surface" : "Dark surface";
     $("motionBar").querySelectorAll("button[data-motion]").forEach((btn) => btn.classList.toggle("active", btn.dataset.motion === state.motion));
     $("htmlSnippet").textContent = htmlPage();
-    renderResults();
+    renderResults({ preserveScroll: pickerHasRevealed });
   }
 
   readUrl();

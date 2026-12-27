@@ -283,6 +283,12 @@ test("public docs avoid internal review notes and stale library counts", () => {
   assert.match(example, /buildSnippet\(CS\.getSpot\(id \|\| state\.selected\), "wc"/);
   assert.match(example, /buildSnippet\(CS\.getSpot\(id \|\| state\.selected\), "react"/);
   assert.match(example, /getEmptyCopy/);
+  assert.match(example, /function previewTrigger\(\)/);
+  assert.match(example, /prefers-reduced-motion: reduce/);
+  assert.match(example, /hover: none/);
+  assert.match(example, /pointer: coarse/);
+  assert.match(example, /trigger: previewTrigger\(\)/);
+  assert.match(example, /trigger: "hover"/);
   assert.match(example, /complete empty state/);
   assert.match(example, /#snippet \{[^}]*white-space:\s*pre-wrap/);
   assert.match(readme, /<craft-spot[\s\S]*name="empty-inbox"/);

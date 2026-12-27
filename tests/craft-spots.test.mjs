@@ -255,6 +255,9 @@ test("public docs avoid internal review notes and stale library counts", () => {
   assert.match(gallery, /data-copy=/);
   assert.match(gallery, /assets\/style-showcase\.png/);
   assert.match(gallery, /Six SVG-native styles shown across the same spot illustrations/);
+  assert.match(gallery, /id="skillStyleSamples"/);
+  assert.match(gallery, /renderSkillStyleSamples/);
+  assert.match(gallery, /#skillShowcaseImg \{ display: none; \}/);
   assert.doesNotMatch(gallery, /skill-blind\.png/);
   assert.doesNotMatch(gallery, /blind-test/i);
   assert.match(gallery, /class="gallery-panel"/);

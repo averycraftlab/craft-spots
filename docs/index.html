@@ -579,6 +579,43 @@
     }
     .skill-banner h3 { margin: 0 0 8px; font-size: 20px; letter-spacing: -0.02em; }
     .skill-banner p { margin: 0 0 14px; color: var(--text-muted); font-size: 14px; line-height: 1.6; }
+    #skillShowcaseImg {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin: 0 0 16px;
+      display: block;
+    }
+    .skill-style-samples { display: none; }
+    .skill-style-sample {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .skill-style-sample-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 148px;
+      padding: 10px;
+    }
+    .skill-style-sample-stage svg { width: 160px; height: 120px; }
+    .skill-style-sample-name {
+      padding: 8px 12px 10px;
+      font-size: 14px;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+    }
+    @media (max-width: 720px) {
+      #skillShowcaseImg { display: none; }
+      .skill-style-samples {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin: 0 0 16px;
+      }
+    }
     #skillPromptBox {
       white-space: pre-wrap;
       overflow-wrap: anywhere;
@@ -695,7 +732,8 @@ import { EmptyInbox } from "craft-spots/react";
     <section class="skill-banner" id="install-skill">
       <h3 id="skillTitle">Teach your AI agent to draw matching illustrations</h3>
       <p id="skillDesc">Run this command in your project to install the craft-spots skill for Claude Code, Codex, Cursor, and other agents. It copies the engine, design grammar, and headless-Chrome visual self-check. Restart the agent after install.</p>
-      <img src="./assets/style-showcase.png" alt="Six SVG-native styles shown across the same spot illustrations" style="width:100%;border-radius:12px;border:1px solid var(--border);margin:0 0 16px;display:block" />
+      <img id="skillShowcaseImg" src="./assets/style-showcase.png" alt="Six SVG-native styles shown across the same spot illustrations" />
+      <div class="skill-style-samples" id="skillStyleSamples" aria-label="Six SVG-native styles"></div>
       <pre class="code-box" id="skillPromptBox">npx skills add averycraftlab/craft-spots</pre>
       <button class="btn btn-primary" id="copySkillBtn" type="button">Copy Install Command</button>
     </section>
@@ -901,6 +939,7 @@ import { EmptyInbox } from "craft-spots/react";
             renderSwatches();
             renderGrid();
             renderHeroPreview();
+            renderSkillStyleSamples();
             writeUrl();
             if (state.activeSpot) renderModal();
           };
@@ -916,6 +955,7 @@ import { EmptyInbox } from "craft-spots/react";
           applyRootAccent();
           renderGrid();
           renderHeroPreview();
+          renderSkillStyleSamples();
           writeUrl();
           if (state.activeSpot) renderModal();
         };
@@ -1162,6 +1202,44 @@ import { EmptyInbox } from "craft-spots/react";
         });
       }
 
+      function renderSkillStyleSamples() {
+        const host = $("skillStyleSamples");
+        if (!host) return;
+        const spot = CS.getSpot("empty-inbox");
+        host.innerHTML = CS.STYLES.map((st) => {
+          const nativeTheme = CS.getStyleMeta(st.id).surface === "dark" ? "dark" : "light";
+          const bg = getStageBg(st.id, nativeTheme);
+          const svg = CS.renderSpot(spot, {
+            accent: state.accent,
+            theme: nativeTheme,
+            variant: st.id,
+            trigger: "none",
+            width: 160,
+            height: 120,
+            scopeId: "cs-skill-" + st.id,
+          });
+          const name = state.lang === "zh" && SHORT_LABELS[st.id] ? SHORT_LABELS[st.id].zh + " · " + st.name : st.name;
+          const color = nativeTheme === "dark" ? "#F8FAFC" : "#18181B";
+          return (
+            '<article class="skill-style-sample" data-style="' +
+            st.id +
+            '">' +
+            '<div class="skill-style-sample-stage" style="background:' +
+            bg +
+            '">' +
+            svg +
+            "</div>" +
+            '<div class="skill-style-sample-name" style="color:' +
+            color +
+            ";background:" +
+            bg +
+            '">' +
+            name +
+            "</div></article>"
+          );
+        }).join("");
+      }
+
       function applyLanguage() {
         const t = i18n[state.lang];
         $("heroBadge").textContent = t.badge;
@@ -1197,6 +1275,7 @@ import { EmptyInbox } from "craft-spots/react";
         renderCategories();
         renderGrid();
         renderHeroPreview();
+        renderSkillStyleSamples();
       }
 
       function spotPageUrl(id) {
@@ -1316,6 +1395,7 @@ import { EmptyInbox } from "craft-spots/react";
         $("themeBtn").textContent = state.theme === "light" ? i18n[state.lang].themeDark : i18n[state.lang].themeLight;
         renderGrid();
         renderHeroPreview();
+        renderSkillStyleSamples();
         writeUrl();
       };
 

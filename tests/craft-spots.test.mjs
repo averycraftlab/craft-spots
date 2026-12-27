@@ -357,6 +357,11 @@ test("each spot has a shareable page with copy-paste metadata", () => {
   assert.match(gallery, /max-height: 820px/);
   assert.match(gallery, /id="installCmd">npm install github:averycraftlab\/craft-spots/);
   assert.match(gallery, /#heroInstallSnippet \{[^}]*white-space:\s*pre-wrap/);
+  assert.match(gallery, /id="copyHeroSnippetBtn"/);
+  assert.match(gallery, /copyUseSnippet: "Copy snippet"/);
+  assert.match(gallery, /copyUseSnippet: "复制代码"/);
+  assert.match(gallery, /\$\("copyHeroSnippetBtn"\)\.textContent = t\.copyUseSnippet/);
+  assert.match(gallery, /navigator\.clipboard\.writeText\(\$\("heroInstallSnippet"\)\.textContent\)/);
   assert.match(gallery, /id="skillNavBtn"/);
   assert.doesNotMatch(gallery, /#skillNavBtn \{ display: none; \}/);
   assert.doesNotMatch(gallery, /\.install-bar \{ display: none; \}/);

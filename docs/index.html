@@ -771,6 +771,7 @@
 import { EmptyInbox } from "craft-spots/react";
 
 &lt;EmptyInbox accent="#2563EB" variant="saas-lofi-duotone" theme="auto" /&gt;</pre>
+        <button class="btn btn-primary" id="copyHeroSnippetBtn" type="button">Copy snippet</button>
       </div>
     </section>
 
@@ -888,6 +889,7 @@ import { EmptyInbox } from "craft-spots/react";
           skillTitle: "Teach your AI agent to draw matching illustrations",
           skillDesc: "Run this command in your project to install the craft-spots skill for Claude Code, Codex, Cursor, and other agents. It copies the engine, design grammar, and headless-Chrome visual self-check. Restart the agent after install.",
           copySkill: "Copy Install Command",
+          copyUseSnippet: "Copy snippet",
           showing: (n) => "Showing " + n + " illustrations (" + state.variant + ")",
           themeDark: "Dark",
           themeLight: "Light",
@@ -927,6 +929,7 @@ import { EmptyInbox } from "craft-spots/react";
           skillTitle: "让你的 AI 编程助手照着同一画风继续画",
           skillDesc: "在项目里运行下面这条命令，即可为 Claude Code、Codex、Cursor 等智能体安装 craft-spots Skill。它会复制渲染引擎、画风规则和无头 Chrome 视觉自检。安装后请重启智能体。",
           copySkill: "复制安装命令",
+          copyUseSnippet: "复制代码",
           showing: (n) => "共显示 " + n + " 张插画（当前画风：" + state.variant + "）",
           themeDark: "深色",
           themeLight: "浅色",
@@ -1307,6 +1310,7 @@ import { EmptyInbox } from "craft-spots/react";
         $("skillTitle").textContent = t.skillTitle;
         $("skillDesc").textContent = t.skillDesc;
         $("copySkillBtn").textContent = t.copySkill;
+        $("copyHeroSnippetBtn").textContent = t.copyUseSnippet;
         $("themeBtn").textContent = state.theme === "light" ? t.themeDark : t.themeLight;
         $("skillNavBtn").textContent = t.skillNav;
         $("motionBar").querySelector('[data-motion="hover"]').textContent = t.motionHover;
@@ -1486,6 +1490,13 @@ import { EmptyInbox } from "craft-spots/react";
         const orig = $("copyCodeBtn").textContent;
         $("copyCodeBtn").textContent = i18n[state.lang].copied;
         setTimeout(() => ($("copyCodeBtn").textContent = orig), 1400);
+      };
+
+      $("copyHeroSnippetBtn").onclick = async () => {
+        await navigator.clipboard.writeText($("heroInstallSnippet").textContent);
+        const orig = $("copyHeroSnippetBtn").textContent;
+        $("copyHeroSnippetBtn").textContent = i18n[state.lang].copied;
+        setTimeout(() => ($("copyHeroSnippetBtn").textContent = orig), 1400);
       };
 
       $("copySkillBtn").onclick = async () => {

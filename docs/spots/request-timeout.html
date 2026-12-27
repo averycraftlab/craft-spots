@@ -27,7 +27,14 @@
       </nav>
     </header>
     <section class="hero">
-      <div class="stage" id="stage"></div>
+      <div class="stage" id="stage">
+        <div class="stage-empty">
+          <div id="stageSpot"></div>
+          <h2 id="stageEmptyTitle">This took too long</h2>
+          <p id="stageEmptyBody">The request timed out. Try again, or come back in a minute.</p>
+          <button class="btn btn-primary" id="stageEmptyCta" type="button">Try again</button>
+        </div>
+      </div>
       <div>
         <p class="kicker" id="spotId">request-timeout · saas-lofi-duotone</p>
         <h1 id="spotTitle">Request Timeout</h1>

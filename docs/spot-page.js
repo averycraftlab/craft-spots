@@ -77,8 +77,17 @@
     const effTheme = themeFor(state.variant, state.theme);
     document.documentElement.style.setProperty("--accent", state.accent);
     $("stage").style.background = effTheme === "dark" ? meta.bgDark : meta.bgLight;
-    $("stage").innerHTML = currentSvg(360, 270, "always");
+    $("stage").classList.toggle("dark", effTheme === "dark");
     const copy = CS.getEmptyCopy(spot, state.lang) || {};
+    if ($("stageSpot")) $("stageSpot").innerHTML = currentSvg(320, 240, "always");
+    else $("stage").innerHTML = currentSvg(360, 270, "always");
+    if ($("stageEmptyTitle")) $("stageEmptyTitle").textContent = copy.title || spot.name;
+    if ($("stageEmptyBody")) $("stageEmptyBody").textContent = copy.body || "";
+    if ($("stageEmptyCta")) {
+      $("stageEmptyCta").textContent = copy.cta || "Continue";
+      $("stageEmptyCta").style.background = state.accent;
+      $("stageEmptyCta").style.borderColor = state.accent;
+    }
     $("spotTitle").textContent = state.lang === "zh" ? (spot.nameZh || spot.name) : spot.name;
     if ($("spotEmptyTitle")) $("spotEmptyTitle").textContent = copy.title || spot.name;
     if ($("spotEmptyBody")) $("spotEmptyBody").textContent = copy.body || "";

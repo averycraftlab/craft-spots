@@ -27,7 +27,14 @@
       </nav>
     </header>
     <section class="hero">
-      <div class="stage" id="stage"></div>
+      <div class="stage" id="stage">
+        <div class="stage-empty">
+          <div id="stageSpot"></div>
+          <h2 id="stageEmptyTitle">No database connected</h2>
+          <p id="stageEmptyBody">Connect a database to store and query this workspace's data.</p>
+          <button class="btn btn-primary" id="stageEmptyCta" type="button">Connect database</button>
+        </div>
+      </div>
       <div>
         <p class="kicker" id="spotId">database-cluster · saas-lofi-duotone</p>
         <h1 id="spotTitle">Database Cluster</h1>

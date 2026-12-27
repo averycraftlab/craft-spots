@@ -27,7 +27,14 @@
       </nav>
     </header>
     <section class="hero">
-      <div class="stage" id="stage"></div>
+      <div class="stage" id="stage">
+        <div class="stage-empty">
+          <div id="stageSpot"></div>
+          <h2 id="stageEmptyTitle">No tools connected</h2>
+          <p id="stageEmptyBody">Connect a tool so the assistant can look things up or take action.</p>
+          <button class="btn btn-primary" id="stageEmptyCta" type="button">Connect a tool</button>
+        </div>
+      </div>
       <div>
         <p class="kicker" id="spotId">tool-calling · saas-lofi-duotone</p>
         <h1 id="spotTitle">Tool Calling</h1>

@@ -27,7 +27,14 @@
       </nav>
     </header>
     <section class="hero">
-      <div class="stage" id="stage"></div>
+      <div class="stage" id="stage">
+        <div class="stage-empty">
+          <div id="stageSpot"></div>
+          <h2 id="stageEmptyTitle">Still scanning</h2>
+          <p id="stageEmptyBody">Results will appear here as soon as the scan finishes.</p>
+          <button class="btn btn-primary" id="stageEmptyCta" type="button">Refresh</button>
+        </div>
+      </div>
       <div>
         <p class="kicker" id="spotId">radar-scan · saas-lofi-duotone</p>
         <h1 id="spotTitle">Radar Scan</h1>

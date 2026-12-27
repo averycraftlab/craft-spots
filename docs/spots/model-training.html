@@ -27,7 +27,14 @@
       </nav>
     </header>
     <section class="hero">
-      <div class="stage" id="stage"></div>
+      <div class="stage" id="stage">
+        <div class="stage-empty">
+          <div id="stageSpot"></div>
+          <h2 id="stageEmptyTitle">Training has not started</h2>
+          <p id="stageEmptyBody">Choose a dataset and start a run to see progress here.</p>
+          <button class="btn btn-primary" id="stageEmptyCta" type="button">Start training</button>
+        </div>
+      </div>
       <div>
         <p class="kicker" id="spotId">model-training · saas-lofi-duotone</p>
         <h1 id="spotTitle">Model Training</h1>

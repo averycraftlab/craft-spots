@@ -214,6 +214,17 @@
     results.querySelectorAll("button[data-id]").forEach((btn) => {
       btn.onclick = () => selectSpot(btn.dataset.id);
     });
+    revealSelectedInPicker();
+  }
+
+  function revealSelectedInPicker() {
+    const list = $("spotResults");
+    const selected = list.querySelector('button[data-id="' + state.spotId + '"]');
+    if (!selected) return;
+    const listBox = list.getBoundingClientRect();
+    const itemBox = selected.getBoundingClientRect();
+    if (itemBox.top >= listBox.top && itemBox.bottom <= listBox.bottom) return;
+    list.scrollTop += itemBox.top - listBox.top - 8;
   }
 
   function selectSpot(id) {

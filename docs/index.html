@@ -477,19 +477,19 @@
       margin-bottom: 16px;
     }
     @media (max-width: 600px) { .style-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    .context-preview {
-      width: 100%;
-      border: 1px dashed var(--border);
-      border-radius: 12px;
-      padding: 16px 14px 18px;
+    .modal-empty {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
       text-align: center;
+      gap: 8px;
+      width: min(100%, 360px);
     }
-    .context-preview h3 { margin: 0; font-size: 16px; }
-    .context-preview p { margin: 0; font-size: 12.5px; opacity: 0.75; max-width: 320px; }
+    .modal-empty h3 { margin: 4px 0 0; font-size: 22px; letter-spacing: -0.02em; }
+    .modal-empty p { margin: 0; max-width: 300px; font-size: 14px; line-height: 1.5; opacity: 0.78; }
+    .modal-empty .btn { margin-top: 6px; }
+    .modal-preview.preview-dark .modal-empty h3 { color: #f8fafc; }
+    .modal-preview.preview-dark .modal-empty p { color: #94a3b8; opacity: 1; }
     .style-thumb {
       border: 1px solid var(--border);
       border-radius: 11px;
@@ -676,10 +676,11 @@ import { EmptyInbox } from "craft-spots/react";
         <div class="modal-preview-tools">
           <button class="btn" id="modalThemeToggle" type="button">Switch Dark</button>
         </div>
-        <div id="modalSvgHost"></div>
-        <div class="context-preview" id="modalContext">
+        <div class="modal-empty" id="modalContext">
+          <div id="modalSvgHost"></div>
           <h3 id="modalContextTitle">No messages yet</h3>
-          <p id="modalContextBody">This is how the spot reads inside an empty product surface, with a title, one sentence, and a primary action.</p>
+          <p id="modalContextBody">When a teammate writes in, the thread will land here.</p>
+          <button class="btn btn-primary" id="modalContextCta" type="button">Compose message</button>
         </div>
         <div style="font-size:12px;opacity:.75" id="modalMotionText"></div>
       </div>
@@ -983,13 +984,16 @@ import { EmptyInbox } from "craft-spots/react";
         const spot = state.activeSpot;
         if (!spot) return;
         $("modalTitle").textContent = state.lang === "zh" ? spot.nameZh + " · " + spot.name : spot.name;
-        $("modalDesc").textContent = spot.description;
+        const modalCopy = CS.getEmptyCopy(spot, state.lang) || {};
+        $("modalDesc").textContent = modalCopy.body || "";
         $("modalIdBadge").textContent = spot.id + " · " + state.variant;
         $("openPageBtn").href = spotPageUrl(spot.id);
         $("modalMotionText").textContent = "Motion: " + spot.motionSummary;
-        const modalCopy = CS.getEmptyCopy(spot, state.lang) || {};
         $("modalContextTitle").textContent = modalCopy.title || (state.lang === "zh" ? spot.nameZh : spot.name);
-        $("modalContextBody").textContent = modalCopy.body || spot.description;
+        $("modalContextBody").textContent = modalCopy.body || "";
+        if ($("modalContextCta")) {
+          $("modalContextCta").textContent = modalCopy.cta || "Continue";
+        }
 
         const meta = CS.getStyleMeta(state.variant);
         const effTheme = getEffectiveTheme(state.variant, state.modalTheme);
@@ -1205,6 +1209,7 @@ import { EmptyInbox } from "craft-spots/react";
       $("langBtn").onclick = () => {
         state.lang = state.lang === "en" ? "zh" : "en";
         applyLanguage();
+        if (state.activeSpot) renderModal();
       };
 
       function closeModal() {

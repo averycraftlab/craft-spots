@@ -103,6 +103,7 @@ function pageHtml(spot) {
           <button class="btn btn-primary" id="copySvgBtn" type="button">Copy SVG</button>
           <button class="btn" id="downloadSvgBtn" type="button">Download SVG</button>
           <button class="btn" id="downloadPngBtn" type="button">Download PNG</button>
+          <button class="btn" id="downloadGifBtn" type="button">Download GIF</button>
           <button class="btn" id="copyLinkBtn" type="button">Copy page link</button>
         </div>
         <div class="tabs">
@@ -125,6 +126,7 @@ function pageHtml(spot) {
     </section>
   </div>
   <script src="../spots-bundle.js"></script>
+  <script src="../gif-export.js"></script>
   <script src="../spot-page.js"></script>
 </body>
 </html>

@@ -29,6 +29,8 @@
       copySvg: "Copy SVG",
       downloadSvg: "Download SVG",
       downloadPng: "Download PNG",
+      downloadGif: "Download GIF",
+      encodingGif: "Encoding GIF…",
       copyLink: "Copy page link",
       copySnippet: "Copy snippet",
       related: "More in this category",
@@ -48,6 +50,8 @@
       copySvg: "复制 SVG",
       downloadSvg: "下载 SVG",
       downloadPng: "下载 PNG",
+      downloadGif: "下载 GIF",
+      encodingGif: "正在生成 GIF…",
       copyLink: "复制页面链接",
       copySnippet: "复制代码",
       related: "同类更多",
@@ -86,6 +90,7 @@
     if ($("copySvgBtn")) $("copySvgBtn").textContent = copy.copySvg;
     if ($("downloadSvgBtn")) $("downloadSvgBtn").textContent = copy.downloadSvg;
     if ($("downloadPngBtn")) $("downloadPngBtn").textContent = copy.downloadPng;
+    if ($("downloadGifBtn")) $("downloadGifBtn").textContent = copy.downloadGif;
     if ($("copyLinkBtn")) $("copyLinkBtn").textContent = copy.copyLink;
     if ($("copySnippetBtn")) $("copySnippetBtn").textContent = copy.copySnippet;
     const relatedHeading = document.querySelector(".related h2");
@@ -283,5 +288,26 @@
     };
     img.src = url;
   };
+  if ($("downloadGifBtn")) {
+    $("downloadGifBtn").onclick = async () => {
+      if (!window.CraftSpotsGif) return;
+      const btn = $("downloadGifBtn");
+      const copy = t();
+      const meta = CS.getStyleMeta(state.variant);
+      const effTheme = themeFor(state.variant, state.theme);
+      btn.disabled = true;
+      btn.textContent = copy.encodingGif;
+      try {
+        await window.CraftSpotsGif.downloadSpotGif({
+          svgMarkup: currentSvg(480, 360, "always"),
+          background: effTheme === "dark" ? meta.bgDark : meta.bgLight,
+          filename: spot.id + "-" + state.variant + "-" + effTheme + ".gif",
+        });
+      } finally {
+        btn.disabled = false;
+        btn.textContent = t().downloadGif;
+      }
+    };
+  }
   render();
 })();

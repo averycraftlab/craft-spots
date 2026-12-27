@@ -609,7 +609,15 @@
       .modal-body { padding: 10px 14px 6px; }
       .modal-preview { padding: 8px 10px 6px; margin-bottom: 8px; }
       #modalSvgHost svg { width: 200px; height: 150px; }
-      .modal-actions { padding: 8px 14px 10px; }
+      .modal-actions { padding: 6px 10px 8px; gap: 6px; }
+      .modal-actions > div {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px !important;
+        width: 100%;
+      }
+      .modal-actions .btn { padding: 6px 4px; font-size: 11px; justify-content: center; }
+      .modal-actions .spot-id { width: 100%; }
     }
     .modal-empty {
       display: flex;
@@ -678,6 +686,7 @@
       border-top: 1px solid var(--border);
       background: var(--surface);
     }
+    .modal-actions .btn { padding: 7px 10px; white-space: nowrap; }
 
     /* Skill Section */
     .skill-banner {
@@ -906,6 +915,7 @@ import { EmptyInbox } from "craft-spots/react";
           <button class="btn btn-primary" id="copyCodeBtn" type="button">Copy Snippet</button>
           <button class="btn" id="downloadSvgBtn" type="button">Download SVG</button>
           <button class="btn" id="downloadPngBtn" type="button">Download 2× PNG</button>
+          <button class="btn" id="downloadGifBtn" type="button">Download GIF</button>
           <button class="btn" id="copyLinkBtn" type="button">Copy share link</button>
         </div>
         <span class="spot-id" id="modalIdBadge"></span>
@@ -914,6 +924,7 @@ import { EmptyInbox } from "craft-spots/react";
   </div>
 
   <script src="./spots-bundle.js"></script>
+  <script src="./gif-export.js"></script>
   <script>
     (function () {
       const CS = window.CraftSpots;
@@ -986,6 +997,8 @@ import { EmptyInbox } from "craft-spots/react";
           copySnippet: "Copy Snippet",
           downloadSvgBtn: "Download SVG",
           downloadPng: "Download 2× PNG",
+          downloadGif: "Download GIF",
+          encodingGif: "Encoding GIF…",
           copied: "Copied ✓",
         },
         zh: {
@@ -1026,6 +1039,8 @@ import { EmptyInbox } from "craft-spots/react";
           copySnippet: "复制代码",
           downloadSvgBtn: "下载 SVG",
           downloadPng: "下载 2× PNG",
+          downloadGif: "下载 GIF",
+          encodingGif: "正在生成 GIF…",
           copied: "已复制 ✓",
         },
       };
@@ -1434,6 +1449,7 @@ import { EmptyInbox } from "craft-spots/react";
         $("copyCodeBtn").textContent = t.copySnippet;
         $("downloadSvgBtn").textContent = t.downloadSvgBtn;
         $("downloadPngBtn").textContent = t.downloadPng;
+        $("downloadGifBtn").textContent = t.downloadGif;
         $("langBtn").textContent = state.lang === "en" ? "中文" : "EN";
         syncStyleBarLabels();
         renderCategories();
@@ -1679,6 +1695,35 @@ import { EmptyInbox } from "craft-spots/react";
           a.click();
         };
         img.src = url;
+      };
+
+      $("downloadGifBtn").onclick = async () => {
+        if (!state.activeSpot || !window.CraftSpotsGif) return;
+        const btn = $("downloadGifBtn");
+        const t = i18n[state.lang];
+        const effTheme = getEffectiveTheme(state.variant, state.modalTheme);
+        const meta = CS.getStyleMeta(state.variant);
+        btn.disabled = true;
+        btn.textContent = t.encodingGif;
+        try {
+          const svg = CS.renderSpot(state.activeSpot, {
+            accent: state.accent,
+            theme: effTheme,
+            variant: state.variant,
+            trigger: "always",
+            width: 480,
+            height: 360,
+            scopeId: "cs-gif-modal-" + state.activeSpot.id + "-" + state.variant,
+          });
+          await window.CraftSpotsGif.downloadSpotGif({
+            svgMarkup: svg,
+            background: effTheme === "dark" ? meta.bgDark : meta.bgLight,
+            filename: state.activeSpot.id + "-" + state.variant + "-" + effTheme + ".gif",
+          });
+        } finally {
+          btn.disabled = false;
+          btn.textContent = i18n[state.lang].downloadGif;
+        }
       };
 
       const incoming = new URLSearchParams(location.search);

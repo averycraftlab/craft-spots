@@ -19,7 +19,15 @@
 
 </div>
 
-在 **[averycraftlab.github.io/craft-spots](https://averycraftlab.github.io/craft-spots/)** 里可以搜索、换色、复制 SVG、下载当前画风。每张插画也有独立页面，例如 **[empty-inbox](https://averycraftlab.github.io/craft-spots/spots/empty-inbox.html)**。任意一张都可以放进产品空状态里试用，并复制能直接运行的 HTML 页面：**[playground.html](https://averycraftlab.github.io/craft-spots/playground.html)**。三栏示例在 **[example.html](https://averycraftlab.github.io/craft-spots/example.html)**。
+在 **[averycraftlab.github.io/craft-spots](https://averycraftlab.github.io/craft-spots/)** 里可以搜索、换色、复制 SVG、下载当前画风。每张插画也有独立页面，例如 **[empty-inbox](https://averycraftlab.github.io/craft-spots/spots/empty-inbox.html)**。任意一张都可以放进产品空状态里试用，并复制能直接运行的 HTML 页面：**[playground.html](https://averycraftlab.github.io/craft-spots/playground.html)**。三栏示例在 **[example.html](https://averycraftlab.github.io/craft-spots/example.html)**。官网、试用页和示例页都可以下载动态 GIF；试用页和示例页导出的是完整空状态。
+
+## 安装 Agent Skill
+
+```bash
+npx skills add averycraftlab/craft-spots
+```
+
+这套 Skill 会按同样的六种画风继续补画插画。
 
 ## 在应用里使用
 

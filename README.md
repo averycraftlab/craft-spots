@@ -15,6 +15,8 @@
 
 ![craft-spots animated hero grid](assets/hero-grid.gif)
 
+![craft-spots 6 SVG-native styles showcase](docs/assets/style-showcase.png)
+
 </div>
 
 Browse, recolor, copy SVG, and download a style pack at **[averycraftlab.github.io/craft-spots](https://averycraftlab.github.io/craft-spots/)**. Each illustration also has its own page, for example **[empty-inbox](https://averycraftlab.github.io/craft-spots/spots/empty-inbox.html)**. Place any spot into a product empty state at **[playground.html](https://averycraftlab.github.io/craft-spots/playground.html)**, or open the three-up demo at **[example.html](https://averycraftlab.github.io/craft-spots/example.html)**.
@@ -224,8 +226,6 @@ npx -y github:averycraftlab/craft-spots svg empty-inbox --variant linear-micro-u
 ## One illustration, 6 SVG-native styles
 
 Every one of the **108 illustrations** switches with the `variant` prop. These 6 SVG-native styles are the complete set:
-
-![craft-spots 6 SVG-native styles showcase](docs/assets/style-showcase.png)
 
 | `variant` | Style | Native surface | Inspired by | Visual grammar |
 | --- | --- | --- | --- | --- |

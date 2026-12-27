@@ -316,7 +316,13 @@ test("public docs avoid internal review notes and stale library counts", () => {
   assert.match(readme, /playground\.html/);
   assert.match(readme, /docs\/og\.png/);
   assert.doesNotMatch(readme, /assets\/skill-blind\.png/);
+  assert.match(readme, /assets\/hero-grid\.gif[\s\S]*docs\/assets\/style-showcase\.png/);
+  assert.equal(readme.split("docs/assets/style-showcase.png").length - 1, 1);
+  assert.match(readme, /## One illustration, 6 SVG-native styles/);
   const readmeZh = fs.readFileSync(path.join(ROOT, "README.zh-CN.md"), "utf8");
+  assert.match(readmeZh, /assets\/hero-grid\.gif[\s\S]*docs\/assets\/style-showcase\.png/);
+  assert.equal(readmeZh.split("docs/assets/style-showcase.png").length - 1, 1);
+  assert.match(readmeZh, /## 同一张插画，6 套纯 SVG 画风/);
   assert.match(readmeZh, /docs\/og\.png/);
   assert.doesNotMatch(readmeZh, /skill-blind\.png/);
   assert.match(readmeZh, /还没有消息/);

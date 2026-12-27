@@ -562,14 +562,14 @@
       overflow-y: auto;
       min-height: 0;
       flex: 1 1 auto;
-      padding: 24px 24px 12px;
+      padding: 14px 20px 8px;
     }
     .modal-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 10px;
     }
     .modal-head > div:first-child { min-width: 0; }
     .modal-head-actions { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
@@ -579,14 +579,15 @@
     .modal-preview {
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 20px;
+      padding: 10px 12px 8px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 18px;
+      gap: 6px;
+      margin-bottom: 10px;
       position: relative;
     }
+    #modalSvgHost svg { width: 220px; height: 165px; }
     .modal-preview.preview-light { background: #ffffff; color: #18181b; }
     .modal-preview.preview-dark { background: #09090b; color: #f4f4f5; }
     .modal-preview-tools {
@@ -599,21 +600,28 @@
     .style-strip {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
+      gap: 8px;
+      margin-bottom: 12px;
     }
-    @media (max-width: 600px) { .style-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) {
+      .style-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .modal-backdrop { padding: 12px; }
+      .modal-body { padding: 10px 14px 6px; }
+      .modal-preview { padding: 8px 10px 6px; margin-bottom: 8px; }
+      #modalSvgHost svg { width: 200px; height: 150px; }
+      .modal-actions { padding: 8px 14px 10px; }
+    }
     .modal-empty {
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 8px;
+      gap: 4px;
       width: min(100%, 360px);
     }
-    .modal-empty h3 { margin: 4px 0 0; font-size: 22px; letter-spacing: -0.02em; }
-    .modal-empty p { margin: 0; max-width: 300px; font-size: 14px; line-height: 1.5; opacity: 0.78; }
-    .modal-empty .btn { margin-top: 6px; }
+    .modal-empty h3 { margin: 2px 0 0; font-size: 20px; letter-spacing: -0.02em; }
+    .modal-empty p { margin: 0; max-width: 300px; font-size: 13px; line-height: 1.4; opacity: 0.78; }
+    .modal-empty .btn { margin-top: 4px; }
     .modal-preview.preview-dark .modal-empty h3 { color: #f8fafc; }
     .modal-preview.preview-dark .modal-empty p { color: #94a3b8; opacity: 1; }
     .style-thumb {
@@ -666,7 +674,7 @@
       justify-content: space-between;
       align-items: center;
       flex-shrink: 0;
-      padding: 12px 24px 16px;
+      padding: 10px 20px 12px;
       border-top: 1px solid var(--border);
       background: var(--surface);
     }
@@ -1298,8 +1306,8 @@ import { EmptyInbox } from "craft-spots/react";
           theme: effTheme,
           variant: state.variant,
           trigger: previewTrigger(state.motion, true),
-          width: 300,
-          height: 225,
+          width: 220,
+          height: 165,
           scopeId: "cs-modal-" + spot.id + "-" + state.variant,
         });
 

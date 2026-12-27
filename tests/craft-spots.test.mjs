@@ -570,6 +570,7 @@ test("every spot ships product empty-state copy distinct from the drawing descri
   assert.match(gallery, /\.modal \{[^}]*overflow:\s*hidden/);
   assert.match(gallery, /\.modal-body \{[^}]*overflow-y:\s*auto/);
   assert.match(gallery, /\.modal-actions \{[^}]*flex-shrink:\s*0/);
+  assert.match(gallery, /#modalSvgHost svg \{[^}]*width:\s*220px/);
   assert.match(gallery, /\$\("modalDesc"\)\.textContent = modalCopy\.body/);
   assert.doesNotMatch(gallery, /\$\("modalDesc"\)\.textContent = spot\.description/);
   assert.match(gallery, /modalContextCta"\)\.textContent = modalCopy\.cta/);

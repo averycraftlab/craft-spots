@@ -3,7 +3,7 @@
  * craft-spots — Generate hero visual assets via headless Chrome + ffmpeg (v0.3.0):
  *   1. assets/hero-dark-light.png    (1440x680 split light/dark comparison banner)
  *   2. assets/social-preview.png     (1280x640 GitHub social preview card)
- *   3. assets/hero-grid.gif          (12-spot 4x3 animated showcase)
+ *   3. assets/hero-grid.gif          (12-spot animated grid cycling all 6 styles)
  *   4. assets/skill-blind.png        (1400x660 Skill blind-test comparison)
  *   5. assets/style-showcase.png + docs/style-showcase.png + docs/assets/style-showcase.png
  *      (1440x1140 4 iconic spots × 6 SVG-native big-tech styles)
@@ -27,6 +27,7 @@ fs.mkdirSync(DOCS_ASSETS, { recursive: true });
 function findChrome() {
   for (const p of [
     process.env.CHROME_PATH,
+    "/usr/local/bin/google-chrome",
     "/usr/bin/google-chrome",
     "/usr/bin/chromium",
     "/usr/bin/chromium-browser",
@@ -185,50 +186,79 @@ async function main() {
   }
 
   // -------------------------------------------------------------------------
-  // 3. assets/hero-grid.gif (960 x 560, 4x3 animated showcase)
+  // 3. assets/hero-grid.gif (960 x 560, 4x3 animated grid cycling all 6 styles)
   // -------------------------------------------------------------------------
   {
     const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "craft-spots-gif-"));
-    const page = await browser.newPage({ viewport: { width: 960, height: 560 }, deviceScaleFactor: 1 });
-    const cards = HERO_12.map(({ id, accent }) => {
-      const spot = getSpot(id);
-      const svg = renderSpot(spot, {
-        theme: "light",
-        accent,
-        variant: "saas-lofi-duotone",
-        trigger: "always",
-        width: 204,
-        height: 153,
-      });
-      return `<div class="cell">${svg}<div class="lbl">${spot.name}</div></div>`;
-    }).join("");
+    const page = await browser.newPage({ viewport: { width: 960, height: 560 }, deviceScaleFactor: 2 });
+    const framesPerStyle = 12;
+    let frameIndex = 0;
 
-    await page.setContent(`<!doctype html><html><head><meta charset="utf-8"/><style>
-      *{box-sizing:border-box;margin:0;padding:0}
-      body{width:960px;height:560px;background:#F8FAFC;padding:18px;font-family:Inter,ui-sans-serif,system-ui,sans-serif;overflow:hidden}
-      .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;height:100%}
-      .cell{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 6px 6px}
-      .cell svg{width:186px;height:139px}
-      .lbl{font-size:11.5px;font-weight:600;color:#475569;margin-top:2px}
-    </style></head><body><div class="grid">${cards}</div></body></html>`);
+    for (const style of STYLES) {
+      const dark = style.surface === "dark";
+      const pageBg = style.id === "monochrome-glass"
+        ? "radial-gradient(circle at 50% 42%, #242834 0%, #141720 58%, #0E1016 100%)"
+        : (dark ? style.bgDark : "#F8FAFC");
+      const cellBg = dark
+        ? (style.id === "monochrome-glass" ? "rgba(255,255,255,0.04)" : "#12141C")
+        : style.bgLight;
+      const cellBorder = dark ? "rgba(255,255,255,0.10)" : "rgba(15,23,42,0.08)";
+      const labelColor = dark ? "#E2E8F0" : "#334155";
+      const cards = HERO_12.map(({ id, accent }) => {
+        const spot = getSpot(id);
+        const svg = renderSpot(spot, {
+          theme: dark ? "dark" : "light",
+          accent: style.id === "anthropic-warm" ? "#D97757" : accent,
+          variant: style.id,
+          trigger: "always",
+          width: 204,
+          height: 153,
+          scopeId: "hero-" + style.id + "-" + id,
+        });
+        return `<div class="cell">${svg}<div class="lbl">${spot.name}</div></div>`;
+      }).join("");
 
-    const frames = 28;
-    for (let i = 0; i < frames; i++) {
-      await page.screenshot({ path: path.join(tmpDir, `frame-${String(i).padStart(3, "0")}.png`) });
-      await page.waitForTimeout(85);
+      await page.setContent(`<!doctype html><html><head><meta charset="utf-8"/><style>
+        *{box-sizing:border-box;margin:0;padding:0}
+        body{width:960px;height:560px;background:${pageBg};padding:14px 18px 16px;font-family:Inter,ui-sans-serif,system-ui,sans-serif;overflow:hidden;color:${labelColor}}
+        .top{display:flex;justify-content:space-between;align-items:baseline;margin:0 2px 10px}
+        .top strong{font-size:15px;letter-spacing:-0.02em}
+        .top span{font-size:12px;font-weight:600;opacity:.78}
+        .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;height:500px}
+        .cell{background:${cellBg};border:1px solid ${cellBorder};border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 6px 6px}
+        .cell svg{width:176px;height:132px}
+        .lbl{font-size:11px;font-weight:600;color:${labelColor};margin-top:2px}
+      </style></head><body>
+        <div class="top"><strong>${style.name}</strong><span>6 SVG-native styles</span></div>
+        <div class="grid">${cards}</div>
+      </body></html>`);
+      await page.waitForTimeout(40);
+
+      for (let i = 0; i < framesPerStyle; i++) {
+        const shot = path.join(tmpDir, `raw-${String(frameIndex).padStart(3, "0")}.png`);
+        await page.screenshot({ path: shot });
+        frameIndex += 1;
+        await page.waitForTimeout(150);
+      }
     }
     await page.close();
+
+    for (let i = 0; i < frameIndex; i++) {
+      const raw = path.join(tmpDir, `raw-${String(i).padStart(3, "0")}.png`);
+      const scaled = path.join(tmpDir, `frame-${String(i).padStart(3, "0")}.png`);
+      execFileSync("ffmpeg", ["-y", "-i", raw, "-vf", "scale=960:560:flags=lanczos", scaled], { stdio: "ignore" });
+    }
 
     const palette = path.join(tmpDir, "palette.png");
     const outGif = path.join(ASSETS, "hero-grid.gif");
     execFileSync(
       "ffmpeg",
-      ["-y", "-framerate", "12", "-i", path.join(tmpDir, "frame-%03d.png"), "-vf", "palettegen=max_colors=128:stats_mode=diff", palette],
+      ["-y", "-framerate", "10", "-i", path.join(tmpDir, "frame-%03d.png"), "-vf", "palettegen=max_colors=160:stats_mode=diff", palette],
       { stdio: "ignore" }
     );
     execFileSync(
       "ffmpeg",
-      ["-y", "-framerate", "12", "-i", path.join(tmpDir, "frame-%03d.png"), "-i", palette, "-lavfi", "paletteuse=dither=bayer:bayer_scale=3", outGif],
+      ["-y", "-framerate", "10", "-i", path.join(tmpDir, "frame-%03d.png"), "-i", palette, "-lavfi", "paletteuse=dither=bayer:bayer_scale=2", outGif],
       { stdio: "ignore" }
     );
     fs.rmSync(tmpDir, { recursive: true, force: true });
@@ -359,7 +389,7 @@ async function main() {
             <strong>${st.name}</strong>
           </div>
           <div class="ref">${st.ref}</div>
-          <p>${st.description}</p>
+          <p>${st.description.replace(/\s*\(#[0-9A-Fa-f]{3,8}(?:\s*\/\s*#[0-9A-Fa-f]{3,8})*\)/g, "")}</p>
           <code>variant="${st.id}"</code>
         </div>
         ${cells}
@@ -411,7 +441,7 @@ async function main() {
     </style></head><body>
       <div class="header">
         <h1>6 SVG-Native Big-Tech Styles — Switchable Across All 108 Spots</h1>
-        <span>108 Spots × 6 Styles = 648 Animated Illustrations · Zero Raster Filters</span>
+        <span>108 spots, switchable across 6 SVG-native styles</span>
       </div>
       <div class="rows">${rowsHtml}</div>
     </body></html>`);

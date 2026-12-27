@@ -13,7 +13,7 @@
 
 <br />
 
-![craft-spots 动态画廊预览](assets/hero-grid.gif)
+![craft-spots 六套纯 SVG 画风动态预览](assets/hero-grid.gif)
 
 ![craft-spots 6 套画风对比展示](docs/assets/style-showcase.png)
 

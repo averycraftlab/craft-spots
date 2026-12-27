@@ -210,6 +210,8 @@ import { CraftSpot } from "craft-spots/vue";
 npx -y github:averycraftlab/craft-spots list --category empty
 npx -y github:averycraftlab/craft-spots search 收件箱
 npx -y github:averycraftlab/craft-spots svg error-404 --variant linear-micro-ui --theme dark
+npx -y github:averycraftlab/craft-spots gif empty-inbox --variant linear-micro-ui --out empty-inbox.gif
+npx -y github:averycraftlab/craft-spots gif empty-inbox --empty-state --out empty-inbox-empty.gif
 ```
 
 ### Download and recolor
@@ -227,6 +229,7 @@ The same files also live in [`packages/static/`](packages/static/). Pass `--acce
 
 ```bash
 npx -y github:averycraftlab/craft-spots svg empty-inbox --variant linear-micro-ui --theme dark --accent "#22C55E" --out empty-inbox.svg
+npx -y github:averycraftlab/craft-spots gif empty-inbox --variant linear-micro-ui --theme dark --accent "#22C55E" --out empty-inbox.gif
 ```
 
 ---

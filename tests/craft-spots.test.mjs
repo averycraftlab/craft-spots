@@ -659,4 +659,12 @@ test("package exports and CLI can render a spot from GitHub-install paths", asyn
   assert.equal(svg.status, 0, svg.stderr);
   assert.match(svg.stdout, /data-variant="notion-ink"/);
   assert.match(svg.stdout, /<svg /);
+  const help = spawnSync(process.execPath, [path.join(ROOT, "bin/craft-spots.mjs"), "--help"], { encoding: "utf8" });
+  assert.equal(help.status, 0, help.stderr);
+  assert.match(help.stdout, /craft-spots gif <id>/);
+  assert.match(help.stdout, /--empty-state/);
+  const readmeCli = fs.readFileSync(path.join(ROOT, "README.md"), "utf8");
+  const readmeZhCli = fs.readFileSync(path.join(ROOT, "README.zh-CN.md"), "utf8");
+  assert.match(readmeCli, /craft-spots gif empty-inbox --variant linear-micro-ui --out empty-inbox\.gif/);
+  assert.match(readmeZhCli, /craft-spots gif empty-inbox --variant linear-micro-ui --out empty-inbox\.gif/);
 });

@@ -517,6 +517,11 @@ test("empty-state playground can place any spot and copy a runnable HTML page", 
   assert.match(js, /heading: state\.heading/);
   assert.match(js, /body: state\.body/);
   assert.match(js, /cta: state\.cta/);
+  const gifExport = fs.readFileSync(path.join(ROOT, "docs/gif-export.js"), "utf8");
+  assert.match(gifExport, /function wrapText/);
+  assert.match(gifExport, /isBreakableChar/);
+  assert.match(gifExport, /breakOverflowToken/);
+  assert.doesNotMatch(gifExport, /split\(\/\\s\+\/\)/);
   assert.match(js, /linear-micro-ui/);
   assert.match(js, /monochrome-glass/);
   assert.match(js, /bgDark/);

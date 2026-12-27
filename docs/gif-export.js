@@ -276,20 +276,74 @@
     return encodeGif(frames, WIDTH, HEIGHT, delayCs);
   }
 
-  function wrapText(ctx, text, maxWidth) {
-    const words = String(text || "").split(/\s+/).filter(Boolean);
-    if (!words.length) return [];
-    const lines = [];
-    let line = words[0];
-    for (let i = 1; i < words.length; i++) {
-      const next = line + " " + words[i];
-      if (ctx.measureText(next).width <= maxWidth) line = next;
-      else {
-        lines.push(line);
-        line = words[i];
+  function isBreakableChar(ch) {
+    return /[\u1100-\u11FF\u2E80-\u2FFF\u3040-\u30FF\u3100-\u312F\u3130-\u318F\u31A0-\u31BF\u3400-\u4DBF\u4E00-\u9FFF\uA960-\uA97F\uAC00-\uD7AF\uF900-\uFAFF\uFE10-\uFE1F\uFE30-\uFE4F\uFF00-\uFFEF]/.test(ch);
+  }
+
+  function tokenizeWrapUnits(text) {
+    const units = [];
+    let word = "";
+    const flushWord = () => {
+      if (word) {
+        units.push({ text: word, glue: units.length ? "space" : "" });
+        word = "";
+      }
+    };
+    for (const ch of String(text || "")) {
+      if (/\s/.test(ch)) {
+        flushWord();
+      } else if (isBreakableChar(ch)) {
+        flushWord();
+        units.push({ text: ch, glue: "" });
+      } else {
+        word += ch;
       }
     }
-    lines.push(line);
+    flushWord();
+    return units;
+  }
+
+  function breakOverflowToken(ctx, token, maxWidth) {
+    if (ctx.measureText(token).width <= maxWidth) return [token];
+    const parts = [];
+    let line = "";
+    for (const ch of token) {
+      const next = line + ch;
+      if (line && ctx.measureText(next).width > maxWidth) {
+        parts.push(line);
+        line = ch;
+      } else {
+        line = next;
+      }
+    }
+    if (line) parts.push(line);
+    return parts;
+  }
+
+  function wrapText(ctx, text, maxWidth) {
+    const units = tokenizeWrapUnits(text);
+    if (!units.length) return [];
+    const lines = [];
+    let line = "";
+    const pushLine = () => {
+      if (line) lines.push(line);
+      line = "";
+    };
+    for (const unit of units) {
+      const pieces = breakOverflowToken(ctx, unit.text, maxWidth);
+      for (let i = 0; i < pieces.length; i++) {
+        const piece = pieces[i];
+        const glue = !line ? "" : (i === 0 ? (unit.glue === "space" ? " " : "") : "");
+        const next = line + glue + piece;
+        if (line && ctx.measureText(next).width > maxWidth) {
+          pushLine();
+          line = piece;
+        } else {
+          line = next;
+        }
+      }
+    }
+    pushLine();
     return lines;
   }
 
@@ -351,9 +405,19 @@
     ctx.fillText(cta, width / 2, btnY + btnH / 2);
   }
 
+  function measureEmptyStateHeight(options) {
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d");
+    ctx.font = "700 22px Inter, ui-sans-serif, system-ui, sans-serif";
+    const titleLines = wrapText(ctx, options.heading, 360);
+    ctx.font = "400 14px Inter, ui-sans-serif, system-ui, sans-serif";
+    const bodyLines = wrapText(ctx, options.body, 320);
+    return 28 + 210 + 16 + Math.max(titleLines.length, 1) * 28 + 4 + bodyLines.length * 21 + 12 + 34 + 28;
+  }
+
   async function captureEmptyStateFrames(options) {
     const width = options.width || 480;
-    const height = options.height || 560;
+    const height = options.height || Math.max(560, measureEmptyStateHeight(options));
     const background = options.background || "#f8fafc";
     const host = document.createElement("div");
     host.setAttribute("aria-hidden", "true");

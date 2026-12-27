@@ -252,9 +252,10 @@ test("public docs avoid internal review notes and stale library counts", () => {
   assert.equal(/复制安装提示词/.test(gallery), false);
   assert.match(gallery, /Download this style/);
   assert.match(gallery, /pointer: coarse/);
-  assert.match(gallery, /function previewTrigger\(motion\)/);
+  assert.match(gallery, /function previewTrigger\(motion, featured\)/);
   assert.match(gallery, /prefers-reduced-motion: reduce/);
   assert.match(gallery, /trigger: previewTrigger\(state\.motion\)/);
+  assert.match(gallery, /trigger: previewTrigger\(state\.motion, true\)/);
   assert.match(gallery, /data-copy=/);
   assert.match(gallery, /assets\/style-showcase\.png/);
   assert.match(gallery, /Six SVG-native styles shown across the same spot illustrations/);
@@ -410,7 +411,8 @@ test("each spot has a shareable page with copy-paste metadata", () => {
   assert.match(pageJs, /allSpots: "全部 108 张插画"/);
   assert.match(pageJs, /example: "打开空状态示例"/);
   assert.match(pageJs, /tryPlayground: "放进空状态里试试"/);
-  assert.match(pageJs, /function previewTrigger\(motion\)/);
+  assert.match(pageJs, /function previewTrigger\(motion, featured\)/);
+  assert.match(pageJs, /previewTrigger\(state\.motion, true\)/);
   assert.match(pageJs, /previewTrigger\(state\.motion\)/);
   assert.match(pageJs, /hover: "悬停"/);
   assert.match(pageJs, /always: "始终开启"/);
@@ -492,6 +494,7 @@ test("empty-state playground can place any spot and copy a runnable HTML page", 
   assert.match(js, /button\[data-motion\]/);
   assert.match(js, /function previewTrigger\(motion\)/);
   assert.match(js, /previewTrigger\(state\.motion\)/);
+  assert.match(js, /return "always"/);
   assert.match(js, /trigger: state\.motion/);
   assert.match(js, /linear-micro-ui/);
   assert.match(js, /monochrome-glass/);

@@ -100,9 +100,10 @@
     return CS.getStyleMeta(variant).surface === "dark" ? "dark" : theme;
   }
 
-  function previewTrigger(motion) {
+  function previewTrigger(motion, featured) {
     if (motion === "none" || motion === "always") return motion;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return "none";
+    if (featured) return "always";
     if (window.matchMedia("(hover: none), (pointer: coarse)").matches) return "always";
     return "hover";
   }
@@ -164,8 +165,8 @@
     $("stage").style.background = effTheme === "dark" ? meta.bgDark : meta.bgLight;
     $("stage").classList.toggle("dark", effTheme === "dark");
     const copy = CS.getEmptyCopy(spot, state.lang) || {};
-    if ($("stageSpot")) $("stageSpot").innerHTML = currentSvg(320, 240, previewTrigger(state.motion));
-    else $("stage").innerHTML = currentSvg(360, 270, previewTrigger(state.motion));
+    if ($("stageSpot")) $("stageSpot").innerHTML = currentSvg(320, 240, previewTrigger(state.motion, true));
+    else $("stage").innerHTML = currentSvg(360, 270, previewTrigger(state.motion, true));
     if ($("stageEmptyTitle")) $("stageEmptyTitle").textContent = copy.title || spot.name;
     if ($("stageEmptyBody")) $("stageEmptyBody").textContent = copy.body || "";
     if ($("stageEmptyCta")) {

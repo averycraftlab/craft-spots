@@ -61,8 +61,8 @@
     <div class="toolbar" id="styles"></div>
     <div class="grid" id="panels"></div>
     <section class="snippet-wrap">
-      <h2>Copy into a page with no bundler</h2>
-      <p>This snippet tracks the current style and accent. The same values work in React after <code>npm install github:averycraftlab/craft-spots</code>.</p>
+      <h2>Copy a complete empty state into a page with no bundler</h2>
+      <p>This snippet tracks the current style and accent, and includes the title, body, button, and layout. The same values work in React after <code>npm install github:averycraftlab/craft-spots</code>.</p>
       <pre id="snippet"></pre>
       <div class="snippet-actions">
         <button type="button" id="copySnippet">Copy web component snippet</button>
@@ -74,9 +74,9 @@
   <script>
     const CS = window.CraftSpots;
     const scenes = [
-      { id: "empty-inbox", title: "Inbox", heading: "No messages yet", body: "When a teammate writes in, the thread will land here.", cta: "Compose message" },
-      { id: "error-404", title: "Page", heading: "Page not found", body: "The link may be broken, or the page may have moved.", cta: "Go home" },
-      { id: "no-results", title: "Search", heading: "No results", body: "Try a shorter query, or clear filters to see everything.", cta: "Clear filters" },
+      { id: "empty-inbox", title: "Inbox" },
+      { id: "error-404", title: "Page" },
+      { id: "no-results", title: "Search" },
     ];
     const state = { variant: CS.DEFAULT_VARIANT, accent: "#2563EB" };
     const styles = document.getElementById("styles");
@@ -98,21 +98,21 @@
       });
     }
 
+    function snippetOptions() {
+      return {
+        accent: state.accent,
+        theme: themeFor(state.variant),
+        variant: state.variant,
+        trigger: "hover",
+      };
+    }
+
     function webSnippet() {
-      const theme = themeFor(state.variant);
-      return [
-        '<script type="module" src="https://cdn.jsdelivr.net/gh/averycraftlab/craft-spots@main/packages/core/web-component.js"><\/script>',
-        '<craft-spot name="empty-inbox" variant="' + state.variant + '" accent="' + state.accent + '" theme="' + theme + '" trigger="hover"></craft-spot>',
-      ].join("\n");
+      return CS.buildSnippet(CS.getSpot("empty-inbox"), "wc", snippetOptions());
     }
 
     function reactSnippet() {
-      return CS.buildSnippet(CS.getSpot("empty-inbox"), "react", {
-        accent: state.accent,
-        theme: "auto",
-        variant: state.variant,
-        trigger: "hover",
-      });
+      return CS.buildSnippet(CS.getSpot("empty-inbox"), "react", snippetOptions());
     }
 
     async function copyText(btn, text) {
@@ -144,6 +144,7 @@
 
       panels.innerHTML = scenes.map((scene) => {
         const spot = CS.getSpot(scene.id);
+        const copy = CS.getEmptyCopy(spot) || {};
         const theme = themeFor(state.variant);
         const svg = CS.renderSpot(spot, {
           accent: state.accent,
@@ -157,7 +158,7 @@
         return '<section class="panel"><div class="bar"><span>' + scene.title + " · " + state.variant + '</span><span class="bar-actions">' +
           '<button type="button" data-copy="' + scene.id + '">Copy SVG</button>' +
           '<button type="button" data-dl="' + scene.id + '">SVG</button></span></div><div class="empty">' +
-          svg + "<h2>" + scene.heading + "</h2><p>" + scene.body + '</p><button class="cta" type="button">' + scene.cta + "</button></div></section>";
+          svg + "<h2>" + (copy.title || spot.name) + "</h2><p>" + (copy.body || "") + '</p><button class="cta" type="button">' + (copy.cta || "Continue") + "</button></div></section>";
       }).join("");
 
       panels.querySelectorAll("[data-copy]").forEach((btn) => {

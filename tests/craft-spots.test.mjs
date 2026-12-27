@@ -257,7 +257,10 @@ test("public docs avoid internal review notes and stale library counts", () => {
   assert.match(example, /empty-inbox/);
   assert.match(example, /Copy web component snippet/);
   assert.match(example, /Copy React snippet/);
-  assert.match(example, /cdn\.jsdelivr\.net\/gh\/averycraftlab\/craft-spots@main\/packages\/core\/web-component\.js/);
+  assert.match(example, /buildSnippet\(CS\.getSpot\("empty-inbox"\), "wc"/);
+  assert.match(example, /buildSnippet\(CS\.getSpot\("empty-inbox"\), "react"/);
+  assert.match(example, /getEmptyCopy/);
+  assert.match(example, /complete empty state/);
   assert.match(readme, /craft-spots-saas-lofi-duotone\.zip/);
   assert.match(readme, /--accent "#22C55E"/);
   assert.match(readme, /spots\/empty-inbox\.html/);

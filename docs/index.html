@@ -904,6 +904,13 @@ import { EmptyInbox } from "craft-spots/react";
         codeTab: "react",
       };
 
+      function previewTrigger(motion) {
+        if (motion === "none" || motion === "always") return motion;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return "none";
+        if (window.matchMedia("(hover: none), (pointer: coarse)").matches) return "always";
+        return "hover";
+      }
+
       const SHORT_LABELS = {
         "saas-lofi-duotone": { en: "SaaS Lo-Fi", zh: "现代双色" },
         "notion-ink":        { en: "Notion Ink", zh: "极简钢笔" },
@@ -1123,7 +1130,7 @@ import { EmptyInbox } from "craft-spots/react";
             accent: state.accent,
             theme: effTheme,
             variant: state.variant,
-            trigger: state.motion,
+            trigger: previewTrigger(state.motion),
             width: 240,
             height: 180,
             scopeId: "cs-grid-empty-" + state.variant,
@@ -1155,7 +1162,7 @@ import { EmptyInbox } from "craft-spots/react";
               accent: state.accent,
               theme: effTheme,
               variant: state.variant,
-              trigger: state.motion,
+              trigger: previewTrigger(state.motion),
               width: 240,
               height: 180,
             });
@@ -1271,7 +1278,7 @@ import { EmptyInbox } from "craft-spots/react";
           accent: state.accent,
           theme: effTheme,
           variant: state.variant,
-          trigger: "always",
+          trigger: previewTrigger(state.motion),
           width: 300,
           height: 225,
           scopeId: "cs-modal-" + spot.id + "-" + state.variant,
@@ -1516,6 +1523,7 @@ import { EmptyInbox } from "craft-spots/react";
           $("motionBar").querySelectorAll("button").forEach((b) => b.classList.toggle("active", b === btn));
           renderGrid();
           renderHeroPreview();
+          if (state.activeSpot) renderModal();
         };
       });
 

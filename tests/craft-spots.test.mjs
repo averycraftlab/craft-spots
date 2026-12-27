@@ -356,7 +356,7 @@ test("each spot has a shareable page with copy-paste metadata", () => {
   assert.match(gallery, /@media \(max-width: 389px\)/);
   assert.match(gallery, /max-height: 820px/);
   assert.match(gallery, /id="installCmd">npm install github:averycraftlab\/craft-spots/);
-  assert.match(gallery, /#heroInstallSnippet \{[^}]*white-space:\s*pre-wrap/);
+  assert.match(gallery, /#heroInstallSnippet,\s*#modalCode \{[^}]*white-space:\s*pre-wrap/);
   assert.match(gallery, /id="copyHeroSnippetBtn"/);
   assert.match(gallery, /copyUseSnippet: "Copy snippet"/);
   assert.match(gallery, /copyUseSnippet: "复制代码"/);
@@ -376,6 +376,7 @@ test("each spot has a shareable page with copy-paste metadata", () => {
   assert.match(gallery, /categoryLabel: "分类"/);
   const spotCss = fs.readFileSync(path.join(ROOT, "docs/spot-page.css"), "utf8");
   assert.match(spotCss, /\.brand \{[^}]*white-space: nowrap/);
+  assert.match(spotCss, /#snippet \{[^}]*white-space:\s*pre-wrap/);
   assert.match(spotCss, /\.stage-empty/);
   const pagesScript = fs.readFileSync(path.join(ROOT, "scripts/build-spot-pages.mjs"), "utf8");
   const ogWriter = pagesScript.slice(pagesScript.indexOf("async function writeOgImages"));

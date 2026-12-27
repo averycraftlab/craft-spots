@@ -424,6 +424,22 @@
     @media (max-width: 1024px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     @media (max-width: 720px)  { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 460px)  { .grid { grid-template-columns: 1fr; } }
+    .grid.is-empty { grid-template-columns: 1fr; }
+    .grid-empty {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      padding: 28px 20px 36px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    .grid-empty svg { width: 240px; height: 180px; max-width: 100%; }
+    .grid-empty h3 { margin: 4px 0 0; font-size: 20px; letter-spacing: -0.02em; }
+    .grid-empty p { margin: 0; max-width: 320px; color: var(--text-muted); font-size: 14px; line-height: 1.5; }
+    .grid-empty .btn { margin-top: 6px; }
 
     .spot-card {
       background: var(--surface);
@@ -1068,6 +1084,37 @@ import { EmptyInbox } from "craft-spots/react";
         const effTheme = getEffectiveTheme(state.variant, state.theme);
         const stageBg = getStageBg(state.variant, state.theme);
         const grid = $("spotGrid");
+        if (!list.length) {
+          const spot = CS.getSpot("no-results");
+          const copy = CS.getEmptyCopy(spot, state.lang) || {};
+          const svg = CS.renderSpot(spot, {
+            accent: state.accent,
+            theme: effTheme,
+            variant: state.variant,
+            trigger: state.motion,
+            width: 240,
+            height: 180,
+            scopeId: "cs-grid-empty-" + state.variant,
+          });
+          grid.classList.add("is-empty");
+          grid.innerHTML =
+            '<div class="grid-empty" id="gridEmpty">' +
+            svg +
+            "<h3 id=\"gridEmptyTitle\">" + (copy.title || "") + "</h3>" +
+            "<p id=\"gridEmptyBody\">" + (copy.body || "") + "</p>" +
+            '<button class="btn btn-primary" type="button" id="clearSearchBtn">' + (copy.cta || "") + "</button>" +
+            "</div>";
+          $("clearSearchBtn").onclick = () => {
+            state.query = "";
+            state.category = "all";
+            $("searchInput").value = "";
+            renderCategories();
+            renderGrid();
+            writeUrl();
+          };
+          return;
+        }
+        grid.classList.remove("is-empty");
         grid.innerHTML = list
           .map((s) => {
             const svg = CS.renderSpot(s, {

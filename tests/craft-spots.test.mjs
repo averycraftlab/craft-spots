@@ -360,6 +360,11 @@ test("each spot has a shareable page with copy-paste metadata", () => {
   assert.match(gallery, /white-space: nowrap/);
   assert.match(gallery, /\.categories \{ flex-wrap: wrap|display: none; flex-wrap: wrap/);
   assert.match(gallery, /id="categorySelect"/);
+  assert.match(gallery, /id="gridEmpty"/);
+  assert.match(gallery, /CS\.getSpot\("no-results"\)/);
+  assert.match(gallery, /id="clearSearchBtn"/);
+  assert.match(gallery, /state\.query = ""/);
+  assert.match(gallery, /state\.category = "all"/);
   assert.match(gallery, /@media \(max-width: 389px\)/);
   assert.match(gallery, /max-height: 820px/);
   assert.match(gallery, /id="installCmd">npm install github:averycraftlab\/craft-spots/);

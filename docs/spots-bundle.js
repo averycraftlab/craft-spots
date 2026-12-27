@@ -897,6 +897,10 @@ function latinTokens(fields) {
 function tokenMatches(queryToken, tokens) {
   for (const token of tokens) {
     if (token === queryToken || token.startsWith(queryToken)) return true;
+    // Keep short compounds such as email/inbox searchable without restoring
+    // accidental 4-letter infixes like rate inside generate or celebrate.
+    const leftover = token.length - queryToken.length;
+    if (queryToken.length >= 3 && leftover > 0 && leftover <= 2 && token.endsWith(queryToken)) return true;
   }
   return false;
 }

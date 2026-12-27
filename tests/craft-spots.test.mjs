@@ -98,6 +98,23 @@ test("searchSpots matches whole tokens instead of substrings inside other words"
   assert.match(playground, /!String\(state\.query \|\| ""\)\.trim\(\)/);
 });
 
+test("searchSpots keeps compound mail and box matches without restoring rate substrings", () => {
+  const mailHits = searchSpots("mail").map((s) => s.id);
+  assert.ok(mailHits.includes("empty-inbox"));
+  assert.ok(mailHits.includes("payment-success"));
+  assert.ok(mailHits.includes("login-key"));
+  const boxHits = searchSpots("box").map((s) => s.id);
+  assert.ok(boxHits.includes("empty-inbox"));
+  assert.ok(boxHits.includes("inbox-zero"));
+  assert.deepEqual(searchSpots("rate").map((s) => s.id), ["rate-limited"]);
+  assert.equal(searchSpots("rate").some((s) => s.id === "prompt-composer"), false);
+  assert.equal(searchSpots("rate").some((s) => s.id === "code-generation"), false);
+  assert.equal(searchSpots("rate").some((s) => s.id === "celebration-burst"), false);
+  assert.equal(searchSpots("rate").some((s) => s.id === "broken-link"), false);
+  assert.ok(searchSpots("收件箱").some((s) => s.id === "empty-inbox"));
+  assert.ok(searchSpots("邮件").some((s) => s.id === "empty-inbox"));
+});
+
 test("built packages and static exports exist and match library count", () => {
   const manifestPath = path.join(ROOT, "packages/static/manifest.json");
   assert.ok(fs.existsSync(manifestPath), "packages/static/manifest.json must exist");
@@ -349,6 +366,15 @@ test("package exports and CLI can render a spot from GitHub-install paths", asyn
   assert.match(rateListed.stdout, /rate-limited/);
   assert.doesNotMatch(rateListed.stdout, /prompt-composer|code-generation|celebration-burst|broken-link/);
   assert.match(rateListed.stdout, /1 match/);
+  const mailListed = spawnSync(process.execPath, [path.join(ROOT, "bin/craft-spots.mjs"), "search", "mail"], { encoding: "utf8" });
+  assert.equal(mailListed.status, 0, mailListed.stderr);
+  assert.match(mailListed.stdout, /empty-inbox/);
+  assert.match(mailListed.stdout, /payment-success/);
+  assert.match(mailListed.stdout, /login-key/);
+  const boxListed = spawnSync(process.execPath, [path.join(ROOT, "bin/craft-spots.mjs"), "search", "box"], { encoding: "utf8" });
+  assert.equal(boxListed.status, 0, boxListed.stderr);
+  assert.match(boxListed.stdout, /empty-inbox/);
+  assert.match(boxListed.stdout, /inbox-zero/);
   const svg = spawnSync(process.execPath, [path.join(ROOT, "bin/craft-spots.mjs"), "svg", "empty-inbox", "--variant", "notion-ink", "--theme", "light"], { encoding: "utf8" });
   assert.equal(svg.status, 0, svg.stderr);
   assert.match(svg.stdout, /data-variant="notion-ink"/);

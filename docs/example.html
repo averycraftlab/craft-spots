@@ -35,10 +35,12 @@
     button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
     .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
     @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
-    .panel { background: var(--card); border: 1px solid var(--line); border-radius: 16px; min-height: 360px; display: flex; flex-direction: column; }
-    .bar { padding: 12px 14px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; align-items: center; }
-    .bar-actions { display: flex; gap: 6px; }
-    .bar-actions button { padding: 4px 8px; font-size: 12px; }
+    .panel { background: var(--card); border: 1px solid var(--line); border-radius: 16px; min-height: 360px; display: flex; flex-direction: column; cursor: pointer; }
+    .panel.selected { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent); }
+    .bar { padding: 12px 14px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); display: flex; flex-direction: column; gap: 8px; }
+    .bar-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bar-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .bar-actions button { padding: 4px 8px; font-size: 12px; white-space: nowrap; }
     .empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 18px; gap: 8px; }
     .empty h2 { margin: 0; font-size: 18px; }
     .empty p { margin: 0; max-width: 240px; color: var(--muted); font-size: 13px; line-height: 1.5; }
@@ -62,7 +64,7 @@
     <div class="grid" id="panels"></div>
     <section class="snippet-wrap">
       <h2>Copy a complete empty state into a page with no bundler</h2>
-      <p>This snippet tracks the current style and accent, and includes the title, body, button, and layout. The same values work in React after <code>npm install github:averycraftlab/craft-spots</code>.</p>
+      <p id="snippetLead">This snippet follows the selected panel, current style, and accent, and includes the title, body, button, and layout. The same values work in React after <code>npm install github:averycraftlab/craft-spots</code>.</p>
       <pre id="snippet"></pre>
       <div class="snippet-actions">
         <button type="button" id="copySnippet">Copy web component snippet</button>
@@ -78,7 +80,7 @@
       { id: "error-404", title: "Page" },
       { id: "no-results", title: "Search" },
     ];
-    const state = { variant: CS.DEFAULT_VARIANT, accent: "#2563EB" };
+    const state = { variant: CS.DEFAULT_VARIANT, accent: "#2563EB", selected: "empty-inbox" };
     const styles = document.getElementById("styles");
     const panels = document.getElementById("panels");
     const snippetEl = document.getElementById("snippet");
@@ -107,12 +109,16 @@
       };
     }
 
-    function webSnippet() {
-      return CS.buildSnippet(CS.getSpot("empty-inbox"), "wc", snippetOptions());
+    function selectedScene() {
+      return scenes.find((scene) => scene.id === state.selected) || scenes[0];
     }
 
-    function reactSnippet() {
-      return CS.buildSnippet(CS.getSpot("empty-inbox"), "react", snippetOptions());
+    function webSnippet(id) {
+      return CS.buildSnippet(CS.getSpot(id || state.selected), "wc", snippetOptions());
+    }
+
+    function reactSnippet(id) {
+      return CS.buildSnippet(CS.getSpot(id || state.selected), "react", snippetOptions());
     }
 
     async function copyText(btn, text) {
@@ -155,18 +161,36 @@
           height: 165,
           scopeId: "ex-" + scene.id + "-" + state.variant,
         });
-        return '<section class="panel"><div class="bar"><span>' + scene.title + " · " + state.variant + '</span><span class="bar-actions">' +
+        const selected = scene.id === state.selected ? " selected" : "";
+        return '<section class="panel' + selected + '" data-scene="' + scene.id + '"><div class="bar"><span class="bar-title">' + scene.title + " · " + state.variant + '</span><span class="bar-actions">' +
+          '<button type="button" data-copy-empty="' + scene.id + '">Copy empty state</button>' +
           '<button type="button" data-copy="' + scene.id + '">Copy SVG</button>' +
           '<button type="button" data-dl="' + scene.id + '">SVG</button></span></div><div class="empty">' +
           svg + "<h2>" + (copy.title || spot.name) + "</h2><p>" + (copy.body || "") + '</p><button class="cta" type="button">' + (copy.cta || "Continue") + "</button></div></section>";
       }).join("");
 
+      panels.querySelectorAll("[data-scene]").forEach((panel) => {
+        panel.onclick = () => { state.selected = panel.dataset.scene; render(); };
+      });
+      panels.querySelectorAll("[data-copy-empty]").forEach((btn) => {
+        btn.onclick = async (e) => {
+          e.stopPropagation();
+          const id = btn.dataset.copyEmpty;
+          const text = webSnippet(id);
+          state.selected = id;
+          render();
+          const fresh = panels.querySelector('[data-copy-empty="' + id + '"]');
+          await copyText(fresh || btn, text);
+        };
+      });
       panels.querySelectorAll("[data-copy]").forEach((btn) => {
-        btn.onclick = () => copyText(btn, currentSvg(btn.dataset.copy));
+        btn.onclick = (e) => { e.stopPropagation(); copyText(btn, currentSvg(btn.dataset.copy)); };
       });
       panels.querySelectorAll("[data-dl]").forEach((btn) => {
-        btn.onclick = () => downloadSvg(btn.dataset.dl);
+        btn.onclick = (e) => { e.stopPropagation(); downloadSvg(btn.dataset.dl); };
       });
+      const scene = selectedScene();
+      document.getElementById("snippetLead").innerHTML = "Copying the " + scene.title + " empty state. This snippet follows the selected panel, current style, and accent, and includes the title, body, button, and layout. The same values work in React after <code>npm install github:averycraftlab/craft-spots</code>.";
       snippetEl.textContent = webSnippet();
     }
 

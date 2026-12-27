@@ -50,7 +50,46 @@ npx -y github:averycraftlab/craft-spots svg empty-inbox --variant notion-ink --t
 
 ```html
 <script type="module" src="https://cdn.jsdelivr.net/gh/averycraftlab/craft-spots@main/packages/core/web-component.js"></script>
-<craft-spot name="empty-inbox" variant="notion-ink" accent="#2563EB" theme="auto" trigger="hover"></craft-spot>
+
+<div class="empty" style="
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 32px 16px;
+  background: transparent;
+  color: #0f172a;
+  font-family: Inter, system-ui, sans-serif;
+">
+  <craft-spot
+    name="empty-inbox"
+    accent="#2563EB"
+    variant="notion-ink"
+    theme="auto"
+    trigger="hover"
+  ></craft-spot>
+  <h2 style="
+    margin: 12px 0 8px;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+  ">还没有消息</h2>
+  <p style="
+    margin: 0 0 16px;
+    max-width: 320px;
+    line-height: 1.5;
+    color: #64748b;
+  ">同事发来的内容会出现在这里。</p>
+  <button type="button" style="
+    background: #2563EB;
+    color: #fff;
+    border: 0;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-weight: 600;
+    cursor: pointer;
+  ">写消息</button>
+</div>
 ```
 
 空收件箱、404、首次进入页都需要一张场景插画。免费素材风格旧，付费素材跨页打架，让模型直接画 SVG 又几乎每次都换一种画风。craft-spots 先提供一套能立刻贴进空状态的成品库；缺图时，再用固定引擎和视觉自检 Skill 按同一套规则补画。

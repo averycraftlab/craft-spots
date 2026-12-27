@@ -52,8 +52,7 @@
   function previewTrigger(motion) {
     if (motion === "none" || motion === "always") return motion;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return "none";
-    if (window.matchMedia("(hover: none), (pointer: coarse)").matches) return "always";
-    return "hover";
+    return "always";
   }
 
   function currentSvg(width, height, trigger) {

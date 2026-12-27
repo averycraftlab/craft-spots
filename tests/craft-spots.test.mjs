@@ -251,6 +251,14 @@ test("public docs avoid internal review notes and stale library counts", () => {
   assert.match(gallery, /Download this style/);
   assert.match(gallery, /pointer: coarse/);
   assert.match(gallery, /data-copy=/);
+  assert.match(gallery, /assets\/style-showcase\.png/);
+  assert.match(gallery, /Six SVG-native styles shown across the same spot illustrations/);
+  assert.doesNotMatch(gallery, /skill-blind\.png/);
+  assert.doesNotMatch(gallery, /blind-test/i);
+  assert.match(gallery, /class="gallery-panel"/);
+  assert.ok(fs.existsSync(path.join(ROOT, "docs/assets/style-showcase.png")));
+  assert.ok(fs.existsSync(path.join(ROOT, "docs/skill-blind.png")));
+  assert.ok(fs.existsSync(path.join(ROOT, "assets/skill-blind.png")));
   assert.ok(fs.existsSync(path.join(ROOT, "docs/example.html")));
   const example = fs.readFileSync(path.join(ROOT, "docs/example.html"), "utf8");
   assert.match(example, /spots-bundle\.js/);

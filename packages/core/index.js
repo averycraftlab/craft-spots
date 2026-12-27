@@ -1,5 +1,6 @@
 import { renderSpot, deriveTokens, normalizeVariant, getStyleMeta, DEFAULT_VARIANT, PALETTES, STYLES, STYLE_MAP, VIEWBOX, WIDTH, HEIGHT } from "./engine.js";
 import { spots, CATEGORIES } from "./data.js";
+import { searchSpotList } from "./search-spots.js";
 
 export const spotMap = new Map(spots.map((s) => [s.id, s]));
 
@@ -14,14 +15,7 @@ export function renderSpotById(id, options = {}) {
 }
 
 export function searchSpots(query = "", category = "all") {
-  const q = String(query || "").trim().toLowerCase();
-  return spots.filter((s) => {
-    if (category && category !== "all" && s.category !== category) return false;
-    if (!q) return true;
-    const copy = s.emptyCopy || {};
-    const hay = [s.id, s.name, s.nameZh, s.category, s.description, copy.title, copy.body, copy.titleZh, copy.bodyZh, ...(s.keywords || [])].join(" ").toLowerCase();
-    return hay.includes(q);
-  });
+  return searchSpotList(spots, query, category);
 }
 
 export function getEmptyCopy(spotOrId, lang = "en") {

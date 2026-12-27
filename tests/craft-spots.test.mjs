@@ -85,6 +85,19 @@ test("searchSpots filters by English, Chinese, and category", () => {
   assert.throws(() => renderSpotById("non-existent-id"));
 });
 
+test("searchSpots matches whole tokens instead of substrings inside other words", () => {
+  const rateHits = searchSpots("rate").map((s) => s.id);
+  assert.deepEqual(rateHits, ["rate-limited"]);
+  assert.equal(searchSpots("generate").some((s) => s.id === "code-generation"), true);
+  assert.equal(searchSpots("rate").some((s) => s.id === "prompt-composer"), false);
+  assert.equal(searchSpots("rate").some((s) => s.id === "code-generation"), false);
+  assert.equal(searchSpots("rate").some((s) => s.id === "celebration-burst"), false);
+  assert.equal(searchSpots("rate").some((s) => s.id === "broken-link"), false);
+  assert.equal(searchSpots("empty inbox")[0].id, "empty-inbox");
+  const playground = fs.readFileSync(path.join(ROOT, "docs/playground.js"), "utf8");
+  assert.match(playground, /!String\(state\.query \|\| ""\)\.trim\(\)/);
+});
+
 test("built packages and static exports exist and match library count", () => {
   const manifestPath = path.join(ROOT, "packages/static/manifest.json");
   assert.ok(fs.existsSync(manifestPath), "packages/static/manifest.json must exist");
@@ -331,6 +344,11 @@ test("package exports and CLI can render a spot from GitHub-install paths", asyn
   const listed = spawnSync(process.execPath, [path.join(ROOT, "bin/craft-spots.mjs"), "search", "inbox"], { encoding: "utf8" });
   assert.equal(listed.status, 0, listed.stderr);
   assert.match(listed.stdout, /empty-inbox/);
+  const rateListed = spawnSync(process.execPath, [path.join(ROOT, "bin/craft-spots.mjs"), "search", "rate"], { encoding: "utf8" });
+  assert.equal(rateListed.status, 0, rateListed.stderr);
+  assert.match(rateListed.stdout, /rate-limited/);
+  assert.doesNotMatch(rateListed.stdout, /prompt-composer|code-generation|celebration-burst|broken-link/);
+  assert.match(rateListed.stdout, /1 match/);
   const svg = spawnSync(process.execPath, [path.join(ROOT, "bin/craft-spots.mjs"), "svg", "empty-inbox", "--variant", "notion-ink", "--theme", "light"], { encoding: "utf8" });
   assert.equal(svg.status, 0, svg.stderr);
   assert.match(svg.stdout, /data-variant="notion-ink"/);

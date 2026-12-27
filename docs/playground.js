@@ -170,7 +170,7 @@
 
   function renderResults() {
     const matches = CS.searchSpots(state.query).slice(0, 8);
-    if (!matches.some((spot) => spot.id === state.spotId)) {
+    if (!String(state.query || "").trim() && !matches.some((spot) => spot.id === state.spotId)) {
       const selected = CS.getSpot(state.spotId);
       if (selected) matches.unshift(selected);
     }

@@ -471,6 +471,8 @@ test("empty-state playground can place any spot and copy a runnable HTML page", 
   assert.match(js, /picker-group-label/);
   assert.match(js, /revealSelectedInPicker/);
   assert.match(js, /list\.scrollTop \+=/);
+  assert.match(js, /preserveScroll/);
+  assert.match(js, /results\.scrollTop = previousScroll/);
   assert.match(js, /getEmptyCopy/);
   assert.match(js, /spot-thumb/);
   assert.match(js, /id="pickerEmpty"/);
